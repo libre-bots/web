@@ -146,7 +146,7 @@
             ></span>
           </p>
           <button type="button" aria-label="Poke the star" class="w-[min(220px,70%)] cursor-pointer" onclick={poke}>
-            <span class={["block", hops && (hops % 2 ? "hop-a" : "hop-b")]}>
+            <span class={["block origin-bottom", hops && (hops % 2 ? "hop-a" : "hop-b")]}>
               <Mascot
                 logo={starboard.logo}
                 colour={starboard.colour}
@@ -193,22 +193,54 @@
 
 <style>
   .hop-a {
-    animation: hop-a 0.6s linear(0, 0.4 12%, 1 30%, 0.6 55%, 0.15 80%, 0) both;
+    animation: hop-a 0.7s both;
   }
 
   .hop-b {
-    animation: hop-b 0.6s linear(0, 0.4 12%, 1 30%, 0.6 55%, 0.15 80%, 0) both;
+    animation: hop-b 0.7s both;
   }
 
   @keyframes hop-a {
-    50% {
-      transform: translateY(-34px) rotate(-7deg) scale(1.04, 0.97);
+    0% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+    }
+    40% {
+      transform: translateY(-34px) rotate(-7deg);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4);
+    }
+    72% {
+      transform: translateY(0) scale(1.06, 0.93);
+      animation-timing-function: ease-out;
+    }
+    86% {
+      transform: translateY(-5px) scale(0.99, 1.01);
+      animation-timing-function: ease-in;
+    }
+    100% {
+      transform: none;
     }
   }
 
   @keyframes hop-b {
-    50% {
-      transform: translateY(-34px) rotate(7deg) scale(1.04, 0.97);
+    0% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+    }
+    40% {
+      transform: translateY(-34px) rotate(7deg);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4);
+    }
+    72% {
+      transform: translateY(0) scale(1.06, 0.93);
+      animation-timing-function: ease-out;
+    }
+    86% {
+      transform: translateY(-5px) scale(0.99, 1.01);
+      animation-timing-function: ease-in;
+    }
+    100% {
+      transform: none;
     }
   }
 </style>
