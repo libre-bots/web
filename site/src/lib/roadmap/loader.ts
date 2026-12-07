@@ -44,7 +44,8 @@ export function createRoadmapLoader({
 
   return () => {
     if (good && now() - checkedAt < maxAgeMs) return Promise.resolve(good);
-    return (refreshing ??= refresh());
+    // Deferred so refreshing is set before a synchronously throwing fetch clears it.
+    return (refreshing ??= Promise.resolve().then(refresh));
   };
 }
 

@@ -81,7 +81,7 @@ describe("the roadmap loader", () => {
   it("keeps the last good copy when main holds an invalid file or answers with an error", async () => {
     answer(yaml("done"));
     answer(yaml("shipped"));
-    answer("Not Found", 404);
+    answer(yaml("building"), 404);
     const load = loader();
 
     await load();
@@ -89,6 +89,20 @@ describe("the roadmap loader", () => {
     expect(await statusOf(load)).toBe("done");
     clock = 12 * 60_000;
     expect(await statusOf(load)).toBe("done");
+    expect(fetch).toHaveBeenCalledTimes(3);
+  });
+
+  it("tries again after a fetch that throws before it starts", async () => {
+    fetch.mockImplementationOnce(() => {
+      throw new TypeError("invalid url");
+    });
+    answer(yaml("done"));
+    const load = loader();
+
+    expect(await statusOf(load)).toBe("planned");
+    clock = 5 * 60_000;
+    expect(await statusOf(load)).toBe("done");
+    expect(fetch).toHaveBeenCalledTimes(2);
   });
 
   it("serves the copy from the build until a fetch succeeds", async () => {
