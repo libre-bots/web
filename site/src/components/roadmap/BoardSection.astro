@@ -1,0 +1,31 @@
+---
+import type { Paths } from "../../config";
+import Board from "./Board.svelte";
+import type { BoardGroup } from "./board";
+
+interface Props {
+  board: BoardGroup[];
+  total: number;
+  paths: Paths;
+}
+
+const { board, total, paths } = Astro.props;
+---
+
+<section id="board" aria-labelledby="board-heading" class="mx-auto max-w-[1240px] pt-[clamp(56px,6vw,88px)]">
+  <div class="mb-[clamp(20px,2.4vw,30px)] flex flex-wrap items-end justify-between gap-x-12 gap-y-3">
+    <div>
+      <p class="font-mono text-[13px] text-stone">~/roadmap</p>
+      <h2
+        id="board-heading"
+        class="mt-2 font-display text-[clamp(32px,4vw,56px)] leading-[.95] font-extrabold tracking-[-.02em]"
+      >
+        The whole list.
+      </h2>
+    </div>
+    <p class="max-w-[26em] text-[16.5px] leading-normal">
+      Pick a bot and open a group, or search all {total} features at once.
+    </p>
+  </div>
+  <Board client:visible {board} {paths} />
+</section>
