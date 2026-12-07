@@ -22,7 +22,7 @@ const footerLinks = [
   { label: "Docs", href: paths.docs },
   { label: "Self-hosting guide", href: paths.selfHosting },
   { label: "Discord", href: paths.discord },
-  { label: "GitHub", href: links.github },
+  { label: "GitHub", href: paths.github },
   { label: "Privacy", href: paths.privacy },
 ];
 const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug], current: bot.slug === starboard.slug }));
@@ -37,10 +37,5 @@ const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug], current
     <DetailsSection />
     <GetSection addToDiscord={links.addToDiscord} selfHosting={paths.selfHosting} github={links.github} />
   </main>
-  <Footer
-    headline="Stars are free here. So is everything else."
-    text="LibreStarboard is free and open source under the MIT licence, at github.com/libre-bots/starboard. One of the Libre Bots, each with one job."
-    links={footerLinks}
-    bots={footerBots}
-  />
+  <Footer headline="Stars are free here. So is everything else." links={footerLinks} bots={footerBots} />
 </Page>

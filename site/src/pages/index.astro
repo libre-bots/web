@@ -33,12 +33,7 @@ const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
     <InstallSection {paths} />
     <div class="h-[clamp(80px,10vw,150px)]"></div>
   </main>
-  <Footer
-    headline="No premium tier. No catch in the settings."
-    text="Libre Bots is free and open source under the MIT licence. The code lives at github.com/libre-bots, and the roadmap says what ships next."
-    links={footerLinks}
-    bots={footerBots}
-  >
+  <Footer headline="No premium tier. No catch in the settings." links={footerLinks} bots={footerBots}>
     <RestartButton slot="actions" client:visible />
   </Footer>
 </Page>

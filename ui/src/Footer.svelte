@@ -19,7 +19,7 @@
 
   interface Props {
     headline: string;
-    text: string;
+    text?: string;
     links: FooterLink[];
     bots: FooterBot[];
     actions?: Snippet;
@@ -33,7 +33,9 @@
     <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
       <div class="max-w-[36em]">
         <p class="font-display text-[clamp(26px,3.2vw,44px)] leading-[1.05] font-extrabold">{headline}</p>
-        <p class="mt-3 text-base leading-normal text-sand">{text}</p>
+        {#if text}
+          <p class="mt-3 text-base leading-normal text-sand">{text}</p>
+        {/if}
       </div>
       <div class="flex flex-col items-start gap-3.5">
         <nav aria-label="Footer" class="flex flex-wrap gap-x-[22px] gap-y-2.5 font-mono text-sm font-semibold">

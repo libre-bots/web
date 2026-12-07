@@ -30,7 +30,7 @@
     { label: "Roadmap", href: paths.roadmap },
     { label: "Docs", href: paths.docs },
     { label: "Discord", href: paths.discord },
-    { label: "GitHub", href: links.github },
+    { label: "GitHub", href: paths.github },
   ]);
   const status = $derived.by(() => {
     const lines = statusLines(servers, simulator.posts.length, simulator.stars);
