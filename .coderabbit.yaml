@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+tone_instructions: >-
+  Be direct and specific. Name the file and line, the input or state that breaks, and what goes wrong as a result.
+  Skip praise and do not restate the diff.
+early_access: false
+
+reviews:
+  profile: assertive
+  auto_approvals:
+    enabled: true
+    min_blocking_severity: major
+  high_level_summary: true
+  review_status: true
+  review_details: true
+  commit_status: true
+  fail_commit_status: true
+  collapse_walkthrough: true
+  changed_files_summary: true
+  sequence_diagrams: false
+  estimate_code_review_effort: false
+  poem: false
+  in_progress_fortune: false
+  suggested_labels: false
+  suggested_reviewers: false
+  abort_on_close: true
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_incremental_review: true
+    auto_pause_after_reviewed_commits: 0
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: >-
+        A plain imperative sentence in sentence case, such as "Add the bot's basic setup". No type prefix such as
+        "feat:" or "fix:", no scope in brackets, no issue number and no trailing period.
+    description:
+      mode: warning
+  tools:
+    markdownlint:
+      enabled: false
+    yamllint:
+      enabled: false
+    eslint:
+      enabled: false
+    biome:
+      enabled: false
+    oxc:
+      enabled: false
+  path_instructions:
+    - path: "**/*.{ts,svelte,astro}"
+      instructions: >-
+        Comments: flag any comment that restates what the code does, describes a change ("now uses", "fixed",
+        "changed to", "updated to") or runs longer than two lines. A comment is only justified for a reason the code
+        cannot show, such as a workaround, a non-obvious constraint or a reference to an issue. TypeScript runs in
+        strict mode, checked by astro check and svelte-check, and formatting and lint rules are left to Prettier and
+        ESLint. Flag any, non-null assertions and casts without a stated reason, and ts-ignore or ts-expect-error
+        without one. Flag secrets, tokens or keys in code, and values meant for the server that reach the browser.
+    - path: "**/*.svelte"
+      instructions: >-
+        Svelte 5 with runes only: $props, $state, $derived and $effect, snippets and {@render} instead of slots, and
+        event attributes such as onclick instead of on:click. Flag export let, $: statements, stores used for local
+        state, createEventDispatcher and $effect used to derive a value.
+    - path: "**/Dockerfile"
+      instructions: >-
+        Each image builds from the repository root with a multi-stage build. The final stage runs as a non-root user
+        and holds only the built output and the production dependencies from pnpm-lock.yaml, installed with
+        --frozen-lockfile. Flag a secret or a token in any stage.
+    - path: ".github/workflows/**"
+      instructions: >-
+        GitHub Actions. Every third-party action and every reusable workflow is pinned to a full 40-character commit
+        SHA with the version as a trailing comment (uses: owner/repo@<sha> # v1.2.3); flag tags, branches and short
+        SHAs. The workflow sets "permissions: {}" at the top and each job grants only what it needs; flag anything
+        broader. No ${{ }} expression is expanded inside a run: script; values reach the shell through env:. Every
+        actions/checkout sets persist-credentials: false unless a later step pushes. The CI workflow ends with a
+        job named "CI Done" that needs every other job and passes toJSON(needs) to the shared ci-done action; flag a
+        job missing from its needs. Pull request runs may cancel each other, runs on main must not.
+    - path: "**/*.{md,mdx}"
+      instructions: >-
+        Documentation is short and plain, for someone who runs or uses the project. Flag statements that no longer
+        match the code or workflows in the same pull request, commands that would not work as written, and
+        promotional language.
+
+chat:
+  art: false
+
+knowledge_base:
+  learnings:
+    scope: global
+  web_search:
+    enabled: true
