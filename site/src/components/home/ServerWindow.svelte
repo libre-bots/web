@@ -1,10 +1,20 @@
 <script lang="ts">
   import { Mascot, findBot } from "@librebots/ui";
+  import { tick } from "svelte";
   import Chips from "./Chips.svelte";
   import { AVATARS, CHANNELS, SCENES, channelBot } from "./content";
   import { desktop } from "./desktop-state.svelte";
   import Gif from "./Gif.svelte";
-  import { COUNTING, MESSAGES, VISITOR, boardPosts, countedStars, shownCount, visitorReacted } from "./starboard-demo";
+  import {
+    COUNTING,
+    MESSAGES,
+    VISITOR,
+    boardPosts,
+    countedStars,
+    shownCount,
+    visitorReacted,
+    type MessageId,
+  } from "./starboard-demo";
 
   const starboard = findBot("starboard");
   const owner = $derived(findBot(channelBot(desktop.channel)));
@@ -12,6 +22,16 @@
   const scene = $derived(script.slice(0, desktop.still ? script.length : Math.min(desktop.sceneStep, script.length)));
   const typing = $derived(script.length > 0 && !desktop.still && desktop.sceneStep > script.length);
   const posts = $derived(boardPosts(desktop.board));
+
+  let feed = $state<HTMLElement>();
+
+  async function jumpToMessage(id: MessageId) {
+    desktop.pickChannel("general");
+    await tick();
+    const row = feed?.querySelector(`[data-message="${id}"]`);
+    if (!feed || !row) return;
+    feed.scrollTop += row.getBoundingClientRect().top - feed.getBoundingClientRect().top;
+  }
 </script>
 
 {#snippet avatar(who: string, colour: string)}
@@ -82,7 +102,7 @@
       <span class="flex-1"></span>
       <span class="text-[11px] font-normal whitespace-nowrap text-fog phone:hidden">{owner.name}</span>
     </div>
-    <div class="h-[408px] overflow-y-auto">
+    <div bind:this={feed} class="h-[408px] overflow-y-auto">
       {#if desktop.channel === "general"}
         <div class="py-1">
           {#each MESSAGES as message (message.id)}
@@ -92,7 +112,7 @@
             }}
             {@const stars = shownCount(desktop.board, message, "star")}
             {@const minuses = shownCount(desktop.board, message, "minus")}
-            <div class="flex gap-2.5 px-3 py-1.5">
+            <div class="flex gap-2.5 px-3 py-1.5" data-message={message.id}>
               {@render avatar(message.who, message.avatar)}
               <div class="min-w-0 flex-1">
                 <div class="flex items-baseline gap-2">
@@ -158,7 +178,7 @@
                   <button
                     type="button"
                     class="mt-1.5 cursor-pointer font-sans text-[12.5px] font-semibold text-welcome underline"
-                    onclick={() => desktop.pickChannel("general")}
+                    onclick={() => jumpToMessage(message.id)}
                   >
                     Jump to message
                   </button>

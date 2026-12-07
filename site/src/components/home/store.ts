@@ -12,7 +12,7 @@ export const STORE_TABS: readonly { tab: StoreTab; label: string }[] = [
 const HAYSTACKS = new Map(
   BOTS.map((bot) => {
     const { para, keys, six, features } = BOT_CONTENT[bot.slug];
-    return [bot.slug, [bot.name, bot.tagline, para, ...keys, ...six, ...features].join(" ").toLowerCase()];
+    return [bot.slug, [bot.name, bot.tagline, para, ...keys, ...six, ...features].join("\n").toLowerCase()];
   }),
 );
 
@@ -42,8 +42,8 @@ export function sidebarNote(bot: Bot, query: string): string {
   if (!query) return bot.state;
   const { six, features } = BOT_CONTENT[bot.slug];
   const found = [...six, ...features].filter((feature) => matches(feature, query)).length;
-  if (!found) return "matches the name";
-  return found === 1 ? "1 feature matches" : `${found} features match`;
+  if (found) return found === 1 ? "1 feature matches" : `${found} features match`;
+  return matches(bot.name, query) ? "matches the name" : "matches the description";
 }
 
 export function alsoDoes(bot: Bot, query: string): string {

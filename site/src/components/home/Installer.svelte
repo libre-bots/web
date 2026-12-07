@@ -178,10 +178,9 @@
               <a class="text-ink underline" href={paths.roadmap}>Roadmap</a>
             </p>
           {:else}
-            <h3 class="mt-3 font-display text-xl leading-[1.2] font-extrabold">Running on your machine.</h3>
-            <p class="mt-3 text-base leading-normal">
-              The hub, its database and LibreStarboard are up. The others join the compose file as they ship.
-            </p>
+            <h3 class="mt-3 font-display text-xl leading-[1.2] font-extrabold">
+              The real install is in the self-hosting guide.
+            </h3>
             <p class="mt-2.5 text-[15px] leading-normal text-ash">
               The self-hosting docs walk you through the Discord side: your own bot application and its invite.
             </p>

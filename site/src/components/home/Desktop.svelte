@@ -13,6 +13,7 @@
     type Logo,
   } from "@librebots/ui";
   import { untrack } from "svelte";
+  import { MediaQuery } from "svelte/reactivity";
   import type { Paths } from "../../config";
   import AboutWindow from "./AboutWindow.svelte";
   import AppIcon from "./AppIcon.svelte";
@@ -52,9 +53,12 @@
     startY: number;
     x: number;
     y: number;
+    maxX: number;
     width: number;
     height: number;
   } | null = null;
+
+  const phone = new MediaQuery("max-width: 760px");
 
   const channelOwner = $derived(findBot(channelBot(desktop.channel)));
   const chatStatus = $derived.by(() => {
@@ -170,6 +174,7 @@
     if (event.button || !desk || !win || innerWidth <= 760) return;
     if (!(event.target instanceof Element) || event.target.closest("button,a")) return;
     const box = desk.getBoundingClientRect();
+    const windowWidth = event.target.closest("section")?.getBoundingClientRect().width ?? 0;
     event.preventDefault();
     if (event.currentTarget instanceof Element) event.currentTarget.setPointerCapture(event.pointerId);
     drag = {
@@ -178,6 +183,7 @@
       startY: event.clientY,
       x: win.x,
       y: win.y,
+      maxX: ((box.width - windowWidth) / box.width) * 100,
       width: box.width,
       height: box.height,
     };
@@ -185,7 +191,7 @@
 
   function dragWindow(event: PointerEvent) {
     if (!drag) return;
-    const x = Math.max(-20, Math.min(90, drag.x + ((event.clientX - drag.startX) / drag.width) * 100));
+    const x = Math.max(-20, Math.min(drag.maxX, drag.x + ((event.clientX - drag.startX) / drag.width) * 100));
     const y = Math.max(40, Math.min(drag.height - 60, drag.y + event.clientY - drag.startY));
     desktop.moveTo(drag.id, x, y);
   }
@@ -206,8 +212,11 @@
       desktop.menu = null;
       return;
     }
-    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
-    if (!step || !(event.currentTarget instanceof HTMLElement)) return;
+    let step: number;
+    if (event.key === "ArrowDown") step = 1;
+    else if (event.key === "ArrowUp") step = -1;
+    else return;
+    if (!(event.currentTarget instanceof HTMLElement)) return;
     event.preventDefault();
     const items = [...event.currentTarget.querySelectorAll<HTMLElement>("[role=menuitem]")];
     const at = items.findIndex((item) => item === document.activeElement);
@@ -372,7 +381,9 @@
       {@render item("Open ~/bots", (event) => desktop.open("folder", event))}
       {@render item("Open the server", () => desktop.showChannel(desktop.channel))}
       {@render item("docker compose up", (event) => desktop.openTerminal(event))}
-      {@render item("Open every bot", () => desktop.openEveryBot())}
+      {#if !phone.current}
+        {@render item("Open every bot", () => desktop.openEveryBot())}
+      {/if}
       <span aria-hidden="true" class="mx-2 my-1 h-[2px] bg-dust"></span>
       {@render item(`Wallpaper: ${wallpaper.name}  ›`, cycleWallpaper)}
       {@render item("Tidy up the desktop", () => desktop.tidy())}

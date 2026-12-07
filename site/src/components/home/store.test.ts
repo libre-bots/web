@@ -22,10 +22,11 @@ describe("the App Store", () => {
     expect(pickedBot(listed, "starboard").slug).toBe("tickets");
   });
 
-  it("says how many features matched a search", () => {
+  it("says how many features matched a search, or what else did", () => {
     expect(sidebarNote(findBot("welcome"), "")).toBe("planned");
     expect(sidebarNote(findBot("welcome"), "captcha")).toBe("2 features match");
     expect(sidebarNote(findBot("community"), "librecommunity")).toBe("matches the name");
+    expect(sidebarNote(findBot("starboard"), "reposted")).toBe("matches the description");
   });
 
   it("names up to three more matching features", () => {

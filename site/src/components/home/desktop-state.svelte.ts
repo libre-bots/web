@@ -216,6 +216,7 @@ export class Desktop {
       else win.minimised = true;
     };
     if (this.still) return done();
+    win.delay = 0;
     win.closing = true;
     const timer = setTimeout(() => {
       this.#hideTimers = this.#hideTimers.filter((pending) => pending !== timer);

@@ -27,9 +27,12 @@
       >
         delete it
       </button>
-    {:else if desktop.privacyStep === 2}
-      <p class="mt-2">Deleted. Nothing about you is left.</p>
     {/if}
+    <div role="status">
+      {#if desktop.privacyStep === 2}
+        <p class="mt-2">Deleted. Nothing about you is left.</p>
+      {/if}
+    </div>
   </div>
   <p class="mt-3"><a class="font-semibold text-ink underline" href={paths.privacy}>The privacy page</a></p>
 </div>
