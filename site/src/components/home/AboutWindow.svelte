@@ -10,7 +10,6 @@
 </script>
 
 <div class="p-[clamp(20px,2.4vw,30px)]">
-  <p class="mb-2.5 font-mono text-xs text-stone">free, open-source bots for Discord</p>
   <h1 class="font-display text-[clamp(40px,4.8vw,70px)] leading-[.92] font-extrabold tracking-[-.02em]">
     Libre<br />Bots
   </h1>
@@ -57,7 +56,4 @@
     <a class="ml-1.5 text-ink underline" href={paths.roadmap}>Roadmap</a>
     <a class="text-ink underline" href={paths.github}>GitHub</a>
   </div>
-  <p class="mt-[18px] border-t-[1.5px] border-dashed border-fog pt-3 font-mono text-xs leading-normal text-ash">
-    The server window is live. Star something in #general, or click through the channels and watch the others work.
-  </p>
 </div>
