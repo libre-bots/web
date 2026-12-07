@@ -320,7 +320,7 @@
     </span>
     <span class="flex-1"></span>
     <span class="font-mono text-[11.5px] font-normal text-fog">
-      applies from a message's next reaction · bots and your own stars don't count
+      the board follows on a message's next reaction · bots and your own stars don't count
     </span>
   </div>
 </div>
