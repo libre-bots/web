@@ -2,9 +2,11 @@ import { BOTS, type BotSlug } from "@librebots/ui/bots";
 import { BOT_CONTENT, SCENES, TERMINAL, WALLPAPERS, channelBot, type Channel } from "./content";
 import {
   MESSAGES,
+  VISITOR,
   boardPosts,
-  noReactions,
-  toggleReaction,
+  freshBoard,
+  react,
+  starFromAnotherMember,
   type Board,
   type MessageId,
   type ReactionKind,
@@ -71,7 +73,7 @@ export class Desktop {
   statusTick = $state(0);
   wallpaper = $state(0);
   menu = $state<{ x: number; y: number } | null>(null);
-  board = $state<Board>({ reactions: noReactions(), autoStar: false });
+  board = $state<Board>(freshBoard());
   ownReactionNote = $state(false);
   privacyStep = $state<0 | 1 | 2>(0);
   desk: HTMLElement | undefined;
@@ -114,7 +116,7 @@ export class Desktop {
     this.z = 6;
     this.terminalLines = this.still ? TERMINAL.length : 0;
     this.menu = null;
-    this.board = { reactions: noReactions(), autoStar: false };
+    this.board = freshBoard();
     this.ownReactionNote = false;
     this.channel = "general";
     this.sceneStep = 1;
@@ -247,13 +249,8 @@ export class Desktop {
   }
 
   react(id: MessageId, kind: ReactionKind) {
-    const reactions = toggleReaction(this.board.reactions, id, kind);
-    if (MESSAGES.find((message) => message.id === id)?.own) {
-      this.board = { ...this.board, reactions };
-      this.ownReactionNote = true;
-      return;
-    }
-    this.#setBoard({ ...this.board, reactions });
+    if (MESSAGES.find((message) => message.id === id)?.who === VISITOR) this.ownReactionNote = true;
+    this.#setBoard(react(this.board, id, kind));
   }
 
   wipePrivacy() {
@@ -264,9 +261,7 @@ export class Desktop {
     this.#bootTimers.forEach(clearTimeout);
     this.#bootTimers = [
       setTimeout(() => (this.booting = false), this.still ? 0 : BOOT_SECONDS * 1000),
-      setTimeout(() => {
-        if (!this.board.autoStar) this.#setBoard({ ...this.board, autoStar: true });
-      }, 7000),
+      setTimeout(() => this.#setBoard(starFromAnotherMember(this.board)), 7000),
     ];
   }
 

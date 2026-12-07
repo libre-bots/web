@@ -4,7 +4,7 @@
   import { AVATARS, CHANNELS, SCENES, channelBot } from "./content";
   import { desktop } from "./desktop-state.svelte";
   import Gif from "./Gif.svelte";
-  import { MESSAGES, REQUIRED_STARS, boardPosts, countedStars, shownMinuses, shownStars } from "./starboard-demo";
+  import { COUNTING, MESSAGES, VISITOR, boardPosts, countedStars, shownCount, visitorReacted } from "./starboard-demo";
 
   const starboard = findBot("starboard");
   const owner = $derived(findBot(channelBot(desktop.channel)));
@@ -86,9 +86,12 @@
       {#if desktop.channel === "general"}
         <div class="py-1">
           {#each MESSAGES as message (message.id)}
-            {@const reacted = desktop.board.reactions[message.id]}
-            {@const stars = shownStars(desktop.board, message)}
-            {@const minuses = shownMinuses(desktop.board, message)}
+            {@const reacted = {
+              star: visitorReacted(desktop.board, message.id, "star"),
+              minus: visitorReacted(desktop.board, message.id, "minus"),
+            }}
+            {@const stars = shownCount(desktop.board, message, "star")}
+            {@const minuses = shownCount(desktop.board, message, "minus")}
             <div class="flex gap-2.5 px-3 py-1.5">
               {@render avatar(message.who, message.avatar)}
               <div class="min-w-0 flex-1">
@@ -125,7 +128,7 @@
                     </svg>{minuses}
                   </button>
                 </div>
-                {#if message.own && desktop.ownReactionNote}
+                {#if message.who === VISITOR && desktop.ownReactionNote}
                   <p class="mt-[5px] font-mono text-[11.5px] leading-normal text-starboard">
                     Your own reactions show up, but LibreStarboard doesn't count them, unless a server allows it.
                   </p>
@@ -138,7 +141,7 @@
         <div class="px-3 pt-2.5 pb-1">
           {#if !posts.length}
             <p class="mt-10 text-center font-mono text-[13px] leading-[1.6] text-fog">
-              Nothing on the board yet.<br />Get a message in #general to {REQUIRED_STARS} stars and it lands here.
+              Nothing on the board yet.<br />Get a message in #general to {COUNTING.required} stars and it lands here.
             </p>
           {/if}
           {#each posts as message (message.id)}

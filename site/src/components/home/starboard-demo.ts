@@ -1,5 +1,14 @@
+import {
+  netCount,
+  react as countReaction,
+  type Board as CountingBoard,
+  type Counting,
+  type Reactions,
+} from "../../lib/starboard-counting";
+
 export type MessageId = "m1" | "m2" | "m3" | "m4";
 export type ReactionKind = "star" | "minus";
+export type Board = CountingBoard<MessageId>;
 
 export interface DemoMessage {
   id: MessageId;
@@ -7,20 +16,12 @@ export interface DemoMessage {
   avatar: string;
   time: string;
   text: string;
-  stars: number;
-  minuses: number;
   gif?: boolean;
-  own?: boolean;
 }
 
-export type Reactions = Record<MessageId, Record<ReactionKind, boolean>>;
+export const VISITOR = "you";
 
-export interface Board {
-  reactions: Reactions;
-  autoStar: boolean;
-}
-
-export const REQUIRED_STARS = 3;
+export const COUNTING: Counting = { required: 3, removeAt: null, star: true, gg: false, minus: true };
 
 export const MESSAGES: readonly DemoMessage[] = [
   {
@@ -29,8 +30,6 @@ export const MESSAGES: readonly DemoMessage[] = [
     avatar: "#85b7eb",
     time: "10:02",
     text: "the cat learned to open the fridge. we are no longer in charge of this house",
-    stars: 2,
-    minuses: 0,
   },
   {
     id: "m2",
@@ -38,19 +37,14 @@ export const MESSAGES: readonly DemoMessage[] = [
     avatar: "#ed93b1",
     time: "10:05",
     text: "when the build passes on the first try",
-    stars: 2,
-    minuses: 0,
     gif: true,
   },
   {
     id: "m3",
-    who: "you",
+    who: VISITOR,
     avatar: "#ceda84",
     time: "10:07",
     text: "pineapple on pizza is good and I will not be taking questions",
-    stars: 1,
-    minuses: 2,
-    own: true,
   },
   {
     id: "m4",
@@ -58,47 +52,54 @@ export const MESSAGES: readonly DemoMessage[] = [
     avatar: "#5dcaa5",
     time: "10:09",
     text: "game night on friday. bring snacks, not excuses",
-    stars: 1,
-    minuses: 0,
   },
 ];
 
+const STARTING_REACTIONS: Record<MessageId, Reactions> = {
+  m1: { star: ["kai", "zoe"], gg: [], minus: [] },
+  m2: { star: ["mira", "kai"], gg: [], minus: [] },
+  m3: { star: ["zoe"], gg: [], minus: ["kai", "mira"] },
+  m4: { star: ["mira"], gg: [], minus: [] },
+};
+
 // Another member stars the first message a few seconds in.
-const AUTO_STARRED: MessageId = "m1";
+const AUTO_STAR = { id: "m1", by: "bo" } as const;
 
-export function noReactions(): Reactions {
-  return {
-    m1: { star: false, minus: false },
-    m2: { star: false, minus: false },
-    m3: { star: false, minus: false },
-    m4: { star: false, minus: false },
-  };
+export function freshBoard(): Board {
+  return { reactions: STARTING_REACTIONS, posted: [] };
 }
 
-export function toggleReaction(reactions: Reactions, id: MessageId, kind: ReactionKind): Reactions {
-  return { ...reactions, [id]: { ...reactions[id], [kind]: !reactions[id][kind] } };
+function messageOf(id: MessageId): DemoMessage {
+  const found = MESSAGES.find((message) => message.id === id);
+  if (!found) throw new Error(`No message ${id}`);
+  return found;
 }
 
-/** The star count Discord shows under the message, the visitor's own star included. */
-export function shownStars(board: Board, message: DemoMessage): number {
-  const auto = board.autoStar && message.id === AUTO_STARRED ? 1 : 0;
-  return message.stars + auto + Number(board.reactions[message.id].star);
+export function react(board: Board, id: MessageId, kind: ReactionKind, actor = VISITOR): Board {
+  const message = messageOf(id);
+  return countReaction(board, { id, author: message.who }, actor, kind, COUNTING);
 }
 
-export function shownMinuses(board: Board, message: DemoMessage): number {
-  return message.minuses + Number(board.reactions[message.id].minus);
+export function starFromAnotherMember(board: Board): Board {
+  if (board.reactions[AUTO_STAR.id].star.includes(AUTO_STAR.by)) return board;
+  return react(board, AUTO_STAR.id, "star", AUTO_STAR.by);
 }
 
-/** The count the starboard goes by: stars minus minuses, without the author's own reactions. */
+export function visitorReacted(board: Board, id: MessageId, kind: ReactionKind): boolean {
+  return board.reactions[id][kind].includes(VISITOR);
+}
+
+/** The count Discord shows under the message, the author's own reaction included. */
+export function shownCount(board: Board, message: DemoMessage, kind: ReactionKind): number {
+  return board.reactions[message.id][kind].length;
+}
+
 export function countedStars(board: Board, message: DemoMessage): number {
-  const auto = board.autoStar && message.id === AUTO_STARRED ? 1 : 0;
-  const { star, minus } = board.reactions[message.id];
-  const visitor = message.own ? 0 : Number(star) - Number(minus);
-  return message.stars + auto - message.minuses + visitor;
+  return netCount(message.who, board.reactions[message.id], COUNTING);
 }
 
 export function boardPosts(board: Board): DemoMessage[] {
-  return MESSAGES.filter((message) => countedStars(board, message) >= REQUIRED_STARS);
+  return MESSAGES.filter((message) => board.posted.includes(message.id));
 }
 
 /** The bot's rotating status, which reports what is on the board. */
