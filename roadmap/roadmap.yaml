@@ -1,0 +1,5054 @@
+# The roadmap page reads this file from main. Status: done, building or planned.
+features:
+  - id: sta-001
+    bot: starboard
+    group: Core board
+    name: Star emoji reaction posts message to board
+    description: Messages that gather enough reactions with the star emoji are copied into a board channel.
+    status: done
+  - id: sta-002
+    bot: starboard
+    group: Core board
+    name: Configurable star threshold
+    description: The number of stars needed before a message is posted can be set.
+    status: done
+  - id: sta-003
+    bot: starboard
+    group: Core board
+    name: Separate lower threshold to remove post
+    description: A posted message is removed again only when its stars fall to a second, lower number.
+    status: done
+  - id: sta-004
+    bot: starboard
+    group: Core board
+    name: Several emojis count as stars
+    description: More than one emoji can count towards the threshold, including custom emojis.
+    status: done
+  - id: sta-005
+    bot: starboard
+    group: Core board
+    name: Custom star emoji
+    description: The star emoji can be replaced with a chosen emoji.
+    status: done
+  - id: sta-008
+    bot: starboard
+    group: Core board
+    name: Bot reacts to board post as shortcut
+    description: The bot adds vote emojis to each board post so others can star from the board.
+    status: planned
+  - id: sta-009
+    bot: starboard
+    group: Core board
+    name: Guided setup wizard
+    description: An interactive command walks through all settings and saves each change as made.
+    status: done
+  - id: sta-010
+    bot: starboard
+    group: Core board
+    name: Reset one or all settings
+    description: Single settings or the whole server configuration return to defaults.
+    status: done
+  - id: sta-011
+    bot: starboard
+    group: Voting rules
+    name: Self-star rule
+    description: Authors may or may not count their own stars on their own message.
+    status: done
+  - id: sta-012
+    bot: starboard
+    group: Voting rules
+    name: Remove invalid reactions
+    description: Reactions that do not count are removed from the message instead of just ignored.
+    status: planned
+  - id: sta-013
+    bot: starboard
+    group: Voting rules
+    name: Ignore bot-authored messages
+    description: Messages sent by bots cannot be starred.
+    status: done
+  - id: sta-014
+    bot: starboard
+    group: Voting rules
+    name: Blacklist users, roles, channels
+    description: Listed users, roles or channels cannot star or be starred.
+    status: planned
+  - id: sta-015
+    bot: starboard
+    group: Voting rules
+    name: Whitelist beating blacklist by specificity
+    description: Whitelist entries exempt users or roles, and the more specific rule wins.
+    status: planned
+  - id: sta-016
+    bot: starboard
+    group: Voting rules
+    name: Choose who a blacklist applies to
+    description: A blacklisted user can be filtered as author, as reactor, or both.
+    status: planned
+  - id: sta-018
+    bot: starboard
+    group: Voting rules
+    name: Stars per user per hour limit
+    description: Each member may give only a set number of stars per rolling hour and is told by DM at the limit.
+    status: planned
+  - id: sta-019
+    bot: starboard
+    group: Voting rules
+    name: Downvote (anti-star) emoji
+    description: A second emoji subtracts from the score and can remove the post.
+    status: done
+  - id: sta-021
+    bot: starboard
+    group: Filters
+    name: Message filters by age, attachments, content, date
+    description: Named filters decide which messages may receive stars, for example a minimum number of attachments or characters.
+    status: planned
+  - id: sta-022
+    bot: starboard
+    group: Filters
+    name: Optional filter groups
+    description: Adjacent optional filters form a group where only one must pass.
+    status: planned
+  - id: sta-023
+    bot: starboard
+    group: Multiple boards and overrides
+    name: Several boards by channel, role or emoji
+    description: Settings overrides route messages to different board channels by source channel, channel type, author role or emoji.
+    status: planned
+  - id: sta-024
+    bot: starboard
+    group: Multiple boards and overrides
+    name: Override any setting per context
+    description: Overrides change thresholds, self-star, tiers, blacklists and filters for a channel, channel type, role or emoji.
+    status: planned
+  - id: sta-025
+    bot: starboard
+    group: Multiple boards and overrides
+    name: Override priority and inheritance
+    description: Overrides have a numeric priority, a type order, and can inherit from another override or from server lists.
+    status: planned
+  - id: sta-026
+    bot: starboard
+    group: Multiple boards and overrides
+    name: Age-restricted channel handling
+    description: Messages from age-restricted channels only reach boards that are also age-restricted.
+    status: done
+  - id: sta-027
+    bot: starboard
+    group: Autostar
+    name: Autostar channels
+    description: The bot adds the vote emojis to every message in chosen channels.
+    status: planned
+  - id: sta-028
+    bot: starboard
+    group: Autostar
+    name: Filters on autostar configs
+    description: Filters can be attached to one autostar configuration besides the server filters.
+    status: planned
+  - id: sta-029
+    bot: starboard
+    group: Display
+    name: Display tiers by star count
+    description: The star symbol and embed colour next to the count change at set thresholds.
+    status: planned
+  - id: sta-030
+    bot: starboard
+    group: Display
+    name: Author name and avatar display modes
+    description: Choose nickname, display name or username, and show or hide the avatar and an author mention.
+    status: planned
+  - id: sta-031
+    bot: starboard
+    group: Display
+    name: Show replied-to message
+    description: A snippet of the message being replied to appears on the board post.
+    status: done
+  - id: sta-032
+    bot: starboard
+    group: Display
+    name: Re-upload attachments
+    description: Videos, files and extra attachments are downloaded and uploaded again with the board post.
+    status: planned
+  - id: sta-033
+    bot: starboard
+    group: Display
+    name: Jump link style and link-or-button choice
+    description: Choose how the original message is linked, and list files and links as buttons or text.
+    status: planned
+  - id: sta-034
+    bot: starboard
+    group: Display
+    name: Limits on displayed content, embeds, media
+    description: Caps on characters, embeds, media items and total message length per board post.
+    status: planned
+  - id: sta-037
+    bot: starboard
+    group: Sync
+    name: Sync message edits to board
+    description: Board posts update when the original is edited.
+    status: building
+  - id: sta-038
+    bot: starboard
+    group: Sync
+    name: Sync message deletes to board
+    description: Deleting the original also deletes the board post.
+    status: building
+  - id: sta-039
+    bot: starboard
+    group: Sync
+    name: Behaviour when board post is deleted
+    description: Choose to do nothing, repost, freeze, or trash and freeze when a board post is deleted.
+    status: building
+  - id: sta-040
+    bot: starboard
+    group: Leaderboards and XP
+    name: Server leaderboards for stars
+    description: Rankings by total stars, times on the board, and most starred single message.
+    status: planned
+  - id: sta-041
+    bot: starboard
+    group: Leaderboards and XP
+    name: Custom leaderboards per override
+    description: Leaderboards count only stats earned under chosen overrides, with an optional display format.
+    status: planned
+  - id: sta-042
+    bot: starboard
+    group: Leaderboards and XP
+    name: User statistics commands
+    description: Per-server and worldwide star statistics for a user, computed from starred messages.
+    status: planned
+  - id: sta-043
+    bot: starboard
+    group: Leaderboards and XP
+    name: Leaderboard reset, per-user reset, auto-reset
+    description: Leaderboards can be cleared, a user removed, or cleared on an interval or day of the month.
+    status: planned
+  - id: sta-044
+    bot: starboard
+    group: Leaderboards and XP
+    name: Hall of fame list
+    description: Moderators add chosen messages to a separate hall of fame list shown by a command.
+    status: planned
+  - id: sta-045
+    bot: starboard
+    group: Rewards
+    name: Reward roles by stars or appearances
+    description: Roles are given automatically at a number of total stars, best message, board appearances or hall of fame entries.
+    status: planned
+  - id: sta-046
+    bot: starboard
+    group: Rewards
+    name: Keep or drop earlier reward roles
+    description: A setting decides whether members keep lower reward roles when they earn a higher one.
+    status: planned
+  - id: sta-047
+    bot: starboard
+    group: Moderator tools
+    name: Force message to board
+    description: A moderator posts a message to the board regardless of stars.
+    status: planned
+  - id: sta-048
+    bot: starboard
+    group: Moderator tools
+    name: Freeze, lock and trash messages
+    description: Moderators freeze a message's star count, lock it to the board, or trash it so it cannot be starred.
+    status: planned
+  - id: sta-049
+    bot: starboard
+    group: Moderator tools
+    name: Debug and recount a message
+    description: Commands explain why a message is not reaching the board, show its count, and recount reactions.
+    status: planned
+  - id: sta-053
+    bot: starboard
+    group: Browsing
+    name: Show or browse random starred messages
+    description: Commands show a given or random starred message.
+    status: planned
+  - id: sta-063
+    bot: starboard
+    group: Pins
+    name: Migrate pinned messages to a starboard
+    description: A command copies the pins of a channel into a named starboard.
+    status: planned
+  - id: sta-064
+    bot: starboard
+    group: Pins
+    name: Pin archive channel
+    description: Pinned messages are archived to a channel, optionally unpinned afterwards, for one channel or on demand.
+    status: planned
+  - id: sta-065
+    bot: starboard
+    group: Pins
+    name: Auto-pin popular messages
+    description: An automation preset pins messages that gather enough reactions.
+    status: planned
+  - id: sta-066
+    bot: starboard
+    group: Starboard
+    name: Weekly or monthly starboard recap
+    description: The bot posts the top starred messages of the week or month, with 1 to 25 winners.
+    status: planned
+  - id: sta-067
+    bot: starboard
+    group: Starboard
+    name: Starboard CSV export
+    description: Starboard data is exported as CSV, up to 25,000 rows.
+    status: planned
+  - id: tic-001
+    bot: tickets
+    group: Opening
+    name: Button panel opens a ticket
+    description: A posted message with a button; pressing it creates a private channel for the member and staff.
+    status: planned
+  - id: tic-002
+    bot: tickets
+    group: Opening
+    name: Select-menu panel with several categories
+    description: A dropdown on the panel lets the member choose the ticket type; each entry maps to a category or panel.
+    status: planned
+  - id: tic-003
+    bot: tickets
+    group: Opening
+    name: Multi-panel combining several panels
+    description: Several panels merged into one message as buttons or a dropdown.
+    status: planned
+  - id: tic-004
+    bot: tickets
+    group: Opening
+    name: Slash command to open a ticket
+    description: A /new or /open command creates a ticket without a panel.
+    status: planned
+  - id: tic-006
+    bot: tickets
+    group: Opening
+    name: Open ticket from message context menu
+    description: Right-clicking a message opens a ticket that references the message or its author.
+    status: planned
+  - id: tic-007
+    bot: tickets
+    group: Opening
+    name: "Staff context menu: prompt a user to open a ticket"
+    description: Staff right-click a user; the bot asks that user to confirm a button that creates the ticket.
+    status: planned
+  - id: tic-008
+    bot: tickets
+    group: Opening
+    name: Open ticket on behalf of a member
+    description: Staff create a ticket for another member, who becomes the ticket owner.
+    status: planned
+  - id: tic-011
+    bot: tickets
+    group: Opening
+    name: Confirmation step before ticket creation
+    description: The member confirms via a button before the ticket or thread is created.
+    status: planned
+  - id: tic-012
+    bot: tickets
+    group: Opening
+    name: Link button on a panel
+    description: A panel option that links out instead of opening a ticket.
+    status: planned
+  - id: tic-013
+    bot: tickets
+    group: Opening
+    name: Application panel with review channel
+    description: A form submission is posted to a review channel instead of opening a channel; reviewers approve or deny, roles granted on approval.
+    status: planned
+  - id: tic-014
+    bot: tickets
+    group: Opening
+    name: Application eligibility and reapply cooldown
+    description: Applications can require minimum account age and server age and set a reapply cooldown in days.
+    status: planned
+  - id: tic-017
+    bot: tickets
+    group: Opening
+    name: Quick setup wizard
+    description: A short wizard sets staff roles, log channel and a starter panel.
+    status: planned
+  - id: tic-018
+    bot: tickets
+    group: Panel and category settings
+    name: Per-panel support roles
+    description: Each panel or option has its own staff roles that see its tickets.
+    status: planned
+  - id: tic-019
+    bot: tickets
+    group: Panel and category settings
+    name: Additional observer roles
+    description: A second role group with different permissions, such as see but not talk.
+    status: planned
+  - id: tic-020
+    bot: tickets
+    group: Panel and category settings
+    name: Ticket naming scheme with variables
+    description: Channel name built from variables such as count, user and reason.
+    status: planned
+  - id: tic-023
+    bot: tickets
+    group: Panel and category settings
+    name: Different channel category per panel
+    description: Tickets of a panel are created under their own Discord category.
+    status: planned
+  - id: tic-024
+    bot: tickets
+    group: Panel and category settings
+    name: Category overflow
+    description: When a category holds 50 channels, new tickets go to further categories.
+    status: planned
+  - id: tic-025
+    bot: tickets
+    group: Panel and category settings
+    name: Move ticket to another category on close
+    description: Closed tickets move to a closed category instead of being deleted.
+    status: planned
+  - id: tic-027
+    bot: tickets
+    group: Panel and category settings
+    name: Welcome message with role pings
+    description: A customised first message in the ticket, with variables and optional role pings.
+    status: planned
+  - id: tic-029
+    bot: tickets
+    group: Panel and category settings
+    name: Role pings on ticket creation (global)
+    description: Support roles are mentioned when a ticket opens.
+    status: planned
+  - id: tic-030
+    bot: tickets
+    group: Panel and category settings
+    name: Required roles to open an option
+    description: Only members with chosen roles can use a button or option.
+    status: planned
+  - id: tic-031
+    bot: tickets
+    group: Panel and category settings
+    name: Blocked roles per button or option
+    description: Members with certain roles cannot use a button or option.
+    status: planned
+  - id: tic-033
+    bot: tickets
+    group: Panel and category settings
+    name: Blacklist of users
+    description: Staff block individual users from opening tickets.
+    status: planned
+  - id: tic-034
+    bot: tickets
+    group: Panel and category settings
+    name: Limit open tickets per member
+    description: Cap of tickets a member can have open per panel or server-wide.
+    status: planned
+  - id: tic-035
+    bot: tickets
+    group: Panel and category settings
+    name: Limit open tickets server-wide or per panel
+    description: Cap on all open tickets in a panel or the server.
+    status: planned
+  - id: tic-037
+    bot: tickets
+    group: Panel and category settings
+    name: Bypass roles for limits
+    description: Roles that skip the ticket limits.
+    status: planned
+  - id: tic-038
+    bot: tickets
+    group: Panel and category settings
+    name: Opening schedule or support hours
+    description: A per-day schedule with timezone; outside it members get a notice or the ticket message is replaced.
+    status: planned
+  - id: tic-039
+    bot: tickets
+    group: Panel and category settings
+    name: Ticket owner role changes on open or close
+    description: Roles are added or removed from the ticket owner when a ticket opens or closes.
+    status: planned
+  - id: tic-040
+    bot: tickets
+    group: Panel and category settings
+    name: Minimum account or server age to open
+    description: Members must have an account or server membership of minimum age.
+    status: planned
+  - id: tic-041
+    bot: tickets
+    group: Panel and category settings
+    name: Minimum length of first message
+    description: The opening message must have at least N characters.
+    status: planned
+  - id: tic-042
+    bot: tickets
+    group: Panel and category settings
+    name: Cooldown between tickets
+    description: Time a member must wait before opening another ticket.
+    status: planned
+  - id: tic-043
+    bot: tickets
+    group: Panel and category settings
+    name: Configurable language per server
+    description: Bot messages are translated; one language per server.
+    status: planned
+  - id: tic-155
+    bot: tickets
+    group: Panel and category settings
+    name: Custom labels, colours and emoji for buttons
+    description: Labels, colours and emoji of the panel and in-ticket buttons can be changed.
+    status: planned
+  - id: tic-162
+    bot: tickets
+    group: Panel and category settings
+    name: Ticket channels inherit category permissions
+    description: A switch makes new ticket channels use the permissions of their category.
+    status: planned
+  - id: tic-044
+    bot: tickets
+    group: Forms and questions
+    name: Modal questions at opening
+    description: A modal with questions appears before the ticket is created.
+    status: planned
+  - id: tic-045
+    bot: tickets
+    group: Forms and questions
+    name: "Question settings: required, min and max length, placeholder, multiline"
+    description: Per-question options for the modal.
+    status: planned
+  - id: tic-046
+    bot: tickets
+    group: Forms and questions
+    name: Select, user, role, channel and mentionable question types
+    description: Form fields that are pickers instead of text.
+    status: planned
+  - id: tic-048
+    bot: tickets
+    group: Forms and questions
+    name: Form answers shown as embed in ticket
+    description: A summary embed of the answers is attached to the ticket message.
+    status: planned
+  - id: tic-050
+    bot: tickets
+    group: Forms and questions
+    name: Change ticket topic later
+    description: A form lets the topic be edited.
+    status: planned
+  - id: tic-054
+    bot: tickets
+    group: In-ticket staff actions
+    name: Claim ticket
+    description: One staff member takes ownership of a ticket.
+    status: planned
+  - id: tic-055
+    bot: tickets
+    group: In-ticket staff actions
+    name: Unclaim or release
+    description: The claimer gives up ownership.
+    status: planned
+  - id: tic-056
+    bot: tickets
+    group: In-ticket staff actions
+    name: Claim modes that change channel permissions
+    description: Claiming can leave access alone, make others read-only, or hide the ticket from other staff.
+    status: planned
+  - id: tic-057
+    bot: tickets
+    group: In-ticket staff actions
+    name: Restrict unclaim and actions to claimer
+    description: Only the claimer can unclaim or use open, delete and transcript.
+    status: planned
+  - id: tic-058
+    bot: tickets
+    group: In-ticket staff actions
+    name: Claim renames or moves the channel
+    description: Claiming renames or moves a ticket to another category.
+    status: planned
+  - id: tic-059
+    bot: tickets
+    group: In-ticket staff actions
+    name: Transfer ticket to another staff member
+    description: A claimed ticket is handed to a named staff member.
+    status: planned
+  - id: tic-060
+    bot: tickets
+    group: In-ticket staff actions
+    name: Add member or role to ticket
+    description: Staff add extra users or roles to a ticket.
+    status: planned
+  - id: tic-061
+    bot: tickets
+    group: In-ticket staff actions
+    name: Remove member or role from ticket
+    description: Staff remove users or roles.
+    status: planned
+  - id: tic-062
+    bot: tickets
+    group: In-ticket staff actions
+    name: Rename ticket
+    description: Staff rename the ticket channel.
+    status: planned
+  - id: tic-063
+    bot: tickets
+    group: In-ticket staff actions
+    name: Move ticket to another category
+    description: Staff move a ticket to a different ticket category.
+    status: planned
+  - id: tic-065
+    bot: tickets
+    group: In-ticket staff actions
+    name: Priority levels
+    description: Priority shown as marker in the channel name.
+    status: planned
+  - id: tic-066
+    bot: tickets
+    group: In-ticket staff actions
+    name: Tags or snippets (saved replies)
+    description: Saved text staff send with a command, optionally mentioning the member.
+    status: planned
+  - id: tic-067
+    bot: tickets
+    group: In-ticket staff actions
+    name: Auto-answer tags by regex
+    description: Messages in chosen channels matching a regex trigger a tag reply.
+    status: planned
+  - id: tic-069
+    bot: tickets
+    group: In-ticket staff actions
+    name: Pin message by ticket members
+    description: Members without manage messages can pin in their own ticket.
+    status: planned
+  - id: tic-070
+    bot: tickets
+    group: In-ticket staff actions
+    name: Auto-pin ticket message
+    description: The first message is pinned so buttons stay reachable.
+    status: planned
+  - id: tic-071
+    bot: tickets
+    group: In-ticket staff actions
+    name: Private staff thread inside a ticket
+    description: A private thread on the ticket for internal staff discussion.
+    status: planned
+  - id: tic-075
+    bot: tickets
+    group: In-ticket staff actions
+    name: Awaiting-user-response category
+    description: A ticket is moved to a separate category while it waits for the user.
+    status: planned
+  - id: tic-076
+    bot: tickets
+    group: In-ticket staff actions
+    name: Add staff to thread tickets on-call
+    description: Staff toggle being pinged on new thread tickets.
+    status: planned
+  - id: tic-159
+    bot: tickets
+    group: In-ticket staff actions
+    name: Staff can only add roles below their own
+    description: Support staff may add or remove only roles lower than their highest support role.
+    status: planned
+  - id: tic-079
+    bot: tickets
+    group: Threads and voice
+    name: Thread tickets instead of channels
+    description: Tickets are private threads under a parent channel.
+    status: planned
+  - id: tic-084
+    bot: tickets
+    group: Threads and voice
+    name: Admin-only mode in a ticket
+    description: A toggle restricts the ticket to admin roles, excluding mod roles.
+    status: planned
+  - id: tic-085
+    bot: tickets
+    group: Closing and lifecycle
+    name: Close button on ticket
+    description: A button in the first message closes the ticket.
+    status: planned
+  - id: tic-086
+    bot: tickets
+    group: Closing and lifecycle
+    name: Two-step close confirmation
+    description: Close asks for confirmation; closed ticket offers reopen, delete and transcript buttons.
+    status: planned
+  - id: tic-087
+    bot: tickets
+    group: Closing and lifecycle
+    name: Close request approved by ticket owner
+    description: Staff ask the owner to confirm; accept or deny, optional auto-close delay.
+    status: planned
+  - id: tic-088
+    bot: tickets
+    group: Closing and lifecycle
+    name: Close reason
+    description: A reason is entered when closing and logged.
+    status: planned
+  - id: tic-089
+    bot: tickets
+    group: Closing and lifecycle
+    name: Anonymous close
+    description: Staff close without revealing their name.
+    status: planned
+  - id: tic-090
+    bot: tickets
+    group: Closing and lifecycle
+    name: Close all tickets at once
+    description: Closes every open ticket.
+    status: planned
+  - id: tic-091
+    bot: tickets
+    group: Closing and lifecycle
+    name: Scheduled close with natural time
+    description: Close in a delay such as 2 hours, optionally silent; cancelled on a new message.
+    status: planned
+  - id: tic-092
+    bot: tickets
+    group: Closing and lifecycle
+    name: Reopen closed ticket
+    description: A closed ticket is reopened.
+    status: planned
+  - id: tic-093
+    bot: tickets
+    group: Closing and lifecycle
+    name: Delete ticket command or button
+    description: A closed ticket channel is deleted.
+    status: planned
+  - id: tic-094
+    bot: tickets
+    group: Closing and lifecycle
+    name: Auto-close on inactivity
+    description: A ticket closes after a period without messages.
+    status: planned
+  - id: tic-096
+    bot: tickets
+    group: Closing and lifecycle
+    name: Auto-close when opener leaves
+    description: The ticket is closed when its owner leaves the server.
+    status: planned
+  - id: tic-097
+    bot: tickets
+    group: Closing and lifecycle
+    name: Auto-close when no first response
+    description: A ticket closes if staff or owner has not replied in time.
+    status: planned
+  - id: tic-098
+    bot: tickets
+    group: Closing and lifecycle
+    name: Exclude single ticket from auto-close
+    description: Staff exempt one ticket.
+    status: planned
+  - id: tic-100
+    bot: tickets
+    group: Closing and lifecycle
+    name: Silent thread close and recipient self-close
+    description: Recipients may close their own thread via emoji or command.
+    status: planned
+  - id: tic-101
+    bot: tickets
+    group: Closing and lifecycle
+    name: Snooze a thread
+    description: A thread is hidden or moved until the user writes again or time passes.
+    status: planned
+  - id: tic-102
+    bot: tickets
+    group: Closing and lifecycle
+    name: DM to owner on ticket create or close
+    description: A set message is DMed to the owner.
+    status: planned
+  - id: tic-154
+    bot: tickets
+    group: Closing and lifecycle
+    name: Resolve state separate from close
+    description: Staff mark a ticket resolved (issue fixed) or closed (dismissed); each state has its own category and message.
+    status: planned
+  - id: tic-158
+    bot: tickets
+    group: Closing and lifecycle
+    name: Auto-delete timer after close
+    description: A closed ticket channel is deleted automatically after a set delay.
+    status: planned
+  - id: tic-103
+    bot: tickets
+    group: Transcripts and logs
+    name: HTML transcript posted to channel
+    description: Transcript as HTML file posted to a transcript channel; Discord hosts the file.
+    status: planned
+  - id: tic-105
+    bot: tickets
+    group: Transcripts and logs
+    name: Text transcript on demand
+    description: A command returns a transcript file for a ticket.
+    status: planned
+  - id: tic-106
+    bot: tickets
+    group: Transcripts and logs
+    name: Auto-save transcript on close
+    description: A transcript is saved to the transcript channel when closed or deleted.
+    status: planned
+  - id: tic-107
+    bot: tickets
+    group: Transcripts and logs
+    name: DM transcript to ticket owner
+    description: The owner gets the transcript by DM on close.
+    status: planned
+  - id: tic-113
+    bot: tickets
+    group: Transcripts and logs
+    name: Attachment archive
+    description: Attachments from a ticket are posted as a ZIP.
+    status: planned
+  - id: tic-114
+    bot: tickets
+    group: Transcripts and logs
+    name: GDPR deletion or anonymisation by command
+    description: Users ask for transcript deletion or anonymisation.
+    status: planned
+  - id: tic-115
+    bot: tickets
+    group: Transcripts and logs
+    name: Ticket action log channel
+    description: Events such as create, close, reopen, rename, delete are logged.
+    status: planned
+  - id: tic-116
+    bot: tickets
+    group: Transcripts and logs
+    name: Ticket history in web dashboard
+    description: Open and recent tickets can be browsed, filtered and searched.
+    status: planned
+  - id: tic-160
+    bot: tickets
+    group: Transcripts and logs
+    name: Separate transcript channel for admin-only tickets
+    description: Transcripts of admin-only tickets go to their own channel.
+    status: planned
+  - id: tic-120
+    bot: tickets
+    group: Feedback and statistics
+    name: Star rating after close
+    description: The owner rates the support 1 to 5 stars after closing.
+    status: planned
+  - id: tic-121
+    bot: tickets
+    group: Feedback and statistics
+    name: Rating comment modes
+    description: Rating only, optional comment, or required comment.
+    status: planned
+  - id: tic-122
+    bot: tickets
+    group: Feedback and statistics
+    name: Exit survey form after close
+    description: A form after closing collects written feedback next to the rating.
+    status: planned
+  - id: tic-124
+    bot: tickets
+    group: Feedback and statistics
+    name: Ticket statistics dashboard
+    description: Volume, resolution time, rating trends per panel or server.
+    status: planned
+  - id: tic-125
+    bot: tickets
+    group: Feedback and statistics
+    name: Staff leaderboard and per-staff stats
+    description: Per-staff counts or performance.
+    status: planned
+  - id: tic-127
+    bot: tickets
+    group: DM-based modmail
+    name: Thread per member via DM
+    description: A DM to the bot opens a channel in the staff server; later DMs are relayed into it.
+    status: planned
+  - id: tic-128
+    bot: tickets
+    group: DM-based modmail
+    name: Reply relays to member DM
+    description: Staff reply with a command or without one.
+    status: planned
+  - id: tic-129
+    bot: tickets
+    group: DM-based modmail
+    name: Reply without command
+    description: Plain messages in a thread go to the member, normal or anonymous.
+    status: planned
+  - id: tic-130
+    bot: tickets
+    group: DM-based modmail
+    name: Anonymous replies
+    description: Replies hide the staff member's name with a custom name, avatar and tag.
+    status: planned
+  - id: tic-132
+    bot: tickets
+    group: DM-based modmail
+    name: Multi-server DM routing
+    description: If a member shares several servers with the bot, they choose which; =new switches.
+    status: planned
+  - id: tic-134
+    bot: tickets
+    group: DM-based modmail
+    name: Staff contact member (outbound)
+    description: Staff open a thread with a member, including group threads of up to 5.
+    status: planned
+  - id: tic-136
+    bot: tickets
+    group: DM-based modmail
+    name: Message edit and delete sync
+    description: Edits and deletions are mirrored between DM and thread.
+    status: planned
+  - id: tic-137
+    bot: tickets
+    group: DM-based modmail
+    name: Typing indicators and reaction relay
+    description: Typing and reactions are mirrored.
+    status: planned
+  - id: tic-138
+    bot: tickets
+    group: DM-based modmail
+    name: Mention alerts and subscriptions
+    description: Staff are alerted or subscribe to a thread.
+    status: planned
+  - id: tic-142
+    bot: tickets
+    group: DM-based modmail
+    name: Toggle ticket creation with reason
+    description: Staff disable new threads with a message shown to members.
+    status: planned
+  - id: pol-048
+    bot: tickets
+    group: Applications and forms
+    name: DM of result with reason
+    description: The applicant gets a DM on accept or deny; deny can carry a reason.
+    status: planned
+  - id: pol-050
+    bot: tickets
+    group: Applications and forms
+    name: Private interview thread
+    description: Staff open a private thread with the applicant from the review card.
+    status: planned
+  - id: pol-051
+    bot: tickets
+    group: Applications and forms
+    name: Staff voting with auto decision
+    description: Reviewers vote and the application is decided at a threshold.
+    status: planned
+  - id: pol-052
+    bot: tickets
+    group: Applications and forms
+    name: Web application form
+    description: Applicants fill the form on a web page instead of in Discord.
+    status: planned
+  - id: pol-055
+    bot: tickets
+    group: Applications and forms
+    name: Review dashboard with statistics
+    description: Searchable queue plus acceptance rate and median response time.
+    status: planned
+  - id: pol-056
+    bot: tickets
+    group: Applications and forms
+    name: Form templates
+    description: Preset forms for staff, whitelists, partnerships, teams and similar.
+    status: planned
+  - id: pol-058
+    bot: tickets
+    group: Applications and forms
+    name: Application status command
+    description: Applicants check the state of their application.
+    status: planned
+  - id: pol-059
+    bot: tickets
+    group: Applications and forms
+    name: Overdue review reminder
+    description: The review channel is reminded about applications waiting more than a day.
+    status: planned
+  - id: pol-085
+    bot: tickets
+    group: Applications and forms
+    name: Roles added or removed on submission
+    description: Submitting a form gives or removes roles on the submitter before any review.
+    status: planned
+  - id: pol-086
+    bot: tickets
+    group: Applications and forms
+    name: Anonymous form submissions
+    description: Submissions hide the applicant's identity from reviewers.
+    status: planned
+  - id: pol-104
+    bot: tickets
+    group: Applications and forms
+    name: Submissions as forum posts
+    description: Appeals open as posts in a forum channel with auto tags and a resolve action such as archive or lock.
+    status: planned
+  - id: mod-001
+    bot: moderation
+    group: Bans
+    name: Ban a member
+    description: Bans a member with an optional reason and optional deletion of recent messages.
+    status: planned
+  - id: mod-002
+    bot: moderation
+    group: Bans
+    name: Temporary ban (tempban)
+    description: Bans for a set time and lifts the ban automatically.
+    status: planned
+  - id: mod-003
+    bot: moderation
+    group: Bans
+    name: Softban
+    description: Bans and immediately unbans to purge a member's recent messages.
+    status: planned
+  - id: mod-005
+    bot: moderation
+    group: Bans
+    name: Ban by user ID (not in server)
+    description: Bans a user who is not (or no longer) a member, by ID.
+    status: planned
+  - id: mod-006
+    bot: moderation
+    group: Bans
+    name: Mass ban
+    description: Bans several users in one command.
+    status: planned
+  - id: mod-007
+    bot: moderation
+    group: Bans
+    name: Unban
+    description: Lifts a ban by user ID.
+    status: planned
+  - id: mod-008
+    bot: moderation
+    group: Bans
+    name: Mass unban
+    description: Lifts bans for several users in one command.
+    status: planned
+  - id: mod-009
+    bot: moderation
+    group: Bans
+    name: Default days of messages deleted on ban
+    description: Server-wide default for how many days of messages a ban removes (0 to 7).
+    status: planned
+  - id: mod-010
+    bot: moderation
+    group: Bans
+    name: Default tempban duration
+    description: Sets the length a tempban uses when none is given.
+    status: planned
+  - id: mod-012
+    bot: moderation
+    group: Kick and timeout
+    name: Kick
+    description: Removes a member from the server with a reason.
+    status: planned
+  - id: mod-013
+    bot: moderation
+    group: Kick and timeout
+    name: Kick with message cleanup
+    description: Kick that also deletes a number of the member's recent messages.
+    status: planned
+  - id: mod-014
+    bot: moderation
+    group: Kick and timeout
+    name: Timeout (Discord native)
+    description: Applies a Discord timeout for a set duration.
+    status: planned
+  - id: mod-015
+    bot: moderation
+    group: Kick and timeout
+    name: Remove timeout
+    description: Lifts an active timeout early.
+    status: planned
+  - id: mod-016
+    bot: moderation
+    group: Kick and timeout
+    name: Default timeout or mute duration
+    description: Server default length when no duration is typed.
+    status: planned
+  - id: mod-017
+    bot: moderation
+    group: Mutes
+    name: Role-based mute
+    description: Applies a Muted role, with optional duration, and removes it on unmute.
+    status: planned
+  - id: mod-018
+    bot: moderation
+    group: Mutes
+    name: Channel-only mute
+    description: Mutes a member in one text channel (or the parent of a thread) only.
+    status: planned
+  - id: mod-019
+    bot: moderation
+    group: Mutes
+    name: Mass mute and force mute
+    description: Mutes several members at once, or mutes a user not in the server.
+    status: planned
+  - id: mod-024
+    bot: moderation
+    group: Mutes
+    name: Change duration of an existing punishment
+    description: Edits how long an existing mute or ban lasts, by case ID.
+    status: planned
+  - id: mod-087
+    bot: moderation
+    group: Mutes
+    name: Extend timeouts beyond 28 days
+    description: Applies timeouts longer than Discord's limit by re-applying them until the set end.
+    status: planned
+  - id: mod-088
+    bot: moderation
+    group: Mutes
+    name: Jail a member by command
+    description: Moves a member into a jail role and channel with restricted access, and releases them on unjail.
+    status: planned
+  - id: mod-025
+    bot: moderation
+    group: Voice moderation
+    name: Voice mute and unmute
+    description: Server-mutes a member in their current voice channel.
+    status: planned
+  - id: mod-026
+    bot: moderation
+    group: Voice moderation
+    name: Voice ban (speak and listen block)
+    description: Stops a member from speaking or listening in voice channels until lifted.
+    status: planned
+  - id: mod-027
+    bot: moderation
+    group: Voice moderation
+    name: Voice kick
+    description: Disconnects a member from a voice channel.
+    status: planned
+  - id: mod-028
+    bot: moderation
+    group: Voice moderation
+    name: Deafen with reason
+    description: Deafens a member in voice and records a reason.
+    status: planned
+  - id: mod-029
+    bot: moderation
+    group: Warnings and notes
+    name: Warn a member
+    description: Records a warning against a member with a reason.
+    status: planned
+  - id: mod-031
+    bot: moderation
+    group: Warnings and notes
+    name: Preset warning reasons
+    description: Named reasons with fixed point values that moderators pick from.
+    status: planned
+  - id: mod-033
+    bot: moderation
+    group: Warnings and notes
+    name: Warn thresholds that trigger actions
+    description: Automatic punishment when warnings or strikes reach a set number.
+    status: planned
+  - id: mod-034
+    bot: moderation
+    group: Warnings and notes
+    name: Warning decay or expiry
+    description: Warnings lose weight or expire after a set time.
+    status: planned
+  - id: mod-035
+    bot: moderation
+    group: Warnings and notes
+    name: List, edit and delete warnings
+    description: Shows a member's warnings, edits a warning's text, removes one or all.
+    status: planned
+  - id: mod-037
+    bot: moderation
+    group: Warnings and notes
+    name: Member views own warnings
+    description: Lets a member list their own warnings.
+    status: planned
+  - id: mod-038
+    bot: moderation
+    group: Warnings and notes
+    name: Private staff notes
+    description: Notes on a member visible only to staff.
+    status: planned
+  - id: mod-039
+    bot: moderation
+    group: Warnings and notes
+    name: Confirmation prompt on repeat offender
+    description: Asks a moderator to confirm a warning when the member already has several.
+    status: planned
+  - id: mod-091
+    bot: moderation
+    group: Warnings and notes
+    name: Punish members by name
+    description: Warns, mutes, kicks or bans all members whose name matches a given text.
+    status: planned
+  - id: mod-093
+    bot: moderation
+    group: Warnings and notes
+    name: Review punishment in a modal first
+    description: Opens a form to review and edit the punishment before it is applied, per command or always.
+    status: planned
+  - id: mod-096
+    bot: moderation
+    group: Warnings and notes
+    name: Moderation context-menu commands
+    description: Right-click actions on a user or message to warn, kick, mute, ban or prune.
+    status: planned
+  - id: mod-040
+    bot: moderation
+    group: Cases and history
+    name: Numbered moderation cases
+    description: Every action is stored as a numbered case with moderator, target and reason.
+    status: planned
+  - id: mod-041
+    bot: moderation
+    group: Cases and history
+    name: View a case by number
+    description: Shows one case in full.
+    status: planned
+  - id: mod-042
+    bot: moderation
+    group: Cases and history
+    name: Case history per member
+    description: Lists all cases for one member.
+    status: planned
+  - id: mod-043
+    bot: moderation
+    group: Cases and history
+    name: Edit case reason
+    description: Changes the reason stored on an existing case.
+    status: planned
+  - id: mod-044
+    bot: moderation
+    group: Cases and history
+    name: Delete or revoke a case
+    description: Removes a case or marks it revoked.
+    status: planned
+  - id: mod-048
+    bot: moderation
+    group: Cases and history
+    name: Cases for actions done outside the bot
+    description: Creates cases from audit log events such as manual bans, kicks and timeouts.
+    status: planned
+  - id: mod-049
+    bot: moderation
+    group: Cases and history
+    name: Mod log channel
+    description: Posts each action with moderator and reason to a staff channel.
+    status: planned
+  - id: mod-051
+    bot: moderation
+    group: Cases and history
+    name: Active timed punishments list
+    description: Lists a user's active timed mutes or bans.
+    status: planned
+  - id: mod-052
+    bot: moderation
+    group: Cases and history
+    name: Moderator statistics
+    description: Shows counts of actions per moderator.
+    status: planned
+  - id: mod-097
+    bot: moderation
+    group: Cases and history
+    name: Bulk edit, close or delete cases
+    description: Filter cases by type, open state or mass cases and then edit, close or delete them together.
+    status: planned
+  - id: mod-055
+    bot: moderation
+    group: Around a punishment
+    name: DM to member on punishment
+    description: Sends the punished member a message with the reason.
+    status: planned
+  - id: mod-056
+    bot: moderation
+    group: Around a punishment
+    name: Custom punishment message templates
+    description: Editable text with placeholders sent to the member or posted in a channel.
+    status: planned
+  - id: mod-057
+    bot: moderation
+    group: Around a punishment
+    name: Hide moderator name in DM
+    description: Option to omit the moderator's name from the member's DM.
+    status: planned
+  - id: mod-059
+    bot: moderation
+    group: Around a punishment
+    name: Appeal link or site
+    description: Banned members get a place to appeal.
+    status: planned
+  - id: mod-060
+    bot: moderation
+    group: Around a punishment
+    name: Proof attachment
+    description: Attaches evidence to a warn or ban.
+    status: planned
+  - id: mod-061
+    bot: moderation
+    group: Around a punishment
+    name: Require reason for actions
+    description: Refuses mod actions that have no reason.
+    status: planned
+  - id: mod-062
+    bot: moderation
+    group: Around a punishment
+    name: Role hierarchy check
+    description: Refuses actions against members equal or above the moderator.
+    status: planned
+  - id: mod-063
+    bot: moderation
+    group: Around a punishment
+    name: Immune roles and trusted admins
+    description: Members the bot never punishes.
+    status: planned
+  - id: mod-065
+    bot: moderation
+    group: Around a punishment
+    name: Member report command
+    description: Member reports another member to a staff report channel.
+    status: planned
+  - id: mod-068
+    bot: moderation
+    group: Around a punishment
+    name: Rename a member's nickname
+    description: Changes a member's server nickname.
+    status: planned
+  - id: mod-104
+    bot: moderation
+    group: Around a punishment
+    name: Delete moderation command after use
+    description: Removes the moderator's command message or answers privately so staff actions stay quiet.
+    status: planned
+  - id: mod-105
+    bot: moderation
+    group: Around a punishment
+    name: Appeal review buttons with reason
+    description: Appeals arrive in a channel with approve and reject buttons, with a reason prompt and history view.
+    status: planned
+  - id: mod-109
+    bot: moderation
+    group: Around a punishment
+    name: Anonymous replies to appellants
+    description: Staff message the appellant anonymously and the member answers by DM.
+    status: planned
+  - id: mod-110
+    bot: moderation
+    group: Around a punishment
+    name: Report review buttons
+    description: Reports show accept and ignore buttons that can run commands, open cases or delete the message.
+    status: planned
+  - id: mod-111
+    bot: moderation
+    group: Around a punishment
+    name: Report blacklist
+    description: Staff block members from sending reports or ignore all reports.
+    status: planned
+  - id: mod-069
+    bot: moderation
+    group: Channel control and purge
+    name: Slowmode command
+    description: Sets slowmode on a channel or thread, optionally timed.
+    status: planned
+  - id: mod-070
+    bot: moderation
+    group: Channel control and purge
+    name: Lock a channel
+    description: Locks a channel for members, optionally with a timer and message.
+    status: planned
+  - id: mod-071
+    bot: moderation
+    group: Channel control and purge
+    name: Lockdown of several channels
+    description: Locks and unlocks several channels at once.
+    status: planned
+  - id: mod-072
+    bot: moderation
+    group: Channel control and purge
+    name: Purge by count
+    description: Deletes the last N messages in a channel.
+    status: planned
+  - id: mod-073
+    bot: moderation
+    group: Channel control and purge
+    name: Purge by user
+    description: Deletes a given user's recent messages.
+    status: planned
+  - id: mod-074
+    bot: moderation
+    group: Channel control and purge
+    name: Purge bot messages
+    description: Deletes bot and command messages only.
+    status: planned
+  - id: mod-075
+    bot: moderation
+    group: Channel control and purge
+    name: Purge by text or regex
+    description: Deletes messages matching text or a regular expression.
+    status: planned
+  - id: mod-076
+    bot: moderation
+    group: Channel control and purge
+    name: Purge with attachments, links, invites, embeds
+    description: Deletes only messages that have the chosen content type.
+    status: planned
+  - id: mod-077
+    bot: moderation
+    group: Channel control and purge
+    name: Purge range by message ID or age
+    description: Deletes before, after or between message IDs, or by age window.
+    status: planned
+  - id: mod-078
+    bot: moderation
+    group: Channel control and purge
+    name: Purge duplicate messages
+    description: Removes repeated messages and keeps one.
+    status: planned
+  - id: mod-079
+    bot: moderation
+    group: Channel control and purge
+    name: Skip pinned messages when purging
+    description: Excludes pinned messages from a purge.
+    status: planned
+  - id: mod-115
+    bot: moderation
+    group: Channel control and purge
+    name: Blind lock hides channels
+    description: Lock variant that also hides channels from members.
+    status: planned
+  - id: mod-121
+    bot: moderation
+    group: Channel control and purge
+    name: Remove reactions in bulk
+    description: Purges reactions from recent messages instead of the messages.
+    status: planned
+  - id: aut-001
+    bot: moderation
+    group: Message filters
+    name: Message rate spam filter
+    description: Acts when one user sends N messages within T seconds.
+    status: planned
+  - id: aut-002
+    bot: moderation
+    group: Message filters
+    name: Channel-wide flood filter
+    description: Counts messages in a channel regardless of author and reacts to a flood.
+    status: planned
+  - id: aut-003
+    bot: moderation
+    group: Message filters
+    name: Auto-lock channel on flood
+    description: Locks the channel for a set time (or until unlock) when the flood threshold is hit.
+    status: planned
+  - id: aut-005
+    bot: moderation
+    group: Message filters
+    name: Duplicate message filter
+    description: Detects the same message repeated by a user.
+    status: planned
+  - id: aut-007
+    bot: moderation
+    group: Message filters
+    name: Capital letters filter
+    description: Acts when the share of upper-case letters in a message is too high.
+    status: planned
+  - id: aut-008
+    bot: moderation
+    group: Message filters
+    name: Mass mention filter (per message)
+    description: Acts when a message mentions more than N unique users.
+    status: planned
+  - id: aut-011
+    bot: moderation
+    group: Message filters
+    name: Emoji spam filter
+    description: Acts on too many emojis in a message or window.
+    status: planned
+  - id: aut-012
+    bot: moderation
+    group: Message filters
+    name: Newline and line-count filter
+    description: Acts on messages with too many lines.
+    status: planned
+  - id: aut-013
+    bot: moderation
+    group: Message filters
+    name: Message length filter
+    description: Acts on messages longer or shorter than a set number of characters.
+    status: planned
+  - id: aut-014
+    bot: moderation
+    group: Message filters
+    name: Attachment spam filter
+    description: Acts when a user or channel posts N attachments within T seconds.
+    status: planned
+  - id: aut-015
+    bot: moderation
+    group: Message filters
+    name: Require or forbid attachments
+    description: Matches messages with or without attachments, for media-only style rules.
+    status: planned
+  - id: aut-016
+    bot: moderation
+    group: Message filters
+    name: Link-rate filter
+    description: Acts when a user or channel posts N links within T seconds.
+    status: planned
+  - id: aut-017
+    bot: moderation
+    group: Message filters
+    name: Any-link filter
+    description: Matches any message containing a valid link.
+    status: planned
+  - id: aut-018
+    bot: moderation
+    group: Message filters
+    name: Domain allowlist and denylist
+    description: Allows only listed domains or blocks listed domains, subdomains included.
+    status: planned
+  - id: aut-019
+    bot: moderation
+    group: Message filters
+    name: Invite link filter
+    description: Deletes or punishes invites to other servers.
+    status: planned
+  - id: aut-022
+    bot: moderation
+    group: Message filters
+    name: Google Safe Browsing link check
+    description: Flags links that Google marks as malicious.
+    status: planned
+  - id: aut-023
+    bot: moderation
+    group: Message filters
+    name: Scam link list filter
+    description: Flags links on a scam or phishing list.
+    status: planned
+  - id: aut-024
+    bot: moderation
+    group: Message filters
+    name: Word denylist
+    description: Matches listed words, with optional whole-word matching.
+    status: planned
+  - id: aut-026
+    bot: moderation
+    group: Message filters
+    name: Regex message filter
+    description: Matches messages (or non-matches) against a regular expression.
+    status: planned
+  - id: aut-028
+    bot: moderation
+    group: Message filters
+    name: Per-word strike values
+    description: Assigns different strike counts to different words, phrases or regexes.
+    status: planned
+  - id: aut-029
+    bot: moderation
+    group: Message filters
+    name: Visually-similar character matching
+    description: Normalises look-alike characters before matching words and regex.
+    status: planned
+  - id: aut-030
+    bot: moderation
+    group: Message filters
+    name: Custom-status and name filtering
+    description: Applies word matches to custom status text or to usernames and nicknames.
+    status: planned
+  - id: aut-033
+    bot: moderation
+    group: Message filters
+    name: Auto-dehoist
+    description: Strips hoisting characters from names so users do not top the member list.
+    status: planned
+  - id: aut-034
+    bot: moderation
+    group: Message filters
+    name: Media scanning flags (explicit, gore, self-harm)
+    description: Reacts to attachments or embeds that Discord's own scanning flags.
+    status: planned
+  - id: aut-035
+    bot: moderation
+    group: Message filters
+    name: Honeypot channels
+    description: Bait channels; anyone posting there is banned, soft-banned or jailed.
+    status: planned
+  - id: aut-037
+    bot: moderation
+    group: Message filters
+    name: Forwarded message conditions
+    description: Rule matches or skips messages containing forwards.
+    status: planned
+  - id: aut-111
+    bot: moderation
+    group: Message filters
+    name: Zalgo text filter
+    description: Acts on messages containing stacked combining characters (zalgo text).
+    status: planned
+  - id: aut-112
+    bot: moderation
+    group: Message filters
+    name: Spoiler filter
+    description: Acts on messages with text or image spoilers.
+    status: planned
+  - id: aut-114
+    bot: moderation
+    group: Message filters
+    name: Masked link filter
+    description: Acts on markdown links whose text hides the real address.
+    status: planned
+  - id: aut-117
+    bot: moderation
+    group: Message filters
+    name: Unsafe file type filter
+    description: Deletes attachments outside a safe-format list, or matches by attachment type or MIME type.
+    status: planned
+  - id: aut-119
+    bot: moderation
+    group: Message filters
+    name: Image scam detection
+    description: Acts when the same image appears in several channels within a short time.
+    status: planned
+  - id: aut-120
+    bot: moderation
+    group: Message filters
+    name: Thread name filter
+    description: Applies filters to the names of new threads, or counts thread creation as spam.
+    status: planned
+  - id: aut-038
+    bot: moderation
+    group: Exemptions and conditions
+    name: Ignored roles and channels (global)
+    description: Exempts roles and channels from all filters.
+    status: planned
+  - id: aut-039
+    bot: moderation
+    group: Exemptions and conditions
+    name: Per-filter exempt roles and channels
+    description: Each filter has its own role and channel exceptions.
+    status: planned
+  - id: aut-040
+    bot: moderation
+    group: Exemptions and conditions
+    name: Account-age and member-duration conditions
+    description: Rule applies only if account or membership is older or younger than N minutes.
+    status: planned
+  - id: aut-043
+    bot: moderation
+    group: Actions and punishment ladders
+    name: Delete message
+    description: Removes the triggering message.
+    status: planned
+  - id: aut-044
+    bot: moderation
+    group: Actions and punishment ladders
+    name: Warn, mute, kick, ban from a rule
+    description: Rule effects that punish the user, with optional duration and reason.
+    status: planned
+  - id: aut-045
+    bot: moderation
+    group: Actions and punishment ladders
+    name: Native timeout action
+    description: Uses Discord timeouts instead of a muted role.
+    status: planned
+  - id: aut-046
+    bot: moderation
+    group: Actions and punishment ladders
+    name: Give or remove role, temporary
+    description: Rule adds or removes a role, optionally for a set duration.
+    status: planned
+  - id: aut-047
+    bot: moderation
+    group: Actions and punishment ladders
+    name: Enable slowmode on trigger
+    description: Turns channel slowmode on when a rule fires.
+    status: planned
+  - id: aut-048
+    bot: moderation
+    group: Actions and punishment ladders
+    name: Send alert or message from rule
+    description: Posts an alert embed or custom text (placeholders) to a channel.
+    status: planned
+  - id: aut-049
+    bot: moderation
+    group: Actions and punishment ladders
+    name: Delete user's recent messages
+    description: Bulk-deletes the offender's recent messages within a maximum age.
+    status: planned
+  - id: aut-126
+    bot: moderation
+    group: Actions and punishment ladders
+    name: Send hit to moderators for a decision
+    description: Rule posts the offending message for moderators to approve a punishment by reaction or button.
+    status: planned
+  - id: aut-058
+    bot: moderation
+    group: Discord native AutoMod management
+    name: Native AutoMod rule dashboard
+    description: Bot UI that creates and edits Discord AutoMod rules.
+    status: planned
+  - id: aut-060
+    bot: moderation
+    group: Discord native AutoMod management
+    name: Native-rule hook with extra actions
+    description: Reacts when a native rule fires (warn, role, slowmode, alert).
+    status: planned
+  - id: aut-063
+    bot: moderation
+    group: Anti-raid
+    name: Join-rate detection
+    description: Triggers when joins exceed N in T seconds.
+    status: planned
+  - id: aut-065
+    bot: moderation
+    group: Anti-raid
+    name: Account-age gate
+    description: Acts on accounts younger than a minimum age.
+    status: planned
+  - id: aut-066
+    bot: moderation
+    group: Anti-raid
+    name: No-avatar gate
+    description: Acts on joiners with the default avatar.
+    status: planned
+  - id: aut-067
+    bot: moderation
+    group: Anti-raid
+    name: Raid mode with channel lockdown
+    description: On trigger locks chosen channels, pauses welcome messages and punishes joiners.
+    status: planned
+  - id: aut-069
+    bot: moderation
+    group: Anti-raid
+    name: Mass-ban recent joiners
+    description: Ban or kick everyone who joined in a time window or above a score.
+    status: planned
+  - id: aut-072
+    bot: moderation
+    group: Anti-raid
+    name: Raid report channel and false-negative reporting
+    description: Raid actions logged; missed raids reported via command.
+    status: planned
+  - id: aut-077
+    bot: moderation
+    group: Anti-raid
+    name: Whitelist single join
+    description: Lets a listed user join once without filtering.
+    status: planned
+  - id: aut-082
+    bot: moderation
+    group: Anti-raid
+    name: Lockdown modes
+    description: Lock a channel, the server, roles, joins or invites.
+    status: planned
+  - id: aut-128
+    bot: moderation
+    group: Anti-raid
+    name: Raid detection by young-account share
+    description: Raid triggers when a given share of recent joiners are young accounts.
+    status: planned
+  - id: aut-083
+    bot: moderation
+    group: Anti-nuke
+    name: Mass ban and kick limits
+    description: Per-user count of bans or kicks in a window triggers punishment.
+    status: planned
+  - id: aut-084
+    bot: moderation
+    group: Anti-nuke
+    name: Channel create and delete limits
+    description: Limits on channel creation and deletion per user.
+    status: planned
+  - id: aut-085
+    bot: moderation
+    group: Anti-nuke
+    name: Role create and delete limits
+    description: Limits on role creation and deletion per user.
+    status: planned
+  - id: aut-086
+    bot: moderation
+    group: Anti-nuke
+    name: Emoji delete protection
+    description: Punishes mass or any emoji deletion.
+    status: planned
+  - id: aut-087
+    bot: moderation
+    group: Anti-nuke
+    name: Webhook creation and deletion tracking
+    description: Punishes webhook creation or deletion.
+    status: planned
+  - id: aut-089
+    bot: moderation
+    group: Anti-nuke
+    name: Bot-add protection
+    description: Kicks bots added without whitelist and punishes the adder.
+    status: planned
+  - id: aut-091
+    bot: moderation
+    group: Anti-nuke
+    name: Admin-role assignment watchdog
+    description: Removes the role and punishes the giver when an admin role is assigned.
+    status: planned
+  - id: aut-092
+    bot: moderation
+    group: Anti-nuke
+    name: Permission watchdog
+    description: Reverts grants of dangerous permissions and can punish the grantor.
+    status: planned
+  - id: aut-094
+    bot: moderation
+    group: Anti-nuke
+    name: Channel and role rename protection
+    description: Punishes renames of channels or roles.
+    status: planned
+  - id: aut-095
+    bot: moderation
+    group: Anti-nuke
+    name: Invite delete protection
+    description: Punishes deletion of invites.
+    status: planned
+  - id: aut-096
+    bot: moderation
+    group: Anti-nuke
+    name: Mention-spam anti-nuke limit
+    description: Limits @everyone and @here pings per user; admins exempt.
+    status: planned
+  - id: aut-097
+    bot: moderation
+    group: Anti-nuke
+    name: Quarantine of offenders
+    description: Offenders are moved into a restricted role or have roles cleared.
+    status: planned
+  - id: aut-099
+    bot: moderation
+    group: Anti-nuke
+    name: Anti-nuke whitelist
+    description: Exempt users or roles from anti-nuke, per trigger or globally.
+    status: planned
+  - id: aut-100
+    bot: moderation
+    group: Anti-nuke
+    name: Antinuke admins
+    description: Delegated users allowed to configure antinuke besides the owner.
+    status: planned
+  - id: aut-103
+    bot: moderation
+    group: Anti-nuke
+    name: Owner notification of nuke attempt
+    description: DM or alert to the owner.
+    status: planned
+  - id: aut-110
+    bot: moderation
+    group: Verification gates
+    name: Allowlist and passcode entry
+    description: Only listed IDs, or members with a shared code, get in.
+    status: planned
+  - id: aut-136
+    bot: moderation
+    group: Verification gates
+    name: "Join gate: account creation date"
+    description: Matches accounts created on or around a given date.
+    status: planned
+  - id: log-001
+    bot: moderation
+    group: Events
+    name: Message deleted log
+    description: Posts the deleted message with author and channel when a message is deleted.
+    status: planned
+  - id: log-002
+    bot: moderation
+    group: Events
+    name: Message edited log
+    description: Posts old and new text when a message is edited.
+    status: planned
+  - id: log-003
+    bot: moderation
+    group: Events
+    name: Bulk delete log
+    description: Logs purges and multi-message deletes as one entry.
+    status: planned
+  - id: log-004
+    bot: moderation
+    group: Events
+    name: Deleted message without cached content
+    description: Logs the delete without text or author when the message is older than the cache.
+    status: planned
+  - id: log-006
+    bot: moderation
+    group: Events
+    name: Deleted-message flags for invite links and ghost pings
+    description: Marks deleted-message logs that contained invite links or pinged someone.
+    status: planned
+  - id: log-008
+    bot: moderation
+    group: Events
+    name: Pins and unpins log
+    description: Logs when a message is pinned or unpinned.
+    status: planned
+  - id: log-011
+    bot: moderation
+    group: Events
+    name: Member join log
+    description: Logs a member joining.
+    status: planned
+  - id: log-012
+    bot: moderation
+    group: Events
+    name: Member leave log
+    description: Logs a member leaving.
+    status: planned
+  - id: log-013
+    bot: moderation
+    group: Events
+    name: Member join with prior records
+    description: Logs a join with a note that the user has earlier moderation records.
+    status: planned
+  - id: log-014
+    bot: moderation
+    group: Events
+    name: Ban and unban log
+    description: Logs bans and unbans with moderator and reason.
+    status: planned
+  - id: log-015
+    bot: moderation
+    group: Events
+    name: Kick log
+    description: Logs kicks.
+    status: planned
+  - id: log-016
+    bot: moderation
+    group: Events
+    name: Timeout and timeout-removed log
+    description: Logs timeouts and their removal.
+    status: planned
+  - id: log-018
+    bot: moderation
+    group: Events
+    name: Role given and taken log
+    description: Logs roles added to or removed from a member.
+    status: planned
+  - id: log-019
+    bot: moderation
+    group: Events
+    name: Nickname change log
+    description: Logs nickname changes.
+    status: planned
+  - id: log-020
+    bot: moderation
+    group: Events
+    name: Server avatar change log
+    description: Logs a member's server-specific avatar change.
+    status: planned
+  - id: log-021
+    bot: moderation
+    group: Events
+    name: Members pruned log
+    description: Logs a member prune.
+    status: planned
+  - id: log-022
+    bot: moderation
+    group: Events
+    name: Bot added and removed log
+    description: Logs bots joining or leaving the server.
+    status: planned
+  - id: log-023
+    bot: moderation
+    group: Events
+    name: Voice join, leave and move log
+    description: Logs members joining, leaving or moving between voice channels.
+    status: planned
+  - id: log-024
+    bot: moderation
+    group: Events
+    name: Voice mute and deafen log
+    description: Logs server mute, unmute, deafen, undeafen and disconnects; Pro shows the moderator.
+    status: planned
+  - id: log-026
+    bot: moderation
+    group: Events
+    name: Stage events log
+    description: Logs stage start, end, update, speaker invites and new speakers.
+    status: planned
+  - id: log-028
+    bot: moderation
+    group: Events
+    name: Channel create, delete and update log
+    description: Logs channel changes.
+    status: planned
+  - id: log-029
+    bot: moderation
+    group: Events
+    name: Channel permission overwrite log
+    description: Logs permission overwrites added, removed or changed on a channel.
+    status: planned
+  - id: log-031
+    bot: moderation
+    group: Events
+    name: Role create, delete and update log
+    description: Logs role changes.
+    status: planned
+  - id: log-033
+    bot: moderation
+    group: Events
+    name: Emoji create, delete and update log
+    description: Logs custom emoji changes.
+    status: planned
+  - id: log-034
+    bot: moderation
+    group: Events
+    name: Sticker create, delete and update log
+    description: Logs sticker changes.
+    status: planned
+  - id: log-035
+    bot: moderation
+    group: Events
+    name: Soundboard sound log
+    description: Logs soundboard sounds added, deleted or updated.
+    status: planned
+  - id: log-036
+    bot: moderation
+    group: Events
+    name: Server settings change log
+    description: Logs changes to server name, settings, icon and banner.
+    status: planned
+  - id: log-037
+    bot: moderation
+    group: Events
+    name: Boost and boost removal log
+    description: Logs server boosts and removed boosts.
+    status: planned
+  - id: log-038
+    bot: moderation
+    group: Events
+    name: Scheduled event log
+    description: Logs scheduled events created, deleted or updated.
+    status: planned
+  - id: log-039
+    bot: moderation
+    group: Events
+    name: Invite create and delete log
+    description: Logs creation and deletion of invites.
+    status: planned
+  - id: log-040
+    bot: moderation
+    group: Events
+    name: Thread create, update and delete log
+    description: Logs threads created, updated or deleted.
+    status: planned
+  - id: log-043
+    bot: moderation
+    group: Events
+    name: Webhook create, delete and modify log
+    description: Logs webhook changes and avatar updates.
+    status: planned
+  - id: log-045
+    bot: moderation
+    group: Events
+    name: Native AutoMod rule log
+    description: Logs native AutoMod rules created, updated or deleted.
+    status: planned
+  - id: log-047
+    bot: moderation
+    group: Events
+    name: Bot's own automod action log
+    description: Logs actions taken by the bot's own automod, censor and spam detection.
+    status: planned
+  - id: log-084
+    bot: moderation
+    group: Events
+    name: Username and global avatar change log
+    description: Logs changes to a member's username or account-wide avatar.
+    status: planned
+  - id: log-053
+    bot: moderation
+    group: Organisation
+    name: Main log channel with per-category channels
+    description: One main channel plus category channels, each following main, its own channel, or off.
+    status: planned
+  - id: log-054
+    bot: moderation
+    group: Organisation
+    name: Own channel per log type
+    description: Each single event type can post to its own channel.
+    status: planned
+  - id: log-055
+    bot: moderation
+    group: Organisation
+    name: Log to threads and announcement channels
+    description: Log channel may be a thread or an announcement channel.
+    status: planned
+  - id: log-057
+    bot: moderation
+    group: Organisation
+    name: Ignore users, roles or channels
+    description: Leaves events out by executor, target, role, channel or category.
+    status: planned
+  - id: log-059
+    bot: moderation
+    group: Organisation
+    name: Ignore bot actions switch
+    description: Hides actions by bots and on bots.
+    status: planned
+  - id: log-061
+    bot: moderation
+    group: Organisation
+    name: Age-restricted channel separation
+    description: Keeps logs of age-restricted channels in a separate log channel.
+    status: planned
+  - id: log-064
+    bot: moderation
+    group: Organisation
+    name: Template and action buttons on logs
+    description: Advanced templates with tokens and conditions; buttons that moderate when pressed.
+    status: planned
+  - id: log-068
+    bot: moderation
+    group: Organisation
+    name: PluralKit compatibility
+    description: Skips deleted-message logs for messages proxied by PluralKit.
+    status: planned
+  - id: log-091
+    bot: moderation
+    group: Organisation
+    name: Log routing by source channel or role
+    description: Rules send logs from chosen channels or roles to their own log destination.
+    status: planned
+  - id: log-076
+    bot: moderation
+    group: Archives
+    name: Message log snapshot of channel
+    description: Saves the last 100 messages of a channel as a web page when a moderation action happens or on command.
+    status: planned
+  - id: rol-041
+    bot: moderation
+    group: Automatic roles
+    name: Temporary role by command
+    description: A moderator gives a member a role that is removed automatically later.
+    status: planned
+  - id: rol-050
+    bot: moderation
+    group: Role management commands
+    name: Remove all roles from a member
+    description: Strips every role from one member.
+    status: planned
+  - id: srv-026
+    bot: moderation
+    group: Channel and permission tools
+    name: Server setup scan
+    description: Checks the server's setup and lists what to fix.
+    status: planned
+  - id: srv-044
+    bot: moderation
+    group: Member housekeeping
+    name: Nickname change requests
+    description: Members request a nickname, moderators approve or deny.
+    status: planned
+  - id: srv-064
+    bot: moderation
+    group: Member housekeeping
+    name: Automatic nickname rules
+    description: Sets member nicknames automatically under configured rules.
+    status: planned
+  - id: log-097
+    bot: welcome
+    group: Invite counting
+    name: Invite tracking by inviter
+    description: Credits each join to the member whose invite link was used and keeps a count per inviter.
+    status: planned
+  - id: log-098
+    bot: welcome
+    group: Invite counting
+    name: Regular, left, fake and bonus invite counters
+    description: Four counters per member; total is regular plus bonus minus left minus fake.
+    status: planned
+  - id: log-114
+    bot: welcome
+    group: Invite leaderboards
+    name: Invite leaderboard command
+    description: Ranks members by invites, with paging.
+    status: planned
+  - id: log-125
+    bot: welcome
+    group: Invite rewards
+    name: Role granted by invite code
+    description: Members who join through a given invite code or label receive a role.
+    status: planned
+  - id: log-133
+    bot: welcome
+    group: Invite messages
+    name: Invite shown in member join log
+    description: The members logger adds which invite a joining member used.
+    status: planned
+  - id: log-143
+    bot: welcome
+    group: Invite management
+    name: Invite codes of a member with uses
+    description: Lists a member's invite codes sorted by uses.
+    status: planned
+  - id: log-148
+    bot: welcome
+    group: Invite management
+    name: Bulk purge of invite codes
+    description: Deletes invite codes filtered by maximum uses, users or channels, up to 1000.
+    status: planned
+  - id: log-149
+    bot: welcome
+    group: Invite management
+    name: Automatic invite code limit cleaner
+    description: Keeps members to N codes and the server under a code threshold by deleting extra invites.
+    status: planned
+  - id: log-150
+    bot: welcome
+    group: Invite management
+    name: Mass ban by inviter or invite code
+    description: Bans everyone invited by one user or through one code.
+    status: planned
+  - id: log-152
+    bot: welcome
+    group: Invite management
+    name: Invite labels and sources
+    description: Names an invite code or vanity link and optionally gives a role; statistics per label.
+    status: planned
+  - id: rol-033
+    bot: welcome
+    group: Automatic roles
+    name: Join roles (autorole)
+    description: Every new member automatically gets the configured roles.
+    status: planned
+  - id: rol-034
+    bot: welcome
+    group: Automatic roles
+    name: Separate autoroles for humans and bots
+    description: Different role sets are given to human members and to bot accounts.
+    status: planned
+  - id: rol-035
+    bot: welcome
+    group: Automatic roles
+    name: Delayed autorole
+    description: The role is given after a set time in the server.
+    status: planned
+  - id: rol-036
+    bot: welcome
+    group: Automatic roles
+    name: Autorole after membership screening
+    description: The role waits until the member passes Discord rules screening.
+    status: planned
+  - id: rol-037
+    bot: welcome
+    group: Automatic roles
+    name: Autorole only at join (not restored)
+    description: The role is given once and is not given back if later removed.
+    status: planned
+  - id: rol-038
+    bot: welcome
+    group: Automatic roles
+    name: Autorole required or ignored roles
+    description: Autorole skips members with, or only applies to members with, listed roles.
+    status: planned
+  - id: rol-039
+    bot: welcome
+    group: Automatic roles
+    name: Retroactive autorole scan
+    description: One scan gives the autorole to existing members who lack it.
+    status: planned
+  - id: rol-040
+    bot: welcome
+    group: Automatic roles
+    name: Sticky roles on rejoin
+    description: Roles a member had are given back when they rejoin.
+    status: planned
+  - id: rol-074
+    bot: welcome
+    group: Sticky roles
+    name: Choose which roles are sticky
+    description: Sticky restore can skip listed roles or cover all, a chosen list or roles below a threshold.
+    status: planned
+  - id: wel-001
+    bot: welcome
+    group: Welcome and goodbye
+    name: Welcome message in a channel
+    description: Posts a configured message in a chosen channel when a member joins.
+    status: planned
+  - id: wel-002
+    bot: welcome
+    group: Welcome and goodbye
+    name: Welcome message as embed
+    description: The welcome can be sent as an embed, as plain text, or both.
+    status: planned
+  - id: wel-003
+    bot: welcome
+    group: Welcome and goodbye
+    name: Welcome DM
+    description: Sends the new member a private welcome message.
+    status: planned
+  - id: wel-004
+    bot: welcome
+    group: Welcome and goodbye
+    name: Welcome image card
+    description: Generates a picture with avatar and name and posts it with or instead of the text.
+    status: planned
+  - id: wel-005
+    bot: welcome
+    group: Welcome and goodbye
+    name: Card placement choice
+    description: Choose whether the card goes with the text, before it, or in a channel; Tickety offers attachment or embed image.
+    status: planned
+  - id: wel-007
+    bot: welcome
+    group: Welcome and goodbye
+    name: Card avatar shape and position
+    description: Avatar as circle or square with size and coordinates; Koya and Tickety use fixed layouts.
+    status: planned
+  - id: wel-008
+    bot: welcome
+    group: Welcome and goodbye
+    name: Card text, username and font styling
+    description: Position, size, colour, alignment of username and custom text; custom fonts.
+    status: planned
+  - id: wel-009
+    bot: welcome
+    group: Welcome and goodbye
+    name: Card layouts (left, right, text, centered, sidebar)
+    description: Pre-built card layouts.
+    status: planned
+  - id: wel-010
+    bot: welcome
+    group: Welcome and goodbye
+    name: Layered canvas card builder
+    description: Premium editor with text, shapes, emoji and image layers, rotation and z-order.
+    status: planned
+  - id: wel-011
+    bot: welcome
+    group: Welcome and goodbye
+    name: Welcome variables
+    description: Placeholders such as user name or mention, server name, date, member count in message text.
+    status: planned
+  - id: wel-012
+    bot: welcome
+    group: Welcome and goodbye
+    name: Goodbye or leave message
+    description: Posts a message in a channel when a member leaves.
+    status: planned
+  - id: wel-014
+    bot: welcome
+    group: Welcome and goodbye
+    name: Boost message
+    description: Greets a member who boosts the server.
+    status: planned
+  - id: wel-015
+    bot: welcome
+    group: Welcome and goodbye
+    name: Welcome waits for verification
+    description: Welcome message and join roles are held back until the member passes verification.
+    status: planned
+  - id: wel-016
+    bot: welcome
+    group: Welcome and goodbye
+    name: Test join command
+    description: Simulates a join so admins can preview the welcome.
+    status: planned
+  - id: wel-017
+    bot: welcome
+    group: Welcome and goodbye
+    name: Invite shown in welcome
+    description: Welcome text can include which invite the member used.
+    status: planned
+  - id: wel-018
+    bot: welcome
+    group: Welcome and goodbye
+    name: Badge display in welcome
+    description: Lists the member's Discord badges in the welcome text.
+    status: planned
+  - id: wel-020
+    bot: welcome
+    group: Welcome and goodbye
+    name: Dyno welcome ignores bots
+    description: No welcome is sent when a bot joins.
+    status: planned
+  - id: wel-066
+    bot: welcome
+    group: Welcome and goodbye
+    name: Welcome message delay
+    description: Sends the welcome a set time after the join instead of immediately.
+    status: planned
+  - id: wel-067
+    bot: welcome
+    group: Welcome and goodbye
+    name: Welcome message auto-delete
+    description: Removes the welcome or goodbye message after a delay.
+    status: planned
+  - id: wel-068
+    bot: welcome
+    group: Welcome and goodbye
+    name: Welcome removed when member leaves
+    description: Deletes the welcome message if the member leaves within a time window.
+    status: planned
+  - id: wel-069
+    bot: welcome
+    group: Welcome and goodbye
+    name: Random welcome text
+    description: Picks one of several welcome texts at random; Sapphire adds probabilities and no instant repeats.
+    status: planned
+  - id: wel-070
+    bot: welcome
+    group: Welcome and goodbye
+    name: Role gained and lost messages
+    description: Posts a message when a member gains or loses a given role.
+    status: planned
+  - id: wel-071
+    bot: welcome
+    group: Welcome and goodbye
+    name: Leave message minimum membership time
+    description: Sends the leave message only if the member stayed a set time.
+    status: planned
+  - id: wel-074
+    bot: welcome
+    group: Welcome and goodbye
+    name: Boost message by DM
+    description: Thanks a booster in a private message instead of or besides the channel.
+    status: planned
+  - id: wel-075
+    bot: welcome
+    group: Welcome and goodbye
+    name: Reaction on join message
+    description: The bot adds an emoji reaction to every join message.
+    status: planned
+  - id: wel-024
+    bot: welcome
+    group: Verification methods
+    name: Button verification
+    description: A panel message with a Verify button that grants the member role.
+    status: planned
+  - id: wel-025
+    bot: welcome
+    group: Verification methods
+    name: Image captcha
+    description: The member solves a generated image captcha.
+    status: planned
+  - id: wel-034
+    bot: welcome
+    group: Verification methods
+    name: Manual verify command
+    description: Staff skip a member's verification and grant the role.
+    status: planned
+  - id: wel-037
+    bot: welcome
+    group: Verification methods
+    name: Verification alongside Discord Onboarding
+    description: Documents running the bot with Discord's Onboarding and rules screening; unverified role conflicts with rules screening.
+    status: planned
+  - id: wel-079
+    bot: welcome
+    group: Verification methods
+    name: Verification reminder DM
+    description: Re-sends the verification message to members who have not yet verified.
+    status: planned
+  - id: wel-081
+    bot: welcome
+    group: Verification methods
+    name: Audio captcha code
+    description: The captcha code can also be delivered as audio in the DM.
+    status: planned
+  - id: wel-048
+    bot: welcome
+    group: Join gate and failures
+    name: Verification action on fail
+    description: Quarantine, kick, ban or nothing for members who fail verification.
+    status: planned
+  - id: wel-049
+    bot: welcome
+    group: Join gate and failures
+    name: Verify all or only suspicious
+    description: Target verification at all joiners or only accounts flagged suspicious.
+    status: planned
+  - id: wel-050
+    bot: welcome
+    group: Join gate and failures
+    name: Kick after verification timeout
+    description: Kicks members who do not verify in time; Double Counter 2 minutes free, 10 default Pro, up to 60 (Standard) or 24 hours (Enterprise).
+    status: planned
+  - id: wel-056
+    bot: welcome
+    group: Verification logs and roles
+    name: Verification log
+    description: Logs successful and failed verifications to a channel, compact or detailed embed.
+    status: planned
+  - id: wel-058
+    bot: welcome
+    group: Verification logs and roles
+    name: Unverified and verified roles
+    description: Bot manages unverified and verified roles; bot role must sit above them.
+    status: planned
+  - id: wel-059
+    bot: welcome
+    group: Verification logs and roles
+    name: Custom verification message
+    description: Custom text shown before verifying.
+    status: planned
+  - id: wel-076
+    bot: welcome
+    group: Join roles
+    name: Autorole removal after delay
+    description: A join role is removed again a set time after the join.
+    status: planned
+  - id: wel-078
+    bot: welcome
+    group: Join roles
+    name: Join roles for specific user IDs
+    description: Roles that are given on join only to listed user IDs.
+    status: planned
+  - id: giv-001
+    bot: giveaways
+    group: Creating
+    name: Slash command with time, winners, prize
+    description: One command starts a giveaway with duration, winner count and prize in the current or a chosen channel.
+    status: planned
+  - id: giv-002
+    bot: giveaways
+    group: Creating
+    name: Interactive guided setup
+    description: A step-by-step prompt in chat collects the giveaway settings instead of one long command.
+    status: planned
+  - id: giv-004
+    bot: giveaways
+    group: Creating
+    name: Web dashboard creation
+    description: Create, end and reroll giveaways from a web form that posts the giveaway to Discord.
+    status: planned
+  - id: giv-005
+    bot: giveaways
+    group: Creating
+    name: Giveaway templates or presets
+    description: Saved giveaway settings that pre-fill a new giveaway; some bots allow edit-then-start.
+    status: planned
+  - id: giv-006
+    bot: giveaways
+    group: Creating
+    name: Scheduled start at a later time
+    description: A giveaway is posted at a set date or after a delay instead of immediately.
+    status: planned
+  - id: giv-007
+    bot: giveaways
+    group: Creating
+    name: Recurring giveaways
+    description: A schedule re-posts the same giveaway at an interval or repeat pattern.
+    status: planned
+  - id: giv-008
+    bot: giveaways
+    group: Creating
+    name: Start when member goal is reached
+    description: A scheduled giveaway starts once the server member count reaches a set goal.
+    status: planned
+  - id: giv-009
+    bot: giveaways
+    group: Creating
+    name: Several winners
+    description: A giveaway draws more than one winner.
+    status: planned
+  - id: giv-010
+    bot: giveaways
+    group: Creating
+    name: Winner tiers by entrant count
+    description: Winner count rises when entrant thresholds are reached (up to 3 tiers).
+    status: planned
+  - id: giv-011
+    bot: giveaways
+    group: Creating
+    name: Minimum entrants with cancel or extend
+    description: If too few members enter, the giveaway is cancelled or extended once.
+    status: planned
+  - id: giv-012
+    bot: giveaways
+    group: Creating
+    name: Giveaway description text
+    description: Free-text field on the giveaway embed explaining eligibility or how to claim.
+    status: planned
+  - id: giv-013
+    bot: giveaways
+    group: Creating
+    name: Custom message at start or mention
+    description: Custom message and role mention posted when the giveaway starts.
+    status: planned
+  - id: giv-015
+    bot: giveaways
+    group: Creating
+    name: Default requirements for all giveaways
+    description: Server-wide default entry requirements applied unless overridden.
+    status: planned
+  - id: giv-071
+    bot: giveaways
+    group: Creating
+    name: Giveaway drop (first to join wins)
+    description: The giveaway ends the moment the first N members enter, N being the winner count.
+    status: planned
+  - id: giv-017
+    bot: giveaways
+    group: Managing
+    name: Edit a running giveaway
+    description: Change prize, winners, duration or other fields after posting.
+    status: planned
+  - id: giv-018
+    bot: giveaways
+    group: Managing
+    name: End early
+    description: Ends a running giveaway immediately and draws winners.
+    status: planned
+  - id: giv-019
+    bot: giveaways
+    group: Managing
+    name: Cancel without winners
+    description: Closes a giveaway without drawing winners but keeps the record.
+    status: planned
+  - id: giv-020
+    bot: giveaways
+    group: Managing
+    name: Delete giveaway
+    description: Deletes the giveaway and its message without drawing winners.
+    status: planned
+  - id: giv-021
+    bot: giveaways
+    group: Managing
+    name: Pause and resume
+    description: Stops entries and saves the time left; resume restarts it.
+    status: planned
+  - id: giv-023
+    bot: giveaways
+    group: Managing
+    name: List running giveaways
+    description: Shows the server's running (and sometimes queued or ended) giveaways.
+    status: planned
+  - id: giv-024
+    bot: giveaways
+    group: Managing
+    name: Giveaway info
+    description: Shows details and latest results of one giveaway by ID.
+    status: planned
+  - id: giv-026
+    bot: giveaways
+    group: Managing
+    name: Remove one entrant
+    description: Removes a member from an open giveaway.
+    status: planned
+  - id: giv-030
+    bot: giveaways
+    group: Reroll
+    name: Reroll winners
+    description: Draws new winners for an ended giveaway; some excluded earlier winners.
+    status: planned
+  - id: giv-031
+    bot: giveaways
+    group: Reroll
+    name: Reroll one specific winner
+    description: Reroll takes a winner to replace, or all winners if none is given.
+    status: planned
+  - id: giv-032
+    bot: giveaways
+    group: Reroll
+    name: Reroll from context menu
+    description: Right-click or long-press an ended giveaway message and pick reroll.
+    status: planned
+  - id: giv-034
+    bot: giveaways
+    group: Reroll
+    name: Only new winners
+    description: Server setting so past winners cannot win again.
+    status: planned
+  - id: giv-035
+    bot: giveaways
+    group: Requirements
+    name: Required role
+    description: Only members with a given role may enter.
+    status: planned
+  - id: giv-036
+    bot: giveaways
+    group: Requirements
+    name: All roles or one role required
+    description: Choice between needing every listed role or any one.
+    status: planned
+  - id: giv-037
+    bot: giveaways
+    group: Requirements
+    name: Blocked or blacklisted roles
+    description: Members with these roles cannot enter.
+    status: planned
+  - id: giv-038
+    bot: giveaways
+    group: Requirements
+    name: Bypass roles
+    description: Members with these roles enter without meeting requirements.
+    status: planned
+  - id: giv-073
+    bot: giveaways
+    group: Requirements
+    name: Minimum account age
+    description: Only accounts older than a set age may enter.
+    status: planned
+  - id: giv-074
+    bot: giveaways
+    group: Requirements
+    name: Minimum time in server
+    description: Only members who have been in the server for a set time may enter.
+    status: planned
+  - id: giv-077
+    bot: giveaways
+    group: Requirements
+    name: Server tag equipped
+    description: Only members who wear the server tag may enter.
+    status: planned
+  - id: giv-044
+    bot: giveaways
+    group: Entries
+    name: Bonus entries by role
+    description: Roles grant extra entries, raising a member's odds.
+    status: planned
+  - id: giv-047
+    bot: giveaways
+    group: Entering
+    name: Button entry
+    description: Members enter by pressing a button on the giveaway message.
+    status: planned
+  - id: giv-048
+    bot: giveaways
+    group: Entering
+    name: Custom entry emoji or button text
+    description: Server setting that changes the emoji or label of the entry button.
+    status: planned
+  - id: giv-049
+    bot: giveaways
+    group: Entering
+    name: Leave button or confirm leave
+    description: Pressing the entry button again offers leaving the giveaway.
+    status: planned
+  - id: giv-050
+    bot: giveaways
+    group: Entering
+    name: Private entry confirmation with entry count
+    description: Ephemeral reply shows the member's total entries.
+    status: planned
+  - id: giv-051
+    bot: giveaways
+    group: Entering
+    name: Live entry count on embed
+    description: The embed shows how many have entered.
+    status: planned
+  - id: giv-052
+    bot: giveaways
+    group: Entering
+    name: Participants list
+    description: Lists everyone who entered, with the viewer's own entries on top.
+    status: planned
+  - id: giv-078
+    bot: giveaways
+    group: Entering
+    name: Entry form before entering
+    description: Entrants answer a form before the entry is accepted.
+    status: planned
+  - id: giv-079
+    bot: giveaways
+    group: Entering
+    name: Secret code to enter
+    description: Entrants must type a password to join the giveaway.
+    status: planned
+  - id: giv-055
+    bot: giveaways
+    group: Look
+    name: Image on giveaway
+    description: Image attached to the giveaway embed.
+    status: planned
+  - id: giv-056
+    bot: giveaways
+    group: Look
+    name: Thumbnail and host field
+    description: Editable thumbnail and host fields on the giveaway.
+    status: planned
+  - id: giv-057
+    bot: giveaways
+    group: Look
+    name: Multiple languages
+    description: Bot interface in several languages.
+    status: planned
+  - id: giv-058
+    bot: giveaways
+    group: End
+    name: Winner announcement
+    description: Bot posts winners in the channel and updates the embed.
+    status: planned
+  - id: giv-059
+    bot: giveaways
+    group: End
+    name: DM to winners
+    description: Winners receive a direct message when drawn; best effort.
+    status: planned
+  - id: giv-060
+    bot: giveaways
+    group: End
+    name: Role granted to winners
+    description: The bot assigns roles to winners.
+    status: planned
+  - id: giv-061
+    bot: giveaways
+    group: End
+    name: Giveaway log channel
+    description: Giveaway changes logged to a channel.
+    status: planned
+  - id: giv-062
+    bot: giveaways
+    group: End
+    name: Export entrants and draw history
+    description: Entrant IDs and draw history as CSV.
+    status: planned
+  - id: giv-063
+    bot: giveaways
+    group: End
+    name: Summary button on ended giveaway
+    description: Ended giveaway message offers a summary button.
+    status: planned
+  - id: giv-064
+    bot: giveaways
+    group: End
+    name: Eligibility recheck at draw
+    description: Entrants are rechecked for requirements and still being in the server when drawn.
+    status: planned
+  - id: giv-072
+    bot: giveaways
+    group: End
+    name: Claim button and claim time
+    description: Winners must press a claim button within a set time; the bot rerolls winners who do not.
+    status: planned
+  - id: giv-081
+    bot: giveaways
+    group: End
+    name: Winner roles removed after a time
+    description: Roles given to winners are taken away again after a set duration.
+    status: planned
+  - id: giv-090
+    bot: giveaways
+    group: End
+    name: DM to host when giveaway ends
+    description: The giveaway host or hosts get a direct message when it ends.
+    status: planned
+  - id: lvl-001
+    bot: community
+    group: Earning XP
+    name: Message XP with random range
+    description: Each qualifying message awards a random XP amount between a configurable minimum and maximum.
+    status: planned
+  - id: lvl-002
+    bot: community
+    group: Earning XP
+    name: Message XP cooldown
+    description: A member earns message XP only once per cooldown window; messages inside it give nothing.
+    status: planned
+  - id: lvl-005
+    bot: community
+    group: Earning XP
+    name: Minimum message length
+    description: Messages shorter than a set length earn no XP.
+    status: planned
+  - id: lvl-006
+    bot: community
+    group: Earning XP
+    name: Effort bonus for long or image messages
+    description: Longer messages and messages with images earn extra XP.
+    status: planned
+  - id: lvl-008
+    bot: community
+    group: Earning XP
+    name: Voice XP per minute
+    description: Members earn XP for time in voice channels, with muted, deafened, AFK or solo members excluded by setting.
+    status: planned
+  - id: lvl-009
+    bot: community
+    group: Earning XP
+    name: Minimum members for voice XP
+    description: Voice XP only counts when enough other non-bot members are in the channel.
+    status: planned
+  - id: lvl-010
+    bot: community
+    group: Earning XP
+    name: Voice anti-AFK reduction
+    description: XP shrinks gradually after many hours in one voice session.
+    status: planned
+  - id: lvl-011
+    bot: community
+    group: Earning XP
+    name: Voice leveling modes
+    description: Voice XP can merge into the message level, run as its own level, or both.
+    status: planned
+  - id: lvl-012
+    bot: community
+    group: Earning XP
+    name: Reaction XP
+    description: Adding or receiving reactions awards XP with its own cooldown.
+    status: planned
+  - id: lvl-014
+    bot: community
+    group: Earning XP
+    name: Thread, forum and text-in-voice XP toggles
+    description: Separate switches decide whether messages in threads, forum posts or voice-channel text earn XP.
+    status: planned
+  - id: lvl-017
+    bot: community
+    group: Earning XP
+    name: Opt out of XP tracking
+    description: Members can opt out of statistics and XP via a privacy command.
+    status: planned
+  - id: lvl-018
+    bot: community
+    group: Tuning
+    name: Server-wide XP rate slider
+    description: One slider scales all XP gains up or down.
+    status: planned
+  - id: lvl-019
+    bot: community
+    group: Tuning
+    name: Role XP multipliers
+    description: Members with chosen roles earn multiplied XP.
+    status: planned
+  - id: lvl-020
+    bot: community
+    group: Tuning
+    name: Channel XP multipliers
+    description: Channels or categories give boosted or reduced XP.
+    status: planned
+  - id: lvl-022
+    bot: community
+    group: Tuning
+    name: Double XP days
+    description: XP is doubled on selected weekdays in the server timezone.
+    status: planned
+  - id: lvl-026
+    bot: community
+    group: Tuning
+    name: Custom XP-to-level curve
+    description: The XP needed per level can be switched between preset formulas or a custom expression.
+    status: planned
+  - id: lvl-027
+    bot: community
+    group: Tuning
+    name: Maximum level cap
+    description: A cap on the level members can reach organically.
+    status: planned
+  - id: lvl-028
+    bot: community
+    group: Tuning
+    name: XP decay for inactive members
+    description: Inactive members lose XP daily, with rate, inactivity period, minimum level and ignored roles configurable.
+    status: planned
+  - id: lvl-031
+    bot: community
+    group: Restrictions
+    name: Excluded channels (blacklist)
+    description: No XP in selected channels, categories supported.
+    status: planned
+  - id: lvl-032
+    bot: community
+    group: Restrictions
+    name: Channel whitelist
+    description: XP only in selected channels.
+    status: planned
+  - id: lvl-033
+    bot: community
+    group: Restrictions
+    name: Excluded roles
+    description: Members with listed roles earn no XP.
+    status: planned
+  - id: lvl-035
+    bot: community
+    group: Restrictions
+    name: Ignore muted, deafened, solo voice members
+    description: Switches that exclude muted, deafened or alone members from voice XP.
+    status: planned
+  - id: lvl-036
+    bot: community
+    group: Role rewards
+    name: Role rewards at levels
+    description: Roles granted when a member reaches set levels.
+    status: planned
+  - id: lvl-037
+    bot: community
+    group: Role rewards
+    name: Stack or replace rewards
+    description: Choose whether earlier reward roles are kept or removed when a new one is earned.
+    status: planned
+  - id: lvl-038
+    bot: community
+    group: Role rewards
+    name: Remove rewards on demotion
+    description: Reward roles are removed when XP removal drops a member below the level.
+    status: planned
+  - id: lvl-039
+    bot: community
+    group: Role rewards
+    name: Reward once only
+    description: A reward is granted only once even if removed manually or level drops.
+    status: planned
+  - id: lvl-040
+    bot: community
+    group: Role rewards
+    name: Voice-level role rewards
+    description: Role rewards can require a voice level, text level or both.
+    status: planned
+  - id: lvl-042
+    bot: community
+    group: Role rewards
+    name: Sync reward roles command
+    description: Re-evaluates all members and fixes missing or excess reward roles.
+    status: planned
+  - id: lvl-043
+    bot: community
+    group: Role rewards
+    name: No-role-reward roles
+    description: Roles that never receive reward roles.
+    status: planned
+  - id: lvl-044
+    bot: community
+    group: Role rewards
+    name: Top-member role
+    description: A role goes to the current top member of the leaderboard, refreshed on a schedule.
+    status: planned
+  - id: lvl-046
+    bot: community
+    group: Level-up messages
+    name: Level-up message destination
+    description: Announce in the current channel, a chosen channel, by DM, or not at all.
+    status: planned
+  - id: lvl-047
+    bot: community
+    group: Level-up messages
+    name: Custom message with variables
+    description: Free-text level-up message with placeholders such as user, level, XP, reward.
+    status: planned
+  - id: lvl-050
+    bot: community
+    group: Level-up messages
+    name: Announcement filters
+    description: Announce only from a minimum level, at set levels, every Nth level, or only when a role is earned.
+    status: planned
+  - id: lvl-051
+    bot: community
+    group: Level-up messages
+    name: Silent mention
+    description: Level-up pings do not notify the member.
+    status: planned
+  - id: lvl-052
+    bot: community
+    group: Level-up messages
+    name: Level-up image
+    description: A small level-up graphic can be attached.
+    status: planned
+  - id: lvl-053
+    bot: community
+    group: Level-up messages
+    name: Test level-up message
+    description: Admins send a fake level-up message to preview it.
+    status: planned
+  - id: lvl-054
+    bot: community
+    group: Rank and leaderboards
+    name: Rank command
+    description: Shows level, XP, server rank and progress bar for self or another member.
+    status: planned
+  - id: lvl-055
+    bot: community
+    group: Rank and leaderboards
+    name: Rank card background and colours
+    description: Members or admins customise card background, fonts, colours and layout.
+    status: planned
+  - id: lvl-056
+    bot: community
+    group: Rank and leaderboards
+    name: Server-wide default card colour
+    description: An admin sets an accent colour from hex, server icon average or banner average.
+    status: planned
+  - id: lvl-057
+    bot: community
+    group: Rank and leaderboards
+    name: Private rank cards
+    description: Rank card only visible to the requester; option to forbid checking others.
+    status: planned
+  - id: lvl-058
+    bot: community
+    group: Rank and leaderboards
+    name: Leaderboard in chat
+    description: A slash command or prefix command shows the server ranking, paged.
+    status: planned
+  - id: lvl-059
+    bot: community
+    group: Rank and leaderboards
+    name: Public web leaderboard
+    description: A public page lists member levels and XP.
+    status: planned
+  - id: lvl-060
+    bot: community
+    group: Rank and leaderboards
+    name: Leaderboard vanity URL
+    description: A custom short name for the public leaderboard link.
+    status: planned
+  - id: lvl-062
+    bot: community
+    group: Rank and leaderboards
+    name: Weekly and monthly leaderboards
+    description: Rankings for the past week or month alongside all-time.
+    status: planned
+  - id: lvl-063
+    bot: community
+    group: Rank and leaderboards
+    name: Weekly and monthly top-10 highlights post
+    description: The bot posts the most active members of the period to a channel.
+    status: planned
+  - id: lvl-064
+    bot: community
+    group: Rank and leaderboards
+    name: Pinned auto-refreshing leaderboard
+    description: A message in a channel that keeps a top list updated every 15 minutes.
+    status: planned
+  - id: lvl-066
+    bot: community
+    group: Rank and leaderboards
+    name: Wrapped recap
+    description: A yearly style recap of a member's leveling.
+    status: planned
+  - id: lvl-067
+    bot: community
+    group: Admin tools
+    name: Add and remove XP
+    description: Admins give or take XP from a member.
+    status: planned
+  - id: lvl-068
+    bot: community
+    group: Admin tools
+    name: Set XP or level
+    description: Admins set a member's level or in-level XP directly.
+    status: planned
+  - id: lvl-069
+    bot: community
+    group: Admin tools
+    name: Reset member or whole server
+    description: Admins wipe XP for one member or everyone, optionally including statistics history.
+    status: planned
+  - id: lvl-070
+    bot: community
+    group: Admin tools
+    name: Auto reset on leave, kick or ban
+    description: Level data is deleted when a member leaves, is kicked or banned.
+    status: planned
+  - id: lvl-071
+    bot: community
+    group: Admin tools
+    name: Restore reward roles on rejoin
+    description: Returning members get their reward roles back.
+    status: planned
+  - id: lvl-072
+    bot: community
+    group: Admin tools
+    name: Import from other bots
+    description: Existing XP is imported from MEE6, Lurkr or Amari.
+    status: planned
+  - id: lvl-073
+    bot: community
+    group: Admin tools
+    name: Export leaderboard
+    description: Leaderboard data can be exported, for example as CSV.
+    status: planned
+  - id: lvl-074
+    bot: community
+    group: Admin tools
+    name: Web dashboard for XP management
+    description: Edit a single member or settings in a browser dashboard.
+    status: planned
+  - id: lvl-078
+    bot: community
+    group: Neighbours
+    name: Message counts and statistics tracked with XP
+    description: XP bots also count messages, reactions and voice time per member.
+    status: planned
+  - id: lvl-079
+    bot: community
+    group: Reputation
+    name: Per-server reputation points
+    description: Members give each other reputation points with a command; points are kept per server or per account.
+    status: planned
+  - id: lvl-080
+    bot: community
+    group: Reputation
+    name: Thanks message grants reputation
+    description: Writing thanks and mentioning a member gives that member a reputation point automatically.
+    status: planned
+  - id: lvl-097
+    bot: community
+    group: Levels
+    name: Leaderboard Join button
+    description: The public leaderboard page shows a button that invites visitors to join the server.
+    status: planned
+  - id: lvl-100
+    bot: community
+    group: Levels
+    name: Message counter with count reward roles
+    description: Messages are counted per member and roles are granted at set counts, with highest-only mode and a delay.
+    status: planned
+  - id: sts-050
+    bot: community
+    group: Roles and rewards by stats
+    name: Statroles
+    description: Gives and removes roles on a schedule based on activity over a period.
+    status: planned
+  - id: sts-064
+    bot: community
+    group: Activity analytics
+    name: Scheduled reset of counts
+    description: Counts of invites or messages reset once or on a repeating schedule, for everyone or only members who left.
+    status: planned
+  - id: evt-018
+    bot: community
+    group: Reminders
+    name: Event reminders by DM to attendees
+    description: Members who RSVP receive a DM reminder before the event.
+    status: planned
+  - id: evt-019
+    bot: community
+    group: Reminders
+    name: Custom scheduled event notifications to a channel
+    description: Up to five timed messages per event posted to a channel before or at start, with mentions and placeholders.
+    status: planned
+  - id: evt-020
+    bot: community
+    group: Reminders
+    name: Event start message with pings
+    description: When an event begins the bot posts a message linking the signup and pinging roles or users.
+    status: planned
+  - id: evt-024
+    bot: community
+    group: Events
+    name: Create event by slash command
+    description: One slash command makes an event with title, start time, duration, channel, location, image and mentions.
+    status: planned
+  - id: evt-026
+    bot: community
+    group: Events
+    name: Create event in web dashboard
+    description: Dashboard to create, edit, preview and manage events; edits sync back to the Discord post.
+    status: planned
+  - id: evt-028
+    bot: community
+    group: Events
+    name: Event drafts and scheduled posts
+    description: Unfinished events are saved as drafts, and finished events can be queued for later posting.
+    status: planned
+  - id: evt-029
+    bot: community
+    group: Events
+    name: Event templates and presets
+    description: Reusable event setups or signup presets saved and re-applied.
+    status: planned
+  - id: evt-030
+    bot: community
+    group: Events
+    name: Edit, close and delete event
+    description: Creators and admins edit fields, close signups or delete an event via buttons, dashboard or command.
+    status: planned
+  - id: evt-031
+    bot: community
+    group: Events
+    name: Event image, description and colour
+    description: Event post can carry an image, long description and embed colour.
+    status: planned
+  - id: evt-032
+    bot: community
+    group: Events
+    name: Auto-delete event at a set time
+    description: Event posts or channels are removed automatically after the event ends.
+    status: planned
+  - id: evt-033
+    bot: community
+    group: Events
+    name: Event list command
+    description: Lists ongoing and future events filtered by channel; live-updating pinned variant.
+    status: planned
+  - id: evt-037
+    bot: community
+    group: Events
+    name: Restricted or private events
+    description: Event visible and open to signup only for chosen roles.
+    status: planned
+  - id: evt-038
+    bot: community
+    group: RSVP and sign-up
+    name: Button RSVP (yes/no/maybe style)
+    description: Members sign up with buttons on the event post and can change or withdraw until the start.
+    status: planned
+  - id: evt-040
+    bot: community
+    group: RSVP and sign-up
+    name: Custom RSVP options
+    description: Admin defines own response names and emoji, including custom emoji from shared servers.
+    status: planned
+  - id: evt-041
+    bot: community
+    group: RSVP and sign-up
+    name: Per-option attendee caps
+    description: Each signup option has a capacity; extra people cannot join it.
+    status: planned
+  - id: evt-042
+    bot: community
+    group: RSVP and sign-up
+    name: Waitlist with automatic promotion
+    description: People over capacity are queued and promoted when a seat opens.
+    status: planned
+  - id: evt-044
+    bot: community
+    group: RSVP and sign-up
+    name: Opt-out sign-up mode
+    description: Everyone counts as attending unless they decline.
+    status: planned
+  - id: evt-045
+    bot: community
+    group: RSVP and sign-up
+    name: Multiple RSVPs per user
+    description: One member can hold several responses at once.
+    status: planned
+  - id: evt-046
+    bot: community
+    group: RSVP and sign-up
+    name: Role restriction per signup option
+    description: Only members with given roles may choose a signup option or vote.
+    status: planned
+  - id: evt-047
+    bot: community
+    group: RSVP and sign-up
+    name: Close RSVPs early or at a cutoff
+    description: Signup buttons disable a set time before start; admins can still add or remove attendees.
+    status: planned
+  - id: evt-048
+    bot: community
+    group: RSVP and sign-up
+    name: Signed-up and unsigned lists
+    description: Bot posts or messages lists of members who signed up or have not.
+    status: planned
+  - id: evt-050
+    bot: community
+    group: RSVP and sign-up
+    name: Admin adds or removes attendees
+    description: Admins edit the attendee list from the web dashboard.
+    status: planned
+  - id: evt-051
+    bot: community
+    group: RSVP and sign-up
+    name: Sign-up data export
+    description: Event and attendee data can be exported.
+    status: planned
+  - id: evt-053
+    bot: community
+    group: Roles, threads and channels
+    name: Roles granted to attendees
+    description: Members get a Discord role on RSVP or at start, removed at event end.
+    status: planned
+  - id: evt-054
+    bot: community
+    group: Roles, threads and channels
+    name: Thread per event
+    description: A Discord thread is created per event with title placeholders and RSVPers invited automatically.
+    status: planned
+  - id: evt-055
+    bot: community
+    group: Roles, threads and channels
+    name: Event channel kept clean
+    description: Channel for events where non-event messages are removed, and event channels cleaned up after the event.
+    status: planned
+  - id: evt-056
+    bot: community
+    group: Recurring and scheduling
+    name: Recurring events
+    description: Event is recreated automatically at yearly, monthly, weekly, daily or hourly intervals.
+    status: planned
+  - id: evt-057
+    bot: community
+    group: Recurring and scheduling
+    name: Edit single occurrence of a series
+    description: One occurrence can be changed or skipped without altering the series.
+    status: planned
+  - id: evt-060
+    bot: community
+    group: Recurring and scheduling
+    name: RSVP carries over to next occurrence
+    description: Members stay signed up for future occurrences unless creator disables it.
+    status: planned
+  - id: evt-062
+    bot: community
+    group: Calendar and native events
+    name: iCal / ICS feed
+    description: Command gives an ICS subscription link for server events, per channel, or personal RSVPs.
+    status: planned
+  - id: evt-063
+    bot: community
+    group: Calendar and native events
+    name: Web calendar view
+    description: Dashboard calendar for members, optionally public via URL, optionally showing native events.
+    status: planned
+  - id: evt-064
+    bot: community
+    group: Calendar and native events
+    name: Mirror to Discord native scheduled events
+    description: Event is mirrored to a Discord scheduled event with two-way sync of name and time.
+    status: planned
+  - id: evt-066
+    bot: community
+    group: Availability polls
+    name: Availability poll to find a date
+    description: Members mark free dates or time slots on Discord or web; result can become an event.
+    status: planned
+  - id: evt-068
+    bot: community
+    group: Time zones
+    name: Member time-zone registry
+    description: Member saves an IANA time zone once and the bot uses it.
+    status: planned
+  - id: evt-070
+    bot: community
+    group: Time zones
+    name: Convert times written in chat
+    description: Bot detects times in a message and posts them in the author's registered zone, per channel switchable.
+    status: planned
+  - id: evt-075
+    bot: community
+    group: Birthdays and anniversaries
+    name: Register own birthday and time zone
+    description: Member sets day, month, optional year and zone once; used on every shared server.
+    status: planned
+  - id: evt-076
+    bot: community
+    group: Birthdays and anniversaries
+    name: Birthday announcement message
+    description: Bot posts a message in a chosen channel at a set hour in the member's or server zone, naming all celebrants.
+    status: planned
+  - id: evt-078
+    bot: community
+    group: Birthdays and anniversaries
+    name: Birthday role for the day
+    description: Member gets a role for the birthday day in their zone and it is removed after.
+    status: planned
+  - id: evt-080
+    bot: community
+    group: Birthdays and anniversaries
+    name: Upcoming birthdays command
+    description: Shows the next birthday or the server list.
+    status: planned
+  - id: evt-081
+    bot: community
+    group: Birthdays and anniversaries
+    name: Auto-updating birthday list in a channel
+    description: A channel message with the birthday list that refreshes itself.
+    status: planned
+  - id: evt-082
+    bot: community
+    group: Birthdays and anniversaries
+    name: Member join anniversaries
+    description: Announces yearly join dates of members.
+    status: planned
+  - id: evt-083
+    bot: community
+    group: Birthdays and anniversaries
+    name: Anniversary milestone roles
+    description: Roles awarded for each year of membership.
+    status: planned
+  - id: evt-088
+    bot: community
+    group: Birthdays and anniversaries
+    name: Trusted roles and blacklist
+    description: Only members with trusted roles get celebrated or perks; blacklist excludes users or roles.
+    status: planned
+  - id: evt-090
+    bot: community
+    group: Birthdays and anniversaries
+    name: Privacy of birthday and age
+    description: Birth year optional; members choose per server or globally where birthday and age show; server can ban ages.
+    status: planned
+  - id: evt-092
+    bot: community
+    group: Birthdays and anniversaries
+    name: Look up birthday from user context menu
+    description: Right-click on a member shows their birthday or anniversary.
+    status: planned
+  - id: pol-001
+    bot: community
+    group: Poll voting rules
+    name: Anonymous poll votes
+    description: Voter identities are hidden from everyone while votes are counted.
+    status: planned
+  - id: pol-002
+    bot: community
+    group: Poll voting rules
+    name: Results hidden until poll closes
+    description: Running counts are not shown to voters until the poll ends.
+    status: planned
+  - id: pol-003
+    bot: community
+    group: Poll voting rules
+    name: Custom poll visibility types
+    description: Visibility of results, ranking, turnout and voters is set separately for everyone, admins only or nobody.
+    status: planned
+  - id: pol-004
+    bot: community
+    group: Poll voting rules
+    name: Role-weighted votes
+    description: Members with certain roles count more than one vote.
+    status: planned
+  - id: pol-005
+    bot: community
+    group: Poll voting rules
+    name: Role-restricted voting
+    description: Only members with a given role may vote.
+    status: planned
+  - id: pol-006
+    bot: community
+    group: Poll voting rules
+    name: Multiple selections with min and max
+    description: Voters pick several options within a minimum and maximum count per voter.
+    status: planned
+  - id: pol-007
+    bot: community
+    group: Poll voting rules
+    name: More than ten options
+    description: A poll offers up to 25 answer options.
+    status: planned
+  - id: pol-008
+    bot: community
+    group: Poll voting rules
+    name: Ranked-choice voting
+    description: Voters rank candidates and a private ranked ballot is tallied.
+    status: planned
+  - id: pol-010
+    bot: community
+    group: Poll voting rules
+    name: Remove votes when voter leaves or is banned
+    description: Votes of members who left or were banned are dropped from the tally.
+    status: planned
+  - id: pol-011
+    bot: community
+    group: Poll lifecycle
+    name: Timed polls with auto close
+    description: A poll closes by itself after a set duration and posts final results.
+    status: planned
+  - id: pol-012
+    bot: community
+    group: Poll lifecycle
+    name: Scheduled poll start
+    description: A poll is created now and starts at a later date and time.
+    status: planned
+  - id: pol-013
+    bot: community
+    group: Poll lifecycle
+    name: Close at vote count or date
+    description: A poll closes after a set number of votes or at a given time.
+    status: planned
+  - id: pol-014
+    bot: community
+    group: Poll lifecycle
+    name: Edit poll after publishing
+    description: Question, answers, duration, roles and style can be changed on a live poll.
+    status: planned
+  - id: pol-015
+    bot: community
+    group: Poll lifecycle
+    name: Close and reopen poll
+    description: Staff close a poll early and can reopen it by message id.
+    status: planned
+  - id: pol-017
+    bot: community
+    group: Poll lifecycle
+    name: Discussion thread per poll
+    description: A thread is attached to each poll automatically.
+    status: planned
+  - id: pol-019
+    bot: community
+    group: Poll output
+    name: CSV export of votes
+    description: Votes of a poll are exported as a CSV file.
+    status: planned
+  - id: pol-022
+    bot: community
+    group: Poll output
+    name: Web dashboard for polls
+    description: Create, edit, schedule, close and monitor polls in a browser.
+    status: planned
+  - id: pol-023
+    bot: community
+    group: Poll output
+    name: Interactive poll builder command
+    description: A guided command builds a poll step by step.
+    status: planned
+  - id: pol-024
+    bot: community
+    group: Poll output
+    name: Poll blocklist
+    description: Staff block members from creating or voting in polls.
+    status: planned
+  - id: pol-025
+    bot: community
+    group: Suggestions
+    name: Suggest by slash command
+    description: Members submit an idea with a slash command that posts it to the suggestion channel.
+    status: planned
+  - id: pol-026
+    bot: community
+    group: Suggestions
+    name: Suggest by posting in channel
+    description: A message typed in the suggestion channel is turned into a suggestion and the original deleted.
+    status: planned
+  - id: pol-027
+    bot: community
+    group: Suggestions
+    name: Several suggestion panels
+    description: Separate suggestion boards each with own channel and settings, chosen by name at submission.
+    status: planned
+  - id: pol-028
+    bot: community
+    group: Suggestions
+    name: Vote by reactions
+    description: Up and down reactions on the suggestion message.
+    status: planned
+  - id: pol-029
+    bot: community
+    group: Suggestions
+    name: Vote by buttons with one vote each
+    description: Buttons count votes; pressing again removes or switches the vote.
+    status: planned
+  - id: pol-030
+    bot: community
+    group: Suggestions
+    name: Status updates with reason
+    description: Staff mark a suggestion pending, approved, rejected or implemented, with an optional reason, editing the message in place.
+    status: planned
+  - id: pol-032
+    bot: community
+    group: Suggestions
+    name: Separate accept, deny and consider channels
+    description: Decided suggestions are reposted in dedicated channels per outcome.
+    status: planned
+  - id: pol-033
+    bot: community
+    group: Suggestions
+    name: Review queue before posting
+    description: Suggestions go to an admin channel and are approved or declined by button before or while public.
+    status: planned
+  - id: pol-034
+    bot: community
+    group: Suggestions
+    name: DM to author on decision
+    description: The suggester gets a direct message when staff decide.
+    status: planned
+  - id: pol-035
+    bot: community
+    group: Suggestions
+    name: Thread per suggestion
+    description: Each suggestion gets a discussion thread, or a forum post when the target is a forum channel.
+    status: planned
+  - id: pol-036
+    bot: community
+    group: Suggestions
+    name: Length limits and cooldown
+    description: Minimum and maximum suggestion length and a cooldown between submissions per panel.
+    status: planned
+  - id: pol-037
+    bot: community
+    group: Suggestions
+    name: Anonymous suggestions
+    description: Suggestions are posted without showing the author.
+    status: planned
+  - id: pol-038
+    bot: community
+    group: Suggestions
+    name: Edit own suggestion
+    description: A command edits a posted suggestion.
+    status: planned
+  - id: pol-039
+    bot: community
+    group: Suggestions
+    name: Role for accepted suggesters
+    description: Members whose suggestion is accepted receive a role.
+    status: planned
+  - id: pol-084
+    bot: community
+    group: Suggestions
+    name: Block members from suggesting
+    description: Staff stop chosen members from submitting suggestions.
+    status: planned
+  - id: pol-072
+    bot: community
+    group: Question of the day
+    name: Scheduled daily question
+    description: A question posts on a schedule from a pool without repeats.
+    status: planned
+  - id: pol-076
+    bot: community
+    group: Question of the day
+    name: Decks, queue and presets
+    description: Question decks, a manual queue and bundled preset questions.
+    status: planned
+  - id: sta-054
+    bot: tools
+    group: Keyword highlights
+    name: Keyword highlight DM notifications
+    description: A member lists words and gets a DM with the message and jump link when someone says one.
+    status: planned
+  - id: sta-070
+    bot: tools
+    group: Quoting
+    name: Auto-quote message links
+    description: Posting a Discord message link makes the bot show the linked message as a quote.
+    status: planned
+  - id: sta-071
+    bot: tools
+    group: Quoting
+    name: Bookmark a message
+    description: A message context-menu entry lets a member bookmark a message.
+    status: planned
+  - id: sts-001
+    bot: tools
+    group: Counter channels
+    name: Member total counter
+    description: Renames a voice channel to show the server member count.
+    status: planned
+  - id: sts-002
+    bot: tools
+    group: Counter channels
+    name: Human and bot member counters
+    description: Separate counters for bots and for non-bot members.
+    status: planned
+  - id: sts-003
+    bot: tools
+    group: Counter channels
+    name: Online member counter
+    description: Shows how many members are online, optionally by status (online, idle, dnd, offline).
+    status: planned
+  - id: sts-004
+    bot: tools
+    group: Counter channels
+    name: Members in a role counter
+    description: Counts members holding a chosen role.
+    status: planned
+  - id: sts-005
+    bot: tools
+    group: Counter channels
+    name: Members in voice counter
+    description: Counts members currently connected to voice channels.
+    status: planned
+  - id: sts-007
+    bot: tools
+    group: Counter channels
+    name: Banned members counter
+    description: Shows the number of bans.
+    status: planned
+  - id: sts-008
+    bot: tools
+    group: Counter channels
+    name: Boost count and tier counters
+    description: Shows number of boosters or boost count and server boost tier.
+    status: planned
+  - id: sts-009
+    bot: tools
+    group: Counter channels
+    name: Channel counters by type
+    description: Counts all channels or text, voice, category, announcement channels.
+    status: planned
+  - id: sts-010
+    bot: tools
+    group: Counter channels
+    name: Role counter
+    description: Counts the roles on the server.
+    status: planned
+  - id: sts-011
+    bot: tools
+    group: Counter channels
+    name: Emoji counters
+    description: Counts emojis, split into static and animated.
+    status: planned
+  - id: sts-012
+    bot: tools
+    group: Counter channels
+    name: Member goal counter
+    description: Shows members toward a target number.
+    status: planned
+  - id: sts-013
+    bot: tools
+    group: Counter channels
+    name: Clock and date counters
+    description: Shows current time or date in a chosen time zone in a channel name.
+    status: planned
+  - id: sts-014
+    bot: tools
+    group: Counter channels
+    name: Countdown counter
+    description: Shows time remaining until a set date.
+    status: planned
+  - id: sts-023
+    bot: tools
+    group: Counter channels
+    name: Custom counter templates
+    description: Free text with one or more counters embedded in a channel name or topic.
+    status: planned
+  - id: sts-025
+    bot: tools
+    group: Counter channels
+    name: Counter setup command creating category
+    description: One command creates a category with ready-made counter channels.
+    status: planned
+  - id: sts-028
+    bot: tools
+    group: Activity analytics
+    name: Server overview stats
+    description: Chat command showing server-wide message, voice and member stats.
+    status: planned
+  - id: sts-032
+    bot: tools
+    group: Activity analytics
+    name: Charts in chat
+    description: Generates graphs for activity, channel, emoji, member, message, status, user, voice.
+    status: planned
+  - id: sts-034
+    bot: tools
+    group: Activity analytics
+    name: Member join and leave tracking
+    description: Records joins and leaves for growth and retention figures.
+    status: planned
+  - id: sts-036
+    bot: tools
+    group: Activity analytics
+    name: Emoji and sticker usage stats
+    description: Counts emoji and sticker use.
+    status: planned
+  - id: rol-001
+    bot: tools
+    group: Reaction, button and menu roles
+    name: Emoji reaction roles
+    description: Members react to a message with an emoji to get a role and remove the reaction to lose it.
+    status: planned
+  - id: rol-002
+    bot: tools
+    group: Reaction, button and menu roles
+    name: Button roles
+    description: Each button on a bot message adds, removes or toggles a role for the member who clicks it.
+    status: planned
+  - id: rol-003
+    bot: tools
+    group: Reaction, button and menu roles
+    name: Select-menu (dropdown) roles
+    description: A dropdown on a bot message lets members tick options to get or drop roles.
+    status: planned
+  - id: rol-004
+    bot: tools
+    group: Reaction, button and menu roles
+    name: Attach menu to existing message
+    description: The role menu is added to a message that already exists instead of a newly posted one.
+    status: planned
+  - id: rol-005
+    bot: tools
+    group: Reaction, button and menu roles
+    name: Reaction role editing in place
+    description: Title, description, emoji or role mapping of a posted menu can be changed without reposting.
+    status: planned
+  - id: rol-006
+    bot: tools
+    group: Reaction, button and menu roles
+    name: Role menu builder in dashboard
+    description: A web or panel UI builds menus with live preview, emoji picker and no commands.
+    status: planned
+  - id: rol-008
+    bot: tools
+    group: Reaction, button and menu roles
+    name: Role menu cloned to another channel
+    description: An existing menu can be copied to a different channel.
+    status: planned
+  - id: rol-010
+    bot: tools
+    group: Reaction, button and menu roles
+    name: Repair or refresh menu
+    description: Re-adds missing bot reactions or rebuilds the menu after permission problems.
+    status: planned
+  - id: rol-012
+    bot: tools
+    group: Reaction, button and menu roles
+    name: Self-destructing reaction role message
+    description: The message and its reaction roles are deleted after a set time.
+    status: planned
+  - id: rol-014
+    bot: tools
+    group: Reaction, button and menu roles
+    name: Role-change confirmation DM
+    description: The member gets a DM or private reply naming the role added or removed.
+    status: planned
+  - id: rol-015
+    bot: tools
+    group: Reaction, button and menu roles
+    name: Reaction role with multiple roles per option
+    description: One emoji, button or option grants several roles.
+    status: planned
+  - id: rol-017
+    bot: tools
+    group: Modes
+    name: Toggle mode (click flips role)
+    description: Using the option adds the role if the member lacks it and removes it if they have it.
+    status: planned
+  - id: rol-018
+    bot: tools
+    group: Modes
+    name: Verify or give-only mode
+    description: Reacting can only add the role, taking the reaction away does not remove it; often used for rules acceptance.
+    status: planned
+  - id: rol-019
+    bot: tools
+    group: Modes
+    name: Drop or remove-only mode
+    description: Reacting only removes a role, for opting out or self-unmuting.
+    status: planned
+  - id: rol-020
+    bot: tools
+    group: Modes
+    name: Reversed mode
+    description: Reacting removes the role and un-reacting adds it, inverting normal behaviour.
+    status: planned
+  - id: rol-021
+    bot: tools
+    group: Modes
+    name: Unique or single-choice mode
+    description: A member can hold only one role from the message or menu; picking another swaps it.
+    status: planned
+  - id: rol-022
+    bot: tools
+    group: Modes
+    name: Binding mode (one permanent choice)
+    description: Combines unique and verify so a member makes one choice that cannot be changed.
+    status: planned
+  - id: rol-023
+    bot: tools
+    group: Modes
+    name: Lock mode
+    description: Stops all role assignment from a message without deleting it.
+    status: planned
+  - id: rol-024
+    bot: tools
+    group: Modes
+    name: Limit mode (max roles per member)
+    description: Caps how many roles a member can pick from one message or menu, or sets minimum and maximum.
+    status: planned
+  - id: rol-025
+    bot: tools
+    group: Modes
+    name: Linked messages (one role across several)
+    description: Several messages are linked so a member can take only one self-assigned role across all of them.
+    status: planned
+  - id: rol-026
+    bot: tools
+    group: Modes
+    name: Max holders per role
+    description: Limits how many members may hold a role, rather than how many roles a member may take.
+    status: planned
+  - id: rol-027
+    bot: tools
+    group: Modes
+    name: Temporary reaction or button roles
+    description: Roles obtained from a menu expire after a set duration.
+    status: planned
+  - id: rol-029
+    bot: tools
+    group: Requirements and restrictions
+    name: Required and forbidden roles on menu
+    description: Only members with (or without) given roles can use a menu, option or command.
+    status: planned
+  - id: rol-030
+    bot: tools
+    group: Requirements and restrictions
+    name: Per-action conditions and cooldowns
+    description: Buttons carry extra conditions and a per-button cooldown.
+    status: planned
+  - id: rol-043
+    bot: tools
+    group: Automatic roles
+    name: Guild tag role
+    description: Members wearing the server's tag get a role and an award message.
+    status: planned
+  - id: rol-048
+    bot: tools
+    group: Role management commands
+    name: Bulk role add or remove
+    description: Adds or removes a role for everyone, humans, bots, members with a base role or members of a role.
+    status: planned
+  - id: rol-052
+    bot: tools
+    group: Booster and personal roles
+    name: Personal booster role (name and colour)
+    description: A booster creates and edits their own role with a chosen name and colour.
+    status: planned
+  - id: rol-056
+    bot: tools
+    group: Booster and personal roles
+    name: Share booster role
+    description: A booster lets other members join their role, with caps per member and per role.
+    status: planned
+  - id: rol-058
+    bot: tools
+    group: Booster and personal roles
+    name: Link existing role as booster role
+    description: An admin makes an existing role a member's booster role.
+    status: planned
+  - id: rol-065
+    bot: tools
+    group: Role management
+    name: Role derived from other roles
+    description: A main role is added or removed automatically depending on whether the member has or lacks other roles, with AND or OR logic.
+    status: planned
+  - id: rol-066
+    bot: tools
+    group: Role management
+    name: Make a role pingable for a channel
+    description: A command makes a role mentionable, either toggled or for posts in one channel.
+    status: planned
+  - id: msg-001
+    bot: tools
+    group: Builders
+    name: Web visual message editor with live preview
+    description: A browser editor that builds text, embeds and components with a live preview before sending.
+    status: planned
+  - id: msg-002
+    bot: tools
+    group: Builders
+    name: Embed fields, images, thumbnail, author, footer, color
+    description: "Full embed customisation: title, description, URL, image, thumbnail, author, color, footer and fields."
+    status: planned
+  - id: msg-003
+    bot: tools
+    group: Builders
+    name: Several embeds in one message
+    description: A single message carries up to ten embeds.
+    status: planned
+  - id: msg-004
+    bot: tools
+    group: Builders
+    name: Embed timestamps and Discord timestamps in text
+    description: Embeds can carry a timestamp and text can include Discord timestamps shown in each reader's timezone.
+    status: planned
+  - id: msg-005
+    bot: tools
+    group: Builders
+    name: Components V2 layout builder
+    description: Builds messages from containers, sections, text displays, separators, media galleries, files and action rows instead of text plus embeds.
+    status: planned
+  - id: msg-006
+    bot: tools
+    group: Builders
+    name: Poll attached to a built message
+    description: Adds a Discord poll below the embeds with emoji answers, duration and multi-select.
+    status: planned
+  - id: msg-008
+    bot: tools
+    group: Builders
+    name: Custom name and avatar per message
+    description: Each message can carry its own sender name and avatar when sent through a webhook.
+    status: planned
+  - id: msg-009
+    bot: tools
+    group: Builders
+    name: Raw embed JSON posted by command
+    description: Slash commands that post or edit an embed from raw Discord JSON, or return an existing embed's JSON.
+    status: planned
+  - id: msg-010
+    bot: tools
+    group: Builders
+    name: Simple embed command
+    description: A slash command that posts a basic embed with a given color in a chosen channel, or edits title and description by message ID.
+    status: planned
+  - id: msg-015
+    bot: tools
+    group: Buttons and menus
+    name: Button that replies with text or saved message
+    description: A click answers with a text reply or a saved message.
+    status: planned
+  - id: msg-016
+    bot: tools
+    group: Buttons and menus
+    name: Link buttons
+    description: A button that opens a URL.
+    status: planned
+  - id: msg-018
+    bot: tools
+    group: Buttons and menus
+    name: Button that opens a form
+    description: A button or menu option opens a modal questionnaire whose answers go to a staff channel, trigger actions or a URL.
+    status: planned
+  - id: msg-020
+    bot: tools
+    group: Saving and sharing
+    name: Saved messages and templates in the cloud
+    description: Messages saved to a Discord account or to a server, reused for sending, schedules and commands.
+    status: planned
+  - id: msg-022
+    bot: tools
+    group: Saving and sharing
+    name: Import or restore an existing message into the editor
+    description: Loads a link or a JSON copy of a message into the editor, then restores it after a preview.
+    status: planned
+  - id: msg-023
+    bot: tools
+    group: Saving and sharing
+    name: Import Discohook backups
+    description: Imports an exported Discohook backup file into saved messages.
+    status: planned
+  - id: msg-024
+    bot: tools
+    group: Saving and sharing
+    name: JSON code view of a message
+    description: The editor shows and accepts the message as JSON.
+    status: planned
+  - id: msg-026
+    bot: tools
+    group: Sending
+    name: Send through the bot into a channel
+    description: The bot posts the message and reuses or creates its own channel webhook for custom branding.
+    status: planned
+  - id: msg-027
+    bot: tools
+    group: Sending
+    name: Send into threads and forum posts
+    description: Messages can target an existing thread or forum post.
+    status: planned
+  - id: msg-028
+    bot: tools
+    group: Sending
+    name: Edit a sent message later
+    description: Re-open and change a message the bot or its webhook posted.
+    status: planned
+  - id: msg-034
+    bot: tools
+    group: Variables
+    name: Message variables with templating
+    description: Placeholders for user, server, channel and time, using Go templates with loops and conditions.
+    status: planned
+  - id: msg-035
+    bot: tools
+    group: Scheduling
+    name: One-time scheduled message
+    description: Posts a saved message to a channel at a chosen time.
+    status: planned
+  - id: msg-036
+    bot: tools
+    group: Scheduling
+    name: Recurring and multi-date schedules
+    description: Repeats a message hourly, daily, weekly or monthly, on several dates, or by cron expression.
+    status: planned
+  - id: msg-037
+    bot: tools
+    group: Scheduling
+    name: Schedule calendar and status list
+    description: Calendar view of upcoming sends and a list showing active, paused, ended or failed schedules with reasons.
+    status: planned
+  - id: msg-038
+    bot: tools
+    group: Scheduling
+    name: Test send before scheduling
+    description: Send the message immediately to check it.
+    status: planned
+  - id: msg-041
+    bot: tools
+    group: Sticky messages
+    name: Sticky message at channel bottom
+    description: Bot reposts a message so it stays the newest in the channel, deleting the old copy.
+    status: planned
+  - id: msg-042
+    bot: tools
+    group: Sticky messages
+    name: Sticky embed and sticky poll
+    description: The sticky is an embed (optionally with own name and avatar) or a poll.
+    status: planned
+  - id: msg-043
+    bot: tools
+    group: Sticky messages
+    name: Sticky repost interval setting
+    description: Admin sets how many messages or how long between sticky reposts.
+    status: planned
+  - id: msg-045
+    bot: tools
+    group: Sticky messages
+    name: Stop, start and remove stickies by command
+    description: Moderators pause, restart or cancel a sticky with commands.
+    status: planned
+  - id: msg-047
+    bot: tools
+    group: Announcements
+    name: Auto-publish announcement channel messages
+    description: The bot publishes each new message in announcement channels so following servers receive it.
+    status: planned
+  - id: msg-048
+    bot: tools
+    group: Announcements
+    name: Publish filters
+    description: Publish only messages matching text, author, mention or webhook; text filters read embeds.
+    status: planned
+  - id: msg-049
+    bot: tools
+    group: Announcements
+    name: Queue past Discord's hourly publish limit
+    description: Extra messages wait and are published in order after the reset, up to 24 hours.
+    status: planned
+  - id: msg-051
+    bot: tools
+    group: Threads
+    name: Auto-thread on every message in a channel
+    description: A thread is created for each new message in a configured channel.
+    status: planned
+  - id: msg-053
+    bot: tools
+    group: Auto-delete
+    name: Auto-delete messages after a delay per channel
+    description: Messages in a set channel are removed after a set age.
+    status: planned
+  - id: msg-054
+    bot: tools
+    group: Auto-delete
+    name: Cap on live messages in a channel
+    description: Keeps only a set number of messages and deletes the oldest first.
+    status: planned
+  - id: msg-059
+    bot: tools
+    group: Tools
+    name: Webhook info tool
+    description: Shows a webhook's name, avatar and creator from its URL.
+    status: planned
+  - id: msg-062
+    bot: tools
+    group: Tools
+    name: Timestamp generator and snowflake decoder
+    description: Builds Discord timestamps and converts snowflake IDs to dates and back.
+    status: planned
+  - id: msg-064
+    bot: tools
+    group: Message actions
+    name: Auto-add reactions to a message from code
+    description: Add reactions to the triggering message, a message by ID, or the bot's response; remove one user's or all reactions.
+    status: planned
+  - id: msg-078
+    bot: tools
+    group: Moving and copying
+    name: Move message to another channel via webhook
+    description: A command reposts a message in another channel through a webhook.
+    status: planned
+  - id: fed-001
+    bot: tools
+    group: YouTube
+    name: YouTube new-video notifications
+    description: Posts a message in a channel when a followed YouTube channel uploads a video.
+    status: planned
+  - id: fed-002
+    bot: tools
+    group: YouTube
+    name: YouTube livestream and premiere alerts
+    description: Announces when a followed channel goes live or schedules a premiere.
+    status: planned
+  - id: fed-006
+    bot: tools
+    group: Twitch
+    name: Twitch go-live notifications
+    description: Posts a message when a followed Twitch streamer goes live.
+    status: planned
+  - id: fed-007
+    bot: tools
+    group: Twitch
+    name: Twitch Team announcement
+    description: One notification that announces any member of a Twitch Team going live.
+    status: planned
+  - id: fed-008
+    bot: tools
+    group: Twitch
+    name: Twitch VOD post after stream
+    description: Posts the VOD link when the stream ends.
+    status: planned
+  - id: fed-009
+    bot: tools
+    group: Twitch
+    name: Twitch clips feed
+    description: Posts new clips of a followed channel.
+    status: planned
+  - id: fed-010
+    bot: tools
+    group: Twitch
+    name: Twitch stream filters by game, viewers, schedule, uptime
+    description: Announces only streams that meet game, viewer count, schedule or uptime conditions.
+    status: planned
+  - id: fed-011
+    bot: tools
+    group: Twitch
+    name: Twitch rerun exclusion
+    description: Skips reruns when announcing.
+    status: planned
+  - id: fed-012
+    bot: tools
+    group: Live-stream lifecycle
+    name: Edit alert when stream ends
+    description: Changes the original live message after the stream ends.
+    status: planned
+  - id: fed-013
+    bot: tools
+    group: Live-stream lifecycle
+    name: Delete alert after stream ends
+    description: Removes the live notification when the streamer goes offline.
+    status: planned
+  - id: fed-014
+    bot: tools
+    group: Live-stream lifecycle
+    name: Post new message when stream ends
+    description: Sends a separate message such as an offline notice at stream end.
+    status: planned
+  - id: fed-015
+    bot: tools
+    group: Live-stream lifecycle
+    name: Auto-refresh of live embed
+    description: Keeps updating the viewer count and screenshot while the stream runs; disabled means the start values stay.
+    status: planned
+  - id: fed-020
+    bot: tools
+    group: Live roles
+    name: Twitch schedule synced to Discord events
+    description: Creates Discord scheduled events from a streamer's Twitch schedule.
+    status: planned
+  - id: fed-021
+    bot: tools
+    group: Other platforms
+    name: Kick go-live notifications
+    description: Posts when a followed Kick streamer goes live.
+    status: planned
+  - id: fed-029
+    bot: tools
+    group: Reddit and RSS
+    name: Subreddit post feed
+    description: Posts new submissions of a subreddit.
+    status: planned
+  - id: fed-031
+    bot: tools
+    group: Reddit and RSS
+    name: RSS and Atom feed posting
+    description: Posts new items from any RSS feed URL.
+    status: planned
+  - id: fed-032
+    bot: tools
+    group: Reddit and RSS
+    name: RSS keyword, author, tag filters
+    description: Passes only articles whose title, description, summary, author or tag match terms.
+    status: planned
+  - id: fed-033
+    bot: tools
+    group: Reddit and RSS
+    name: RSS custom placeholders and regex extraction
+    description: Defines custom placeholders from regex over article fields for use in messages.
+    status: planned
+  - id: fed-042
+    bot: tools
+    group: Options
+    name: Custom message templates
+    description: Edit the notification text with variables for title, URL, streamer and similar.
+    status: planned
+  - id: fed-043
+    bot: tools
+    group: Options
+    name: Embed builder for alerts
+    description: Visual editor for title, colour, thumbnail and fields of the alert embed.
+    status: planned
+  - id: fed-044
+    bot: tools
+    group: Options
+    name: Role mention per source
+    description: Pings a chosen role, everyone or here with each alert.
+    status: planned
+  - id: fed-045
+    bot: tools
+    group: Options
+    name: Per-source channel and several channels per feed
+    description: Each feed targets its own channel, and one source can post to several channels.
+    status: planned
+  - id: fed-046
+    bot: tools
+    group: Options
+    name: Custom bot name and avatar via webhook
+    description: Posts alerts under a custom name and avatar using a webhook.
+    status: planned
+  - id: fed-048
+    bot: tools
+    group: Options
+    name: Notification cooldown
+    description: Limits how often a streamer can trigger a new alert.
+    status: planned
+  - id: fed-050
+    bot: tools
+    group: Options
+    name: Alerts into threads
+    description: Posts feed items into threads instead of the channel body.
+    status: planned
+  - id: dev-002
+    bot: tools
+    group: GitHub native relay
+    name: Send to a thread via thread_id
+    description: Query parameter posts the rendered message into a given thread.
+    status: planned
+  - id: dev-003
+    bot: tools
+    group: GitHub subscriptions and filters
+    name: Per-channel repo subscription command
+    description: Slash or prefix command subscribes a channel to a repository with chosen events.
+    status: planned
+  - id: dev-005
+    bot: tools
+    group: GitHub subscriptions and filters
+    name: Event type filter
+    description: Choose which GitHub events or actions reach Discord.
+    status: planned
+  - id: dev-006
+    bot: tools
+    group: GitHub subscriptions and filters
+    name: Branch ignore list or regex
+    description: Skip pushes and events on named or regex-matched branches.
+    status: planned
+  - id: dev-007
+    bot: tools
+    group: GitHub subscriptions and filters
+    name: Label and milestone filters
+    description: Rules forward or skip events by label or milestone.
+    status: planned
+  - id: dev-009
+    bot: tools
+    group: GitHub subscriptions and filters
+    name: Ignore listed users
+    description: Skip events from named users, such as bots.
+    status: planned
+  - id: dev-011
+    bot: tools
+    group: GitHub subscriptions and filters
+    name: Star spam filter
+    description: Ignore repeated stars on one repo within 15 minutes.
+    status: planned
+  - id: dev-013
+    bot: tools
+    group: GitHub subscriptions and filters
+    name: Review-comment noise filter
+    description: Blocks review-submitted events that only wrap line comments.
+    status: planned
+  - id: dev-014
+    bot: tools
+    group: GitHub message rendering
+    name: Richer release and issue embeds
+    description: Adds release body, close reason and colours the default endpoint lacks.
+    status: planned
+  - id: dev-015
+    bot: tools
+    group: GitHub message rendering
+    name: Extra events beyond Discord list
+    description: Renders events such as gollum, package, deployment, deployment_status, star.
+    status: planned
+  - id: dev-016
+    bot: tools
+    group: GitHub message rendering
+    name: Collapse details body
+    description: Show only the summary of HTML details blocks.
+    status: planned
+  - id: dev-019
+    bot: tools
+    group: GitHub threads and live status
+    name: Thread per pull request
+    description: Each PR gets its own thread or forum post.
+    status: planned
+  - id: dev-020
+    bot: tools
+    group: GitHub threads and live status
+    name: One edited message per pull request
+    description: A single live message updated as commits, reviews and merge happen.
+    status: planned
+  - id: dev-022
+    bot: tools
+    group: GitHub in-chat tools
+    name: Link preview of issues and PRs
+    description: Bot expands pasted GitHub links into detailed embeds.
+    status: planned
+  - id: dev-023
+    bot: tools
+    group: GitHub in-chat tools
+    name: Code lines from permalink
+    description: Posts the referenced lines when a GitHub snippet link is pasted.
+    status: planned
+  - id: dev-032
+    bot: tools
+    group: GitHub accounts and reminders
+    name: Repo to channel routing
+    description: Map repos to channels, wildcard, or mute.
+    status: planned
+  - id: dev-034
+    bot: tools
+    group: Other trackers and error tools
+    name: GitLab project notifications
+    description: GitLab posts selected events to a Discord webhook, with group defaults.
+    status: planned
+  - id: voc-001
+    bot: tools
+    group: Hubs and channel creation
+    name: Join-to-create hub channel
+    description: Joining a creator channel makes a personal voice channel and moves the member in; it is deleted when empty.
+    status: planned
+  - id: voc-004
+    bot: tools
+    group: Hubs and channel creation
+    name: Hub per category (sector)
+    description: Each category pairs with its own trigger channel; many can exist.
+    status: planned
+  - id: voc-005
+    bot: tools
+    group: Hubs and channel creation
+    name: Setup command that creates hub and panel
+    description: One command makes the category, hub and control interface.
+    status: planned
+  - id: voc-007
+    bot: tools
+    group: Hubs and channel creation
+    name: "Setup type: sequential numbered name"
+    description: Channels get a preset name plus running number.
+    status: planned
+  - id: voc-008
+    bot: tools
+    group: Hubs and channel creation
+    name: "Setup type: predefined name pool"
+    description: Names come from a pool with variables like username and seq.
+    status: planned
+  - id: voc-009
+    bot: tools
+    group: Hubs and channel creation
+    name: "Setup type: clone of generator"
+    description: New channel copies generator name, limit and bitrate.
+    status: planned
+  - id: voc-012
+    bot: tools
+    group: Hubs and channel creation
+    name: Fallback category when full
+    description: New channels go to another category when the first has 50 channels.
+    status: planned
+  - id: voc-013
+    bot: tools
+    group: Hubs and channel creation
+    name: Creation cooldown
+    description: A delay between channel creations per member and per server.
+    status: planned
+  - id: voc-014
+    bot: tools
+    group: Hubs and channel creation
+    name: Delete when empty
+    description: The channel is removed once its last member leaves.
+    status: planned
+  - id: voc-016
+    bot: tools
+    group: Hubs and channel creation
+    name: Rooms stay alive when only bots remain
+    description: Per-hub option so rooms persist with a bot inside; humans-only emptiness otherwise.
+    status: planned
+  - id: voc-017
+    bot: tools
+    group: Hubs and channel creation
+    name: Category, position and bitrate of new channels
+    description: Admin picks where channels are made and their default bitrate and position.
+    status: planned
+  - id: voc-018
+    bot: tools
+    group: Hubs and channel creation
+    name: Default user limit for new channels
+    description: Admin sets the limit of new rooms and which limits owners may choose.
+    status: planned
+  - id: voc-099
+    bot: tools
+    group: Hubs and channel creation
+    name: Timed deletion of temporary channels
+    description: Admin sets a deletion time after which temporary channels are removed automatically.
+    status: planned
+  - id: voc-019
+    bot: tools
+    group: Name templates
+    name: Name placeholders
+    description: Templates insert owner name, nickname, number, privacy state, random and more.
+    status: planned
+  - id: voc-021
+    bot: tools
+    group: Name templates
+    name: Highest or hoisted role in name
+    description: Name placeholders use the owner's top role.
+    status: planned
+  - id: voc-022
+    bot: tools
+    group: Name templates
+    name: Censored words in channel names
+    description: Words admins ban from channel names.
+    status: planned
+  - id: voc-024
+    bot: tools
+    group: Owner controls
+    name: Rename channel
+    description: Owner renames the room.
+    status: planned
+  - id: voc-025
+    bot: tools
+    group: Owner controls
+    name: Set user limit
+    description: Owner sets maximum members.
+    status: planned
+  - id: voc-027
+    bot: tools
+    group: Owner controls
+    name: Lock channel
+    description: Others cannot join unless allowed.
+    status: planned
+  - id: voc-028
+    bot: tools
+    group: Owner controls
+    name: Hide channel (ghost)
+    description: Channel is hidden from non-members.
+    status: planned
+  - id: voc-029
+    bot: tools
+    group: Owner controls
+    name: Lock the in-voice chat
+    description: Privacy option that also closes the voice channel's text chat.
+    status: planned
+  - id: voc-030
+    bot: tools
+    group: Owner controls
+    name: Permit users or roles
+    description: Owner allows named members or roles into a locked room.
+    status: planned
+  - id: voc-033
+    bot: tools
+    group: Owner controls
+    name: Kick user
+    description: Owner removes a member from the room.
+    status: planned
+  - id: voc-034
+    bot: tools
+    group: Owner controls
+    name: Vote kick
+    description: Members vote to kick; threshold set by admin.
+    status: planned
+  - id: voc-035
+    bot: tools
+    group: Owner controls
+    name: Password to join locked room
+    description: Members enter a password via a join command.
+    status: planned
+  - id: voc-036
+    bot: tools
+    group: Owner controls
+    name: Waiting room
+    description: Joiners wait in a separate channel until the owner admits them.
+    status: planned
+  - id: voc-038
+    bot: tools
+    group: Owner controls
+    name: Claim abandoned channel
+    description: A member inside takes ownership after the owner left.
+    status: planned
+  - id: voc-039
+    bot: tools
+    group: Owner controls
+    name: Transfer ownership
+    description: Owner hands the room to another member.
+    status: planned
+  - id: voc-040
+    bot: tools
+    group: Owner controls
+    name: Co-owners
+    description: Owner adds helpers with owner permissions.
+    status: planned
+  - id: voc-041
+    bot: tools
+    group: Owner controls
+    name: Change bitrate
+    description: Owner changes audio quality.
+    status: planned
+  - id: voc-042
+    bot: tools
+    group: Owner controls
+    name: Change voice region
+    description: Owner sets the RTC region.
+    status: planned
+  - id: voc-043
+    bot: tools
+    group: Owner controls
+    name: Set voice channel status
+    description: Owner sets the status line under the channel name.
+    status: planned
+  - id: voc-044
+    bot: tools
+    group: Owner controls
+    name: Looking-for-members post
+    description: Posts a request for players to join.
+    status: planned
+  - id: voc-045
+    bot: tools
+    group: Owner controls
+    name: NSFW toggle
+    description: Marks the room age-restricted.
+    status: planned
+  - id: voc-048
+    bot: tools
+    group: Owner controls
+    name: Channel info command
+    description: Shows owner, limit, lock state, creation time.
+    status: planned
+  - id: voc-049
+    bot: tools
+    group: Owner controls
+    name: Delete own channel
+    description: Owner deletes the room even with people inside.
+    status: planned
+  - id: voc-051
+    bot: tools
+    group: Owner controls
+    name: Disable selected owner features per role
+    description: Admin toggles which owner controls exist and for whom.
+    status: planned
+  - id: voc-055
+    bot: tools
+    group: Interfaces and saved settings
+    name: Button interface message
+    description: A panel of buttons in a channel or in the in-voice chat replaces commands.
+    status: planned
+  - id: voc-058
+    bot: tools
+    group: Interfaces and saved settings
+    name: Slash command control
+    description: Owner uses slash commands instead of the panel.
+    status: planned
+  - id: voc-059
+    bot: tools
+    group: Interfaces and saved settings
+    name: Saved personal settings
+    description: Name, limit and lists are remembered and recovered for the next channel.
+    status: planned
+  - id: voc-060
+    bot: tools
+    group: Interfaces and saved settings
+    name: Greeting message in new channel
+    description: A message sent to the room's chat on creation, optionally with the panel.
+    status: planned
+  - id: voc-061
+    bot: tools
+    group: Interfaces and saved settings
+    name: Moderation log of channel actions
+    description: Owner actions are logged to a text channel.
+    status: planned
+  - id: voc-063
+    bot: tools
+    group: Voice roles and automation
+    name: Role while in a temp channel or voice
+    description: Members hold a role while connected and lose it on leave.
+    status: planned
+  - id: voc-064
+    bot: tools
+    group: Voice roles and automation
+    name: Role for channel owner
+    description: Owner gets an extra role while owning a room.
+    status: planned
+  - id: aix-038
+    bot: tools
+    group: Translation
+    name: Context-menu translation
+    description: Right-click on a message translates it.
+    status: planned
+  - id: srv-001
+    bot: tools
+    group: Backups and restore
+    name: Manual structure backup
+    description: Saves roles, channels, categories, permission overwrites and server settings under a backup ID.
+    status: planned
+  - id: srv-003
+    bot: tools
+    group: Backups and restore
+    name: Load backup onto same or other server
+    description: Rebuilds a server from a backup, also onto a different server where the user is admin or owner.
+    status: planned
+  - id: srv-017
+    bot: tools
+    group: Cloning and sync
+    name: Message sync between channels
+    description: Links two channels one-way or both ways, optionally syncing edits, deletes and threads.
+    status: planned
+  - id: srv-027
+    bot: tools
+    group: Emoji and stickers
+    name: Copy emoji from another server
+    description: Copies an emoji from a server into the admin's own server.
+    status: planned
+  - id: srv-028
+    bot: tools
+    group: Emoji and stickers
+    name: Emoji export to ZIP
+    description: Downloads all of a server's emojis as a ZIP.
+    status: planned
+  - id: srv-029
+    bot: tools
+    group: Emoji and stickers
+    name: Emoji import from ZIP
+    description: Adds emojis in bulk from an uploaded ZIP, also to move them between servers.
+    status: planned
+  - id: srv-057
+    bot: tools
+    group: Emoji and stickers
+    name: Member emoji submissions with review
+    description: Members with a role submit emojis that reviewers approve before they are added.
+    status: planned
+  - id: srv-063
+    bot: tools
+    group: Member housekeeping
+    name: Boost milestone roles
+    description: Roles given when a member reaches a boost milestone.
+    status: planned
+  - id: cus-002
+    bot: tools
+    group: Custom commands
+    name: Custom slash command
+    description: An admin-defined command registered natively with Discord, with typed options and optional subcommands.
+    status: planned
+  - id: cus-003
+    bot: tools
+    group: Custom commands
+    name: Context menu command
+    description: Right-click entry on a user or message that runs a custom command.
+    status: planned
+  - id: cus-007
+    bot: tools
+    group: Custom commands
+    name: Aliases (command calls command)
+    description: A command is defined as an alias that forwards its text to another command.
+    status: planned
+  - id: cus-008
+    bot: tools
+    group: Custom commands
+    name: Multiple random responses
+    description: A command holds several responses and one is chosen at random per run.
+    status: planned
+  - id: cus-009
+    bot: tools
+    group: Custom commands
+    name: Command enable and disable switch
+    description: A single command can be disabled without deleting it; disabled ones do not count toward limits.
+    status: planned
+  - id: cus-013
+    bot: tools
+    group: Custom commands
+    name: Hide replies (ephemeral)
+    description: Reply visible only to the person who ran the command.
+    status: planned
+  - id: cus-043
+    bot: tools
+    group: Actions and logic
+    name: Counter
+    description: Automatically incrementing counter usable in responses.
+    status: planned
+  - id: cus-052
+    bot: tools
+    group: Restrictions
+    name: Cooldowns
+    description: Minimum time between uses, per user or per server.
+    status: planned
+  - id: cus-055
+    bot: tools
+    group: Autoresponders
+    name: Keyword autoresponder with wildcard
+    description: Replies or reacts when a trigger phrase appears; wildcard toggles whole-message match.
+    status: planned
+  - id: cus-074
+    bot: tools
+    group: Command control
+    name: Switch whole modules on or off
+    description: A module with all its commands and listeners is enabled or disabled as a unit.
+    status: planned
+  - id: cus-108
+    bot: tools
+    group: Tags
+    name: Tag source view
+    description: A command shows the raw text of a tag with formatting or script removed.
+    status: planned
+  - id: cus-110
+    bot: tools
+    group: Tags
+    name: Tag info with uses and owner
+    description: A command shows how often a tag was used, when it was created and updated, and who owns it.
+    status: planned
+  - id: cus-111
+    bot: tools
+    group: Tags
+    name: Tag categories
+    description: Tags are grouped into categories that can be listed and deleted.
+    status: planned
+  - id: cus-114
+    bot: tools
+    group: Tags
+    name: NSFW-only tags
+    description: A tag can be set to answer only in age-restricted channels.
+    status: planned
+  - id: utl-001
+    bot: tools
+    group: Discord info
+    name: User info
+    description: Shows ID, join dates and roles of a user.
+    status: planned
+  - id: utl-002
+    bot: tools
+    group: Discord info
+    name: Server info
+    description: Shows details of the server such as owner, counts and creation date.
+    status: planned
+  - id: utl-003
+    bot: tools
+    group: Discord info
+    name: Role info
+    description: Shows details of one role.
+    status: planned
+  - id: utl-004
+    bot: tools
+    group: Discord info
+    name: List roles with member counts
+    description: Lists all roles and how many members hold each.
+    status: planned
+  - id: utl-005
+    bot: tools
+    group: Discord info
+    name: Invite info
+    description: Shows details of an invite link.
+    status: planned
+  - id: utl-006
+    bot: tools
+    group: Discord info
+    name: Avatar
+    description: Shows a user's avatar enlarged.
+    status: planned
+  - id: utl-010
+    bot: tools
+    group: Discord info
+    name: Member permissions in a channel
+    description: Shows what a member may do in a given channel.
+    status: planned
+  - id: utl-012
+    bot: tools
+    group: Discord info
+    name: Unicode character info
+    description: Shows code points and names of characters.
+    status: planned
+  - id: utl-014
+    bot: tools
+    group: Discord info
+    name: List members of roles
+    description: Lists members who hold one or more roles.
+    status: planned
+  - id: utl-068
+    bot: tools
+    group: Discord info
+    name: Newest and oldest members by join date
+    description: Lists the members who joined most recently or longest ago, with a count.
+    status: planned
+  - id: utl-069
+    bot: tools
+    group: Discord info
+    name: Youngest and oldest accounts
+    description: Lists the members with the newest or oldest Discord accounts, with a count.
+    status: planned
+  - id: utl-071
+    bot: tools
+    group: Discord info
+    name: Channel info
+    description: Shows details of a channel such as type, topic and creation date.
+    status: planned
+  - id: utl-072
+    bot: tools
+    group: Discord info
+    name: Raw message data
+    description: Shows the raw data of a message for debugging.
+    status: planned
+  - id: utl-073
+    bot: tools
+    group: Discord info
+    name: Sticker info
+    description: Shows details of a sticker through a message context menu.
+    status: planned
+  - id: utl-023
+    bot: tools
+    group: Tracking utilities
+    name: AFK status
+    description: Marks a member as away; the bot answers mentions with the reason.
+    status: planned
+  - id: utl-031
+    bot: tools
+    group: General tools
+    name: Colour preview
+    description: Shows a swatch for a hex colour.
+    status: planned
+  - id: log-051
+    bot: every
+    group: Events
+    name: Bot configuration change log
+    description: Logs changes to the bot's own configuration, tokens, tags and dashboard access.
+    status: planned
+  - id: tic-016
+    bot: every
+    group: Opening
+    name: Panel and settings export or import
+    description: Settings and data are exported or imported to move between servers.
+    status: planned
+  - id: tic-144
+    bot: every
+    group: DM-based modmail
+    name: Self-hosting
+    description: Run the bot on your own server.
+    status: done
+  - id: sts-055
+    bot: every
+    group: Privacy and data
+    name: Server data export and deletion commands
+    description: Admin exports or deletes all stored server data.
+    status: done
+  - id: sts-056
+    bot: every
+    group: Privacy and data
+    name: Permission and misconfiguration check
+    description: Checks missing bot permissions.
+    status: planned
+  - id: evt-069
+    bot: every
+    group: Time zones
+    name: Server time zone setting
+    description: Server-wide zone used to parse typed event times.
+    status: planned
+  - id: evt-071
+    bot: every
+    group: Time zones
+    name: Show times in each viewer's zone
+    description: Event times use Discord timestamps so every viewer sees local time; legacy fixed-zone mode optional.
+    status: done
+  - id: cus-060
+    bot: every
+    group: Platform
+    name: Web dashboard
+    description: Browser panel for configuring the bot.
+    status: planned
+  - id: cus-061
+    bot: every
+    group: Platform
+    name: Dashboard access roles
+    description: Read and write access to the panel by role, with optional public read.
+    status: planned
+  - id: cus-086
+    bot: every
+    group: Help systems
+    name: Docs link from each dashboard page
+    description: Each dashboard page has an icon that opens its documentation page.
+    status: planned
+  - id: cus-087
+    bot: every
+    group: Dashboard
+    name: Dashboard search
+    description: A search bar jumps to a dashboard feature or setting.
+    status: planned
+  - id: cus-096
+    bot: every
+    group: Data
+    name: Config deleted after bot removal
+    description: The server's settings are deleted a set time after the bot is kicked, with an instant-delete option.
+    status: done
+  - id: utl-020
+    bot: every
+    group: Discord info
+    name: Bot info and stats
+    description: Shows bot statistics, shard info, uptime.
+    status: done
+  - id: utl-074
+    bot: every
+    group: Tracking utilities
+    name: Delete a bot DM from context menu
+    description: Lets a member remove a direct message the bot sent them, such as a join DM.
+    status: planned

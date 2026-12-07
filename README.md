@@ -4,9 +4,31 @@ The website and the dashboard of Libre Bots, in one pnpm workspace:
 
 - `site/`: the website at `librebots.org`, built with Astro. It holds the home page, a page per bot and the
   documentation, which Starlight serves under `/docs`. English is at the root and German under `/de/`; a page without
-  a German version shows the English one with a notice. Pages are prerendered and served by the Node adapter.
+  a German version shows the English one with a notice. Pages are prerendered, except the roadmap, which is rendered on each request; the Node adapter serves both.
 - `dashboard/`: the dashboard, a SvelteKit app served by the Node adapter.
 - `ui/`: the Svelte components and the brand colours both use, as Tailwind theme tokens in `ui/src/theme.css`.
+
+## The roadmap
+
+The roadmap page at `/roadmap` shows `roadmap/roadmap.yaml`. The live site reads that file from `main` on GitHub
+and keeps it for five minutes, so a commit to `main` shows within minutes and needs no release; GitHub's own cache can
+add a few more. If the file can't be fetched or isn't valid, the site keeps the last good copy, or the copy built into
+the image. In development the page reads the local file.
+
+Each feature has these fields, all required:
+
+```yaml
+features:
+  - id: sta-001 # stable and unique: lower-case words joined by hyphens
+    bot: starboard # a bot's slug, or every for what all bots share
+    group: Core board # features of one bot with the same group are listed together
+    name: Star emoji reaction posts message to board
+    description: Messages that gather enough reactions with the star emoji are copied into a board channel.
+    status: done # done, building or planned
+```
+
+To change a status, edit the `status` of that feature and commit to `main`. `make test` checks the file against the
+schema in `site/src/lib/roadmap/schema.ts`; an invalid file on `main` is ignored by the live site, not shown.
 
 ## Development
 
