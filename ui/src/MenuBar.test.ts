@@ -59,6 +59,23 @@ describe("MenuBar", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
+  it("stays open on a click inside its panel", async () => {
+    render(MenuBar, props);
+    const bots = screen.getByRole("button", { name: /Bots/ });
+    const all = screen.getByRole("button", { name: "Menu" });
+
+    await userEvent.click(bots);
+    await userEvent.click(screen.getByRole("list"));
+    expect(bots).toHaveAttribute("aria-expanded", "true");
+
+    await userEvent.click(all);
+    await userEvent.click(screen.getByText("Bots", { selector: "p" }));
+    expect(all).toHaveAttribute("aria-expanded", "true");
+
+    await userEvent.click(document.body);
+    expect(all).toHaveAttribute("aria-expanded", "false");
+  });
+
   it("opens one menu at a time", async () => {
     render(MenuBar, props);
     const bots = screen.getByRole("button", { name: /Bots/ });

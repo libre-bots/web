@@ -126,6 +126,7 @@
       </button>
       {#if open === "bots"}
         <ul
+          data-nav="bots"
           class="absolute top-8 left-0 box-content w-[270px] rounded-menu border-2 border-night bg-paper p-[5px] text-ink shadow-menu"
         >
           {@render botList()}
@@ -171,6 +172,7 @@
   {#if open === "all"}
     <nav
       aria-label="Site"
+      data-nav="all"
       class="absolute top-10 right-2 hidden w-[min(290px,calc(100%-16px))] rounded-menu border-2 border-night bg-paper p-[5px] text-ink shadow-menu phone:block"
     >
       <p class="px-2 pt-1.5 pb-1 font-mono text-[11px] font-semibold text-stone">Bots</p>
