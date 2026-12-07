@@ -42,7 +42,9 @@
     >
       docker compose up
     </button>
-    <a class="ml-1.5 text-ink underline" href={paths.roadmap}>Roadmap</a>
-    <a class="text-ink underline" href={paths.github}>GitHub</a>
+    <span class="ml-1.5 flex gap-2.5 whitespace-nowrap">
+      <a class="text-ink underline" href={paths.roadmap}>Roadmap</a>
+      <a class="text-ink underline" href={paths.github}>GitHub</a>
+    </span>
   </div>
 </div>
