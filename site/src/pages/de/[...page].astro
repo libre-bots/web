@@ -1,0 +1,24 @@
+---
+import type { AstroInstance, GetStaticPaths } from "astro";
+
+export const getStaticPaths = (() => {
+  const english = import.meta.glob<AstroInstance>("../**/*.astro", { eager: true });
+  const german = import.meta.glob("./**/*.astro");
+  const name = (path: string) =>
+    path
+      .replace(/^\.\.?\//, "")
+      .replace(/\.astro$/, "")
+      .replace(/(^|\/)index$/, "");
+
+  const translated = new Set(Object.keys(german).map(name));
+  return Object.entries(english)
+    .filter(([path]) => !path.startsWith("../de/") && !path.includes("["))
+    .filter(([path]) => !translated.has(name(path)))
+    .map(([path, page]) => ({ params: { page: name(path) || undefined }, props: { page } }));
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const English = page.default;
+---
+
+<English />

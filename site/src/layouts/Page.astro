@@ -1,0 +1,26 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  lang: "en" | "de";
+}
+
+const { title, lang } = Astro.props;
+const untranslated = Astro.currentLocale !== lang;
+---
+
+<!doctype html>
+<html lang={Astro.currentLocale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    {untranslated && <p lang="de">Diese Seite ist noch nicht übersetzt.</p>}
+    <main lang={lang}>
+      <slot />
+    </main>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+@source "./";
+
+@theme {
+  --color-background: #2c2c2a;
+  --color-org: #f1efe8;
+  --color-starboard: #ef9f27;
+  --color-tickets: #5dcaa5;
+  --color-moderation: #f0997b;
+  --color-giveaways: #ed93b1;
+  --color-unassigned: #afa9ec;
+}
