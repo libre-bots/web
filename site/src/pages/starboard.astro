@@ -1,12 +1,46 @@
 ---
-import { Button } from "@librebots/ui";
+import { BOTS, Footer, findBot } from "@librebots/ui";
+import DetailsSection from "../components/starboard/DetailsSection.astro";
+import DocsSection from "../components/starboard/DocsSection.astro";
+import FeaturesSection from "../components/starboard/FeaturesSection.astro";
+import GetSection from "../components/starboard/GetSection.astro";
+import HeroDesk from "../components/starboard/HeroDesk.svelte";
+import TrySection from "../components/starboard/TrySection.astro";
+import { ADD_TO_DISCORD_URL, SERVER_COUNT_PLACEHOLDER, botRepository, sitePaths } from "../config";
 import Page from "../layouts/Page.astro";
+
+const starboard = findBot("starboard");
+const paths = sitePaths(Astro.currentLocale);
+const links = {
+  addToDiscord: ADD_TO_DISCORD_URL,
+  docs: `${paths.docs}starboard/`,
+  github: botRepository(starboard.slug),
+};
+const footerLinks = [
+  { label: "Bots", href: `${paths.home}#store` },
+  { label: "Roadmap", href: paths.roadmap },
+  { label: "Docs", href: paths.docs },
+  { label: "Self-hosting guide", href: paths.selfHosting },
+  { label: "Discord", href: paths.discord },
+  { label: "GitHub", href: links.github },
+  { label: "Privacy", href: paths.privacy },
+];
+const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug], current: bot.slug === starboard.slug }));
 ---
 
-<Page title="Starboard · Libre Bots" lang="en">
-  <main class="min-h-screen bg-paper p-8 text-ink">
-    <h1>Starboard</h1>
-    <p>Puts the messages your server reacts to most on a board.</p>
-    <Button>Add to Discord</Button>
+<Page title={`Libre Bots · ${starboard.name}`} lang="en" description={starboard.tagline}>
+  <HeroDesk client:load {paths} servers={SERVER_COUNT_PLACEHOLDER} {links} />
+  <main class="bg-paper bg-[radial-gradient(#dad7cc_1.2px,transparent_1.6px)] bg-size-[22px_22px] px-[clamp(14px,3vw,32px)] text-ink">
+    <TrySection />
+    <FeaturesSection roadmap={paths.roadmap} />
+    <DocsSection docs={links.docs} />
+    <DetailsSection />
+    <GetSection addToDiscord={links.addToDiscord} selfHosting={paths.selfHosting} github={links.github} />
   </main>
+  <Footer
+    headline="Stars are free here. So is everything else."
+    text="LibreStarboard is free and open source under the MIT licence, at github.com/libre-bots/starboard. One of the Libre Bots, each with one job."
+    links={footerLinks}
+    bots={footerBots}
+  />
 </Page>

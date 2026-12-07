@@ -8,6 +8,10 @@ export const ADD_TO_DISCORD_URL = "#";
 
 export const SERVER_COUNT_PLACEHOLDER = "[N]";
 
+export function botRepository(slug: BotSlug): string {
+  return `${GITHUB_URL}/${slug}`;
+}
+
 export interface Paths {
   home: string;
   roadmap: string;
