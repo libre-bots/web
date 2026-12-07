@@ -89,7 +89,7 @@
 {/snippet}
 
 <div
-  class="relative h-[clamp(660px,88vh,700px)] overflow-hidden bg-ink bg-[radial-gradient(#4a4a45_1.2px,transparent_1.6px)] bg-size-[22px_22px] text-paper phone:flex phone:h-auto! phone:flex-col phone:pb-6"
+  class="relative flex flex-col min-h-[clamp(660px,88vh,700px)] overflow-hidden bg-ink bg-[radial-gradient(#4a4a45_1.2px,transparent_1.6px)] bg-size-[22px_22px] text-paper phone:pb-6"
 >
   <MenuBar app="Roadmap" homeHref={paths.home} bots={menuBots} links={menuLinks} {servers} />
 
@@ -122,7 +122,7 @@
       shadow="10px 10px 0 {accent}"
       closing={hero === "closing"}
       pop={hero === "reopened"}
-      class="absolute top-[54px] right-[clamp(22px,2.8vw,40px)] bottom-[116px] left-[clamp(12px,2.2vw,32px)] z-[5] flex origin-bottom flex-col phone:relative! phone:inset-auto! phone:mt-4 phone:mr-3.5 phone:mb-[26px] phone:ml-3"
+      class="relative z-[5] mt-4 mr-[clamp(22px,2.8vw,40px)] mb-[116px] ml-[clamp(12px,2.2vw,32px)] flex flex-1 origin-bottom flex-col phone:mt-4 phone:mr-3.5 phone:mb-[26px] phone:ml-3"
       onminimise={hide}
       onclose={hide}
     >
@@ -141,7 +141,7 @@
         {/each}
       </div>
       <div
-        class="grid min-h-0 flex-1 grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(20px,3vw,48px)] overflow-auto px-[clamp(18px,3vw,44px)] py-[clamp(18px,2.2vw,30px)] phone:grid-cols-[minmax(0,1fr)]"
+        class="grid flex-1 grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(20px,3vw,48px)] px-[clamp(18px,3vw,44px)] py-[clamp(18px,2.2vw,30px)] phone:grid-cols-[minmax(0,1fr)]"
       >
         <div class="min-w-0">
           <p class="font-mono text-[13px] text-stone">Settings › Software Update</p>
