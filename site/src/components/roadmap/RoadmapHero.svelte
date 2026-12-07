@@ -235,6 +235,7 @@
         width={54}
         blink
         blinkDelay="3.1"
+        track
         antenna
         class="block"
       />
