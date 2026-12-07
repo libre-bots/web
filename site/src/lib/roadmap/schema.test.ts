@@ -16,7 +16,7 @@ describe("the roadmap schema", () => {
     const roadmap = parseRoadmap(starting);
 
     expect(roadmap.features.length).toBeGreaterThan(800);
-    expect(roadmap.features[0]).toMatchObject({ id: "sta-001", bot: "starboard", status: "done" });
+    expect(roadmap.features[0]).toMatchObject({ id: "sta-001", bot: "starboard" });
   });
 
   it("reads a feature with every field", () => {

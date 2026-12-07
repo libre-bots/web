@@ -219,18 +219,17 @@ export function showBoard(prepared: Prepared, view: View): Shown {
   } else {
     const limit = ROWS_PER_PAGE * (view.more + 1);
     let taken = 0;
+    let cut = false;
     for (const { group, rows } of visible) {
-      if (taken >= limit) {
-        left += rows.length;
-        continue;
-      }
       const open = !view.shut[group.key];
       const take = open ? rows.slice(0, limit - taken) : [];
       if (open) {
+        cut ||= !take.length;
         taken += take.length;
         left += rows.length - take.length;
       }
-      groups.push(show(group, rows.length, open, take));
+      // Past an open group the limit hid, later groups wait for "More" to keep the order.
+      if (!cut) groups.push(show(group, rows.length, open, take));
     }
     more =
       left > 0 ? `Show ${plural(Math.min(ROWS_PER_PAGE, left), "more feature", "more features")} · ${left} left` : null;
