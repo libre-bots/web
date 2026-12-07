@@ -20,6 +20,7 @@
     onclose: (event: MouseEvent) => void;
     onpointerdown?: (event: PointerEvent) => void;
     ongrab?: (event: PointerEvent) => void;
+    statusEnd?: Snippet;
     children: Snippet;
   }
 
@@ -41,6 +42,7 @@
     onclose,
     onpointerdown,
     ongrab,
+    statusEnd,
     children,
   }: Props = $props();
 
@@ -117,13 +119,17 @@
   {@render children()}
   <div
     class={[
-      "flex flex-none justify-between gap-2.5 border-t-[1.5px] px-3 py-1 font-mono text-[11px]",
+      "flex flex-none items-center justify-between gap-2.5 border-t-[1.5px] px-3 py-1 font-mono text-[11px]",
       dark ? "border-line text-fog" : "border-dust text-stone",
     ]}
   >
     <span class="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap" aria-live={statusLive ? "polite" : undefined}>
       {status}
     </span>
-    <span aria-hidden="true">MIT</span>
+    {#if statusEnd}
+      {@render statusEnd()}
+    {:else}
+      <span aria-hidden="true">MIT</span>
+    {/if}
   </div>
 </section>

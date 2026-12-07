@@ -8,7 +8,7 @@ import Window from "./Window.svelte";
 const body = createRawSnippet(() => ({ render: () => "<p>Inside</p>" }));
 const starboard = findBot("starboard");
 
-function renderWindow(extra: { pop?: boolean } = {}) {
+function renderWindow(extra: { pop?: boolean; statusEnd?: typeof body } = {}) {
   const onminimise = vi.fn();
   const onclose = vi.fn();
   render(Window, {
@@ -53,5 +53,15 @@ describe("Window", () => {
     const [popping, still] = screen.getAllByRole("region", { name: "LibreStarboard" });
     expect(popping).toHaveClass("animate-pop");
     expect(still).not.toHaveClass("animate-pop");
+  });
+
+  it("ends its status bar with MIT unless given something else", () => {
+    renderWindow();
+    renderWindow({ statusEnd: createRawSnippet(() => ({ render: () => "<button>Check for updates</button>" })) });
+
+    const [plain, custom] = screen.getAllByRole("region", { name: "LibreStarboard" });
+    expect(plain).toHaveTextContent("MIT");
+    expect(custom).not.toHaveTextContent("MIT");
+    expect(custom).toHaveTextContent("Check for updates");
   });
 });
