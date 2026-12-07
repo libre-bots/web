@@ -421,10 +421,6 @@ export const AVATARS: Record<string, string> = {
   bo: "#f0997b",
 };
 
-export function blinkDelay(index: number): string {
-  return (index * 0.83).toFixed(2);
-}
-
 export const APP_ICONS = {
   folder: {
     label: "~/bots",

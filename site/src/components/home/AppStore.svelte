@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { BOTS, Mascot, findBot, type BotSlug } from "@librebots/ui";
+  import { BOTS, Mascot, blinkDelay, findBot, type BotSlug } from "@librebots/ui";
   import type { Paths } from "../../config";
   import Chips from "./Chips.svelte";
-  import { BOT_CONTENT, blinkDelay } from "./content";
+  import { BOT_CONTENT } from "./content";
   import { desktop } from "./desktop-state.svelte";
   import { STORE_TABS, alsoDoes, matches, normalise, pickedBot, sidebarNote, storeBots, type StoreTab } from "./store";
 

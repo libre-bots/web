@@ -1,11 +1,23 @@
 <script lang="ts">
-  import { BOTS, Dock, DockDivider, DockItem, Mascot, MenuBar, ORG, Window, findBot, type Logo } from "@librebots/ui";
+  import {
+    BOTS,
+    Dock,
+    DockDivider,
+    DockItem,
+    Mascot,
+    MenuBar,
+    ORG,
+    Window,
+    blinkDelay,
+    findBot,
+    type Logo,
+  } from "@librebots/ui";
   import { untrack } from "svelte";
   import type { Paths } from "../../config";
   import AboutWindow from "./AboutWindow.svelte";
   import AppIcon from "./AppIcon.svelte";
   import BotWindow from "./BotWindow.svelte";
-  import { APP_ICONS, BIN_ICON, LINK_ICONS, ORG_ICON, WALLPAPERS, blinkDelay, channelBot } from "./content";
+  import { APP_ICONS, BIN_ICON, LINK_ICONS, ORG_ICON, WALLPAPERS, channelBot } from "./content";
   import { WINDOW_ORDER, desktop, type WindowId } from "./desktop-state.svelte";
   import FolderWindow from "./FolderWindow.svelte";
   import PrivacyWindow from "./PrivacyWindow.svelte";

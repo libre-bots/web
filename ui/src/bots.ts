@@ -126,3 +126,8 @@ export function findBot(slug: BotSlug): Bot {
   if (!bot) throw new Error(`No bot with the slug ${slug}`);
   return bot;
 }
+
+/** The blink delay, in seconds, of the bot at `index`, so a row of mascots never blinks at once. */
+export function blinkDelay(index: number): string {
+  return (index * 0.83).toFixed(2);
+}

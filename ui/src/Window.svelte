@@ -13,10 +13,11 @@
     statusLive?: boolean;
     shadow: string;
     closing?: boolean;
+    pop?: boolean;
     class?: string;
     style?: string;
-    onminimise: () => void;
-    onclose: () => void;
+    onminimise: (event: MouseEvent) => void;
+    onclose: (event: MouseEvent) => void;
     onpointerdown?: (event: PointerEvent) => void;
     ongrab?: (event: PointerEvent) => void;
     children: Snippet;
@@ -33,6 +34,7 @@
     statusLive = false,
     shadow,
     closing = false,
+    pop = true,
     class: className,
     style,
     onminimise,
@@ -56,7 +58,7 @@
   aria-label={label}
   class={[
     "box-content overflow-hidden rounded-window border-2 border-paper",
-    closing ? "animate-shrink" : "animate-pop",
+    closing ? "animate-shrink" : pop && "animate-pop",
     dark ? "bg-coal text-sand" : "bg-paper text-ink",
     className,
   ]}
@@ -66,8 +68,9 @@
 >
   <div
     class={[
-      "box-content flex h-[34px] flex-none cursor-grab items-center gap-2.5 border-b-2 border-night pr-1.5 pl-2.5 font-mono text-xs font-semibold",
+      "box-content flex h-[34px] flex-none items-center gap-2.5 border-b-2 border-night pr-1.5 pl-2.5 font-mono text-xs font-semibold",
       active && !accent ? "text-paper" : "text-ink",
+      ongrab && "cursor-grab",
     ]}
     style:background-color={bar}
     style:background-image={stripe}

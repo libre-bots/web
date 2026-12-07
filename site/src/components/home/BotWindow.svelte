@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { BOTS, Mascot, findBot, type BotSlug } from "@librebots/ui";
+  import { BOTS, Mascot, blinkDelay, findBot, type BotSlug } from "@librebots/ui";
   import type { Paths } from "../../config";
-  import { BOT_CONTENT, blinkDelay } from "./content";
+  import { BOT_CONTENT } from "./content";
   import { desktop } from "./desktop-state.svelte";
 
   let { slug, paths }: { slug: BotSlug; paths: Paths } = $props();

@@ -8,7 +8,7 @@ import Window from "./Window.svelte";
 const body = createRawSnippet(() => ({ render: () => "<p>Inside</p>" }));
 const starboard = findBot("starboard");
 
-function renderWindow() {
+function renderWindow(extra: { pop?: boolean } = {}) {
   const onminimise = vi.fn();
   const onclose = vi.fn();
   render(Window, {
@@ -21,6 +21,7 @@ function renderWindow() {
     onminimise,
     onclose,
     children: body,
+    ...extra,
   });
   return { onminimise, onclose };
 }
@@ -43,5 +44,14 @@ describe("Window", () => {
 
     expect(onminimise).toHaveBeenCalledOnce();
     expect(onclose).toHaveBeenCalledOnce();
+  });
+
+  it("pops in unless it is already in place", () => {
+    renderWindow();
+    renderWindow({ pop: false });
+
+    const [popping, still] = screen.getAllByRole("region", { name: "LibreStarboard" });
+    expect(popping).toHaveClass("animate-pop");
+    expect(still).not.toHaveClass("animate-pop");
   });
 });

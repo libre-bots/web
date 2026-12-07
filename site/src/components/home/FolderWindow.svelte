@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { BOTS, Mascot } from "@librebots/ui";
-  import { blinkDelay } from "./content";
+  import { BOTS, Mascot, blinkDelay } from "@librebots/ui";
   import { desktop } from "./desktop-state.svelte";
 </script>
 

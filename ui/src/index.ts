@@ -1,4 +1,4 @@
-export { BOTS, ORG, findBot } from "./bots";
+export { BOTS, ORG, blinkDelay, findBot } from "./bots";
 export type { Bot, BotSlug, BotState, Logo } from "./bots";
 export { default as Button } from "./Button.svelte";
 export { default as Dock } from "./Dock.svelte";
