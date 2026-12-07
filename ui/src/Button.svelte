@@ -5,6 +5,6 @@
   let { children, type = "button", ...rest }: HTMLButtonAttributes & { children: Snippet } = $props();
 </script>
 
-<button {type} class="rounded bg-org px-4 py-2 text-background" {...rest}>
+<button {type} class="rounded bg-paper px-4 py-2 text-ink" {...rest}>
   {@render children()}
 </button>

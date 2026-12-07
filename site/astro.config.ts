@@ -13,5 +13,5 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   integrations: [svelte({ compilerOptions: { runes: true } }), starlight({ title: "Libre Bots" })],
-  vite: { plugins: [tailwindcss()] },
+  vite: { plugins: [tailwindcss()], ssr: { noExternal: ["@librebots/ui", /^@fontsource-variable\//] } },
 });

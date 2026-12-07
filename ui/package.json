@@ -8,6 +8,9 @@
       "svelte": "./src/index.ts",
       "default": "./src/index.ts"
     },
+    "./bots": "./src/bots.ts",
+    "./fonts": "./src/fonts.ts",
+    "./pointer": "./src/pointer.ts",
     "./theme.css": "./src/theme.css"
   },
   "scripts": {
@@ -27,5 +30,10 @@
   },
   "peerDependencies": {
     "svelte": "^5.60.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.1"
   }
 }
