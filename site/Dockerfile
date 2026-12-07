@@ -1,0 +1,22 @@
+FROM node:26-slim AS build
+WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN npm install --global "$(node -p "require('./package.json').packageManager")"
+COPY ui/package.json ui/
+COPY site/package.json site/
+COPY dashboard/package.json dashboard/
+RUN pnpm install --frozen-lockfile --filter @librebots/site...
+COPY ui ui
+COPY site site
+RUN pnpm --filter @librebots/site run build \
+    && pnpm --filter @librebots/site deploy --prod /deploy
+
+FROM node:26-slim
+WORKDIR /app
+COPY --from=build /deploy/package.json ./
+COPY --from=build /deploy/node_modules ./node_modules
+COPY --from=build /app/site/dist ./dist
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=4321
+USER node
+EXPOSE 4321
+CMD ["node", "dist/server/entry.mjs"]
