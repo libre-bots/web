@@ -110,9 +110,6 @@
           Open Software Update
         </span>
       </button>
-      <p class="max-w-[22em] font-mono text-[12.5px] leading-[1.6] text-fog">
-        Closed. The board below is still there; it never needed a window.
-      </p>
     </div>
   {:else}
     <Window
@@ -153,9 +150,6 @@
           </h1>
           <p class="mt-[18px] max-w-[22em] text-[clamp(18px,1.45vw,21px)] leading-[1.4] font-semibold">
             Every feature on the list, and how far each one got.
-          </p>
-          <p class="mt-2.5 max-w-[26em] text-[15.5px] leading-normal text-ash">
-            No dates. We'd rather ship it than promise it.
           </p>
           <div class="mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-2.5 font-semibold">
             <a

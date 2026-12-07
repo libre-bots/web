@@ -341,7 +341,6 @@
     class="flex justify-between gap-2.5 border-t-2 border-rule bg-shell px-3.5 py-[5px] font-mono text-[11.5px] text-ash"
   >
     <span aria-live="polite" class="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">{shown.foot}</span>
-    <span aria-hidden="true" class="flex-none">no dates, on purpose</span>
   </div>
 </div>
 
