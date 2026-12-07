@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   MESSAGES,
-  boardChange,
-  boardChangeText,
   boardPosts,
   countedStars,
   noReactions,
@@ -64,25 +62,6 @@ describe("the Starboard demo", () => {
     const board = react(react(fresh(), "m4", "star"), "m4", "star");
 
     expect(board.reactions.m4.star).toBe(false);
-  });
-
-  it("reports a message that lands on the board", () => {
-    const change = boardChange(fresh(), react(fresh(), "m2", "star"));
-
-    expect(change).toEqual({ kind: "added", message: message("m2"), count: 3 });
-    expect(change && boardChangeText(change)).toBe("zoe's message has 3 stars, so it is on #starboard now.");
-  });
-
-  it("reports a message that leaves the board", () => {
-    const starred = react(fresh(), "m2", "star");
-    const change = boardChange(starred, react(starred, "m2", "minus"));
-
-    expect(change).toEqual({ kind: "gone", message: message("m2"), count: 2 });
-    expect(change && boardChangeText(change)).toBe("zoe's message is down to 2. It left the board.");
-  });
-
-  it("reports nothing when the board stays the same", () => {
-    expect(boardChange(fresh(), react(fresh(), "m4", "star"))).toBeNull();
   });
 
   it("mentions the board in the bot's status once something is on it", () => {

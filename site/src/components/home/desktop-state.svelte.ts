@@ -1,15 +1,6 @@
 import { BOTS, type BotSlug } from "@librebots/ui/bots";
 import { BOT_CONTENT, SCENES, TERMINAL, WALLPAPERS, channelBot, type Channel } from "./content";
-import {
-  boardChange,
-  boardChangeText,
-  MESSAGES,
-  noReactions,
-  toggleReaction,
-  type Board,
-  type MessageId,
-  type ReactionKind,
-} from "./starboard-demo";
+import { MESSAGES, noReactions, toggleReaction, type Board, type MessageId, type ReactionKind } from "./starboard-demo";
 
 export type SystemWindow = "about" | "chat" | "folder" | "term" | "privacy";
 export type WindowId = SystemWindow | BotSlug;
@@ -23,13 +14,6 @@ export interface WindowState {
   z: number;
   delay: number;
   origin: string;
-}
-
-export interface Toast {
-  bot: BotSlug | null;
-  heading?: string;
-  text: string;
-  action?: { label: string; target: "board" | BotSlug };
 }
 
 export const WINDOW_ORDER: readonly WindowId[] = [
@@ -78,14 +62,12 @@ export class Desktop {
   statusTick = $state(0);
   wallpaper = $state(0);
   menu = $state<{ x: number; y: number } | null>(null);
-  toast = $state<Toast | null>(null);
   board = $state<Board>({ reactions: noReactions(), autoStar: false });
   ownReactionNote = $state(false);
   privacyStep = $state<0 | 1 | 2>(0);
   desk: HTMLElement | undefined;
 
   #bootTimers: ReturnType<typeof setTimeout>[] = [];
-  #toastTimer: ReturnType<typeof setTimeout> | undefined;
   #hideTimers: ReturnType<typeof setTimeout>[] = [];
 
   /** Starts the clocks of the desktop; returns a function that stops all of them. */
@@ -101,7 +83,6 @@ export class Desktop {
     return () => {
       intervals.forEach(clearInterval);
       this.#bootTimers.forEach(clearTimeout);
-      clearTimeout(this.#toastTimer);
       this.#hideTimers.forEach(clearTimeout);
       this.#hideTimers = [];
     };
@@ -123,7 +104,6 @@ export class Desktop {
     this.bootRun += 1;
     this.z = 6;
     this.terminalLines = this.still ? TERMINAL.length : 0;
-    this.toast = null;
     this.menu = null;
     this.board = { reactions: noReactions(), autoStar: false };
     this.ownReactionNote = false;
@@ -258,25 +238,11 @@ export class Desktop {
       this.ownReactionNote = true;
       return;
     }
-    this.#updateBoard({ ...this.board, reactions });
-  }
-
-  showToast(toast: Toast) {
-    clearTimeout(this.#toastTimer);
-    this.toast = toast;
-    this.#toastTimer = setTimeout(() => (this.toast = null), 7000);
-  }
-
-  followToast(event: Event) {
-    const target = this.toast?.action?.target;
-    if (target === "board") this.showChannel("starboard");
-    else if (target) this.openBot(target, event);
-    this.toast = null;
+    this.board = { ...this.board, reactions };
   }
 
   wipePrivacy() {
     this.privacyStep = 2;
-    this.showToast({ bot: null, heading: "Privacy", text: "Deleted. Nothing about you is left." });
   }
 
   #startBoot() {
@@ -284,37 +250,14 @@ export class Desktop {
     this.#bootTimers = [
       setTimeout(() => (this.booting = false), this.still ? 0 : BOOT_SECONDS * 1000),
       setTimeout(() => {
-        if (!this.board.autoStar) this.#updateBoard({ ...this.board, autoStar: true });
+        if (!this.board.autoStar) this.board = { ...this.board, autoStar: true };
       }, 7000),
-      setTimeout(() => {
-        if (this.toast) return;
-        this.showToast({
-          bot: "welcome",
-          text: "Hi, new person. Once I ship, everyone who joins your server gets a proper hello, their roles and a quick human check.",
-          action: { label: "Show me", target: "welcome" },
-        });
-      }, 26_000),
     ];
-  }
-
-  #updateBoard(next: Board) {
-    const change = boardChange(this.board, next);
-    this.board = next;
-    if (!change) return;
-    const label = change.kind === "added" ? "See it" : "Look";
-    this.showToast({ bot: "starboard", text: boardChangeText(change), action: { label, target: "board" } });
   }
 
   #printTerminalLine() {
     if (this.booting || this.terminalLines >= TERMINAL.length) return;
     this.terminalLines += 1;
-    const term = this.windows.term;
-    if (this.terminalLines === TERMINAL.length && term?.open && !term.minimised) {
-      this.showToast({
-        bot: "starboard",
-        text: "Up on your machine: the hub, its database and me. Watching the stars align.",
-      });
-    }
   }
 
   #playScene() {

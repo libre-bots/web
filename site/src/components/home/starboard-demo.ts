@@ -20,8 +20,6 @@ export interface Board {
   autoStar: boolean;
 }
 
-export type BoardChange = { kind: "added" | "gone"; message: DemoMessage; count: number };
-
 export const REQUIRED_STARS = 3;
 
 export const MESSAGES: readonly DemoMessage[] = [
@@ -101,23 +99,6 @@ export function countedStars(board: Board, message: DemoMessage): number {
 
 export function boardPosts(board: Board): DemoMessage[] {
   return MESSAGES.filter((message) => countedStars(board, message) >= REQUIRED_STARS);
-}
-
-/** The first message that landed on or left the board between two states, if any. */
-export function boardChange(before: Board, after: Board): BoardChange | null {
-  const was = new Set(boardPosts(before).map((message) => message.id));
-  const now = boardPosts(after);
-  const added = now.find((message) => !was.has(message.id));
-  if (added) return { kind: "added", message: added, count: countedStars(after, added) };
-  const gone = MESSAGES.find((message) => was.has(message.id) && !now.includes(message));
-  if (gone) return { kind: "gone", message: gone, count: countedStars(after, gone) };
-  return null;
-}
-
-export function boardChangeText({ kind, message, count }: BoardChange): string {
-  return kind === "added"
-    ? `${message.who}'s message has ${count} stars, so it is on #starboard now.`
-    : `${message.who}'s message is down to ${count}. It left the board.`;
 }
 
 /** The bot's rotating status, which reports what is on the board. */

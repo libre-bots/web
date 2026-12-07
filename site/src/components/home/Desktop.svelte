@@ -367,44 +367,6 @@
     </div>
   {/if}
 
-  <div role="status" class="absolute top-[50px] right-3 z-[9600] w-[min(340px,calc(100%-24px))]">
-    {#if desktop.toast}
-      {@const toast = desktop.toast}
-      {@const bot = toast.bot ? findBot(toast.bot) : null}
-      {@const colour = bot?.colour ?? "#a8a59a"}
-      <div
-        class="toast flex gap-3 rounded-panel border-2 border-night bg-paper p-3 text-ink"
-        style:box-shadow="6px 6px 0 {colour}"
-      >
-        <Mascot logo={bot?.logo ?? ORG.logo} {colour} width={40} blink class="flex-none" />
-        <div class="min-w-0 flex-1">
-          <div class="flex justify-between font-mono text-[11px] font-semibold">
-            <span>{bot?.name ?? toast.heading}</span><span class="font-normal text-stone">now</span>
-          </div>
-          <p class="mt-1 mb-2 text-sm leading-[1.35]">{toast.text}</p>
-          <div class="flex gap-1.5 font-sans text-xs font-semibold">
-            {#if toast.action}
-              <button
-                type="button"
-                class="cursor-pointer rounded-full border-2 border-ink bg-ink px-3 py-1 text-paper"
-                onclick={(event) => desktop.followToast(event)}
-              >
-                {toast.action.label}
-              </button>
-            {/if}
-            <button
-              type="button"
-              class="cursor-pointer rounded-full border-2 border-ink px-3 py-1 text-ink"
-              onclick={() => (desktop.toast = null)}
-            >
-              Dismiss
-            </button>
-          </div>
-        </div>
-      </div>
-    {/if}
-  </div>
-
   {#if desktop.booting}
     <div
       class="boot absolute inset-0 z-[9900] flex cursor-pointer flex-col items-center justify-center gap-[30px] bg-night"
@@ -444,16 +406,6 @@
 {/snippet}
 
 <style>
-  .toast {
-    animation: toast-in 0.55s linear(0, 0.3 9%, 0.95 22%, 1.06 34%, 0.99 52%, 1) both;
-  }
-
-  @keyframes toast-in {
-    from {
-      transform: translateX(120%);
-    }
-  }
-
   .boot {
     animation: fade 0.45s ease-in 1.8s forwards;
   }
