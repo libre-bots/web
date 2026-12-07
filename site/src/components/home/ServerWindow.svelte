@@ -47,15 +47,21 @@
     <span class="px-2 pt-[2px] pb-1.5 font-mono text-[11px] font-semibold text-fog">your-server</span>
     {#each CHANNELS as [channel, bot] (channel)}
       {@const on = channel === desktop.channel}
+      {@const unread = !on && desktop.unread.includes(channel)}
       <button
         type="button"
         aria-pressed={on}
+        aria-label={unread ? `# ${channel}, new messages` : undefined}
         class={[
-          "flex cursor-pointer items-center gap-[7px] rounded-control px-2 py-1 text-left font-mono text-[12.5px] font-semibold whitespace-nowrap",
-          on ? "bg-line text-paper" : "text-fog",
+          "relative flex cursor-pointer items-center gap-[7px] rounded-control px-2 py-1 text-left font-mono text-[12.5px] font-semibold whitespace-nowrap",
+          on ? "bg-line text-paper" : unread ? "text-paper" : "text-fog",
         ]}
         onclick={() => desktop.pickChannel(channel)}
       >
+        {#if unread}
+          <span aria-hidden="true" class="absolute top-1/2 -left-1.5 h-2 w-1 -translate-y-1/2 rounded-r-full bg-paper"
+          ></span>
+        {/if}
         <span aria-hidden="true" class="h-[7px] w-[7px] flex-none rounded-[2px]" style:background={findBot(bot).colour}
         ></span>
         # {channel}

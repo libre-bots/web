@@ -1,6 +1,14 @@
 import { BOTS, type BotSlug } from "@librebots/ui/bots";
 import { BOT_CONTENT, SCENES, TERMINAL, WALLPAPERS, channelBot, type Channel } from "./content";
-import { MESSAGES, noReactions, toggleReaction, type Board, type MessageId, type ReactionKind } from "./starboard-demo";
+import {
+  MESSAGES,
+  boardPosts,
+  noReactions,
+  toggleReaction,
+  type Board,
+  type MessageId,
+  type ReactionKind,
+} from "./starboard-demo";
 
 export type SystemWindow = "about" | "chat" | "folder" | "term" | "privacy";
 export type WindowId = SystemWindow | BotSlug;
@@ -59,6 +67,7 @@ export class Desktop {
   terminalLines = $state(0);
   channel = $state<Channel>("general");
   sceneStep = $state(1);
+  unread = $state<Channel[]>([]);
   statusTick = $state(0);
   wallpaper = $state(0);
   menu = $state<{ x: number; y: number } | null>(null);
@@ -109,6 +118,7 @@ export class Desktop {
     this.ownReactionNote = false;
     this.channel = "general";
     this.sceneStep = 1;
+    this.unread = [];
     this.#startBoot();
   }
 
@@ -133,11 +143,16 @@ export class Desktop {
   }
 
   openBot(slug: BotSlug, event?: Event) {
+    if (innerWidth <= PHONE_WIDTH) {
+      for (const bot of BOTS) {
+        const other = this.windows[bot.slug];
+        if (bot.slug !== slug && other?.open) other.open = false;
+      }
+    }
     const current = this.windows[slug] ?? closedWindow(slug);
     const chat = this.windows.chat ?? closedWindow("chat");
     this.z += 2;
-    this.channel = BOT_CONTENT[slug].channel;
-    this.sceneStep = 1;
+    this.pickChannel(BOT_CONTENT[slug].channel);
     this.menu = null;
     this.windows.chat = { ...chat, open: true, minimised: false, closing: false, z: this.z - 1, delay: 0 };
     this.windows[slug] = {
@@ -171,8 +186,7 @@ export class Desktop {
   showChannel(channel: Channel) {
     const chat = startingWindows(false).chat ?? closedWindow("chat");
     this.z += 1;
-    this.channel = channel;
-    this.sceneStep = 1;
+    this.pickChannel(channel);
     this.menu = null;
     this.windows.chat = {
       ...(this.windows.chat ?? chat),
@@ -188,6 +202,7 @@ export class Desktop {
   pickChannel(channel: Channel) {
     this.channel = channel;
     this.sceneStep = 1;
+    this.unread = this.unread.filter((other) => other !== channel);
   }
 
   hide(id: WindowId, how: "minimise" | "close") {
@@ -238,7 +253,7 @@ export class Desktop {
       this.ownReactionNote = true;
       return;
     }
-    this.board = { ...this.board, reactions };
+    this.#setBoard({ ...this.board, reactions });
   }
 
   wipePrivacy() {
@@ -250,9 +265,18 @@ export class Desktop {
     this.#bootTimers = [
       setTimeout(() => (this.booting = false), this.still ? 0 : BOOT_SECONDS * 1000),
       setTimeout(() => {
-        if (!this.board.autoStar) this.board = { ...this.board, autoStar: true };
+        if (!this.board.autoStar) this.#setBoard({ ...this.board, autoStar: true });
       }, 7000),
     ];
+  }
+
+  #setBoard(next: Board) {
+    const before = boardPosts(this.board).map((message) => message.id);
+    this.board = next;
+    const posted = boardPosts(next).some((message) => !before.includes(message.id));
+    if (posted && this.channel !== "starboard" && !this.unread.includes("starboard")) {
+      this.unread = [...this.unread, "starboard"];
+    }
   }
 
   #printTerminalLine() {
