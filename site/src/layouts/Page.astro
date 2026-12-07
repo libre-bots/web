@@ -1,12 +1,14 @@
 ---
+import { FONT_FILES } from "@librebots/ui/fonts";
 import "../styles/global.css";
 
 interface Props {
   title: string;
   lang: "en" | "de";
+  description?: string;
 }
 
-const { title, lang } = Astro.props;
+const { title, lang, description } = Astro.props;
 const untranslated = Astro.currentLocale !== lang;
 ---
 
@@ -16,11 +18,24 @@ const untranslated = Astro.currentLocale !== lang;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {FONT_FILES.map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
   </head>
   <body>
-    {untranslated && <p lang="de">Diese Seite ist noch nicht übersetzt.</p>}
-    <main lang={lang}>
+    {untranslated && (
+      <p lang="de" class="bg-paper px-3 py-1.5 font-mono text-xs text-ink">
+        Diese Seite ist noch nicht übersetzt.
+      </p>
+    )}
+    <div lang={lang} class="w-full overflow-x-hidden">
       <slot />
-    </main>
+    </div>
+    <script>
+      import { followPointer } from "@librebots/ui/pointer";
+
+      followPointer();
+    </script>
   </body>
 </html>

@@ -1,0 +1,45 @@
+import type { BotSlug } from "@librebots/ui/bots";
+
+export const GITHUB_URL = "https://github.com/libre-bots";
+
+// Placeholders until the community server and the public bot application exist.
+export const DISCORD_URL = "#";
+export const ADD_TO_DISCORD_URL = "#";
+
+export const SERVER_COUNT_PLACEHOLDER = "[N]";
+
+export interface Paths {
+  home: string;
+  roadmap: string;
+  docs: string;
+  selfHosting: string;
+  kit: string;
+  privacy: string;
+  discord: string;
+  github: string;
+  bots: Record<BotSlug, string>;
+}
+
+/** The links of the site, under `/de/` for German pages. */
+export function sitePaths(locale: string | undefined): Paths {
+  const prefix = locale === "de" ? "/de" : "";
+  return {
+    home: `${prefix}/`,
+    roadmap: `${prefix}/roadmap`,
+    docs: `${prefix}/docs/`,
+    selfHosting: `${prefix}/docs/self-hosting/`,
+    kit: `${prefix}/docs/kit/`,
+    privacy: `${prefix}/privacy`,
+    discord: DISCORD_URL,
+    github: GITHUB_URL,
+    bots: {
+      starboard: `${prefix}/starboard`,
+      tickets: `${prefix}/tickets`,
+      moderation: `${prefix}/moderation`,
+      welcome: `${prefix}/welcome`,
+      giveaways: `${prefix}/giveaways`,
+      community: `${prefix}/community`,
+      tools: `${prefix}/tools`,
+    },
+  };
+}

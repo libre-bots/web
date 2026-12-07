@@ -1,13 +1,44 @@
 ---
-import { Button } from "@librebots/ui";
+import { BOTS, Footer } from "@librebots/ui";
+import DaySection from "../components/home/DaySection.astro";
+import Desktop from "../components/home/Desktop.svelte";
+import InstallSection from "../components/home/InstallSection.astro";
+import RestartButton from "../components/home/RestartButton.svelte";
+import StoreSection from "../components/home/StoreSection.astro";
+import { SERVER_COUNT_PLACEHOLDER, sitePaths } from "../config";
 import Page from "../layouts/Page.astro";
+
+const paths = sitePaths(Astro.currentLocale);
+const footerLinks = [
+  { label: "Bots", href: `${paths.home}#store` },
+  { label: "Roadmap", href: paths.roadmap },
+  { label: "Docs", href: paths.docs },
+  { label: "Self-hosting guide", href: paths.selfHosting },
+  { label: "Discord", href: paths.discord },
+  { label: "GitHub", href: paths.github },
+  { label: "Privacy", href: paths.privacy },
+];
+const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
 ---
 
-<Page title="Libre Bots" lang="en">
-  <h1>Libre Bots</h1>
-  <p>Open-source Discord bots.</p>
-  <p>
-    <a href="/starboard">Starboard</a> · <a href="/docs/">Documentation</a> · <a href="/de/">Deutsch</a>
-  </p>
-  <Button>Add to Discord</Button>
+<Page
+  title="Libre Bots"
+  lang="en"
+  description="A family of free, open-source Discord bots, one job each. Every feature is free, because there is no premium tier to sell you."
+>
+  <Desktop client:load {paths} servers={SERVER_COUNT_PLACEHOLDER} />
+  <main class="bg-paper bg-[radial-gradient(#dad7cc_1.2px,transparent_1.6px)] bg-size-[22px_22px] px-[clamp(14px,3vw,32px)] text-ink">
+    <DaySection />
+    <StoreSection {paths} />
+    <InstallSection {paths} />
+    <div class="h-[clamp(80px,10vw,150px)]"></div>
+  </main>
+  <Footer
+    headline="No premium tier. No catch in the settings."
+    text="Libre Bots is free and open source under the MIT licence. The code lives at github.com/libre-bots, and the roadmap says what ships next."
+    links={footerLinks}
+    bots={footerBots}
+  >
+    <RestartButton slot="actions" client:visible />
+  </Footer>
 </Page>
