@@ -18,6 +18,7 @@ DISTRIBUTION = "librebots-kit"
 PACKAGE = "librebots.kit"
 REPOSITORY = "https://github.com/libre-bots/kit"
 SOURCE_ROOT = "src"
+TIMEOUT = 30
 
 
 def main() -> None:
@@ -40,10 +41,10 @@ def main() -> None:
 
 
 def extract_wheel(version: str, folder: Path) -> str:
-    with urllib.request.urlopen(f"https://pypi.org/pypi/{DISTRIBUTION}/{version}/json") as response:
+    with urllib.request.urlopen(f"https://pypi.org/pypi/{DISTRIBUTION}/{version}/json", timeout=TIMEOUT) as response:
         release = json.load(response)
     wheel = next(file for file in release["urls"] if file["packagetype"] == "bdist_wheel")
-    with urllib.request.urlopen(wheel["url"]) as response:
+    with urllib.request.urlopen(wheel["url"], timeout=TIMEOUT) as response:
         data = response.read()
     if hashlib.sha256(data).hexdigest() != wheel["digests"]["sha256"]:
         raise SystemExit(f"{wheel['filename']} does not match the hash PyPI lists")

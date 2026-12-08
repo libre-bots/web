@@ -18,6 +18,7 @@ OUTPUT = ROOT / "site/src/lib/reference/hub.json"
 DISTRIBUTION = "librebots-hub"
 REPOSITORY = "https://github.com/libre-bots/hub"
 PROTO_ROOT = "proto"
+TIMEOUT = 30
 
 FieldType = descriptor_pb2.FieldDescriptorProto.Type
 FieldLabel = descriptor_pb2.FieldDescriptorProto.Label
@@ -30,7 +31,7 @@ ENUM_VALUES, SERVICE_METHODS = 2, 2
 
 def main() -> None:
     version = tomllib.loads((ROOT / "reference/versions.toml").read_text())["hub"]
-    with urllib.request.urlopen(f"https://pypi.org/pypi/{DISTRIBUTION}/{version}/json") as response:
+    with urllib.request.urlopen(f"https://pypi.org/pypi/{DISTRIBUTION}/{version}/json", timeout=TIMEOUT) as response:
         summary = json.load(response)["info"]["summary"]
     with tempfile.TemporaryDirectory() as temporary:
         folder = Path(temporary).resolve()
@@ -53,7 +54,7 @@ def main() -> None:
 
 def extract_protos(version: str, folder: Path) -> list[str]:
     url = f"https://codeload.github.com/libre-bots/hub/tar.gz/refs/tags/v{version}"
-    with urllib.request.urlopen(url) as response:
+    with urllib.request.urlopen(url, timeout=TIMEOUT) as response:
         data = response.read()
     files: list[str] = []
     with tarfile.open(fileobj=io.BytesIO(data)) as archive:
