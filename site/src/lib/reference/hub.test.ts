@@ -31,9 +31,15 @@ describe("pages", () => {
     ).toEqual([
       { path: "core-v1/item-service/", types: ["Item", "GetItemRequest", "WatchItemsRequest", "Kind"] },
       { path: "core-v1/tag-service/", types: ["ListTagsRequest"] },
-      { path: "core-v1/types/", types: ["Reason"] },
-      { path: "shared-v1/types/", types: ["Shards"] },
+      { path: "core-v1/", types: ["Reason"] },
+      { path: "shared-v1/", types: ["Shards"] },
     ]);
+  });
+
+  it("keeps a service named Types apart from the page of the package's other types", () => {
+    const types = { ...tags, name: "Types", fullName: "example.core.v1.Types" };
+    const paths = hubPages({ ...hub, packages: [{ ...core, services: [items, types] }] }).map(({ path }) => path);
+    expect(paths).toEqual(["core-v1/item-service/", "core-v1/types/", "core-v1/"]);
   });
 
   it("lists every reference page with its headings and the sidebar", () => {
@@ -46,8 +52,8 @@ describe("pages", () => {
       "hub",
       "hub/core-v1/item-service",
       "hub/core-v1/tag-service",
-      "hub/core-v1/types",
-      "hub/shared-v1/types",
+      "hub/core-v1",
+      "hub/shared-v1",
     ]);
     const service = pages.find(({ path }) => path === "hub/core-v1/item-service");
     expect(service && referenceHeadings(service).map(({ slug }) => slug)).toEqual([
@@ -70,7 +76,7 @@ describe("pages", () => {
       "open_store",
     ]);
     expect(JSON.stringify(referenceSidebar(kitFixture as KitReference, hub))).toContain(
-      '{"label":"Other types","link":"/docs/reference/hub/core-v1/types/"}',
+      '{"label":"Other types","link":"/docs/reference/hub/core-v1/"}',
     );
   });
 });
@@ -79,7 +85,7 @@ describe("links", () => {
   it("links types, calls and enum values by full or short name in the locale, and well-known types to protobuf.dev", () => {
     expect(hubTarget(hub, "example.core.v1.Kind", "en")).toBe("/docs/reference/hub/core-v1/item-service/#Kind");
     expect(hubTarget(hub, "WatchItems", "en")).toBe("/docs/reference/hub/core-v1/item-service/#ItemService.WatchItems");
-    expect(hubTarget(hub, "REASON_MISSING", "en")).toBe("/docs/reference/hub/core-v1/types/#REASON_MISSING");
+    expect(hubTarget(hub, "REASON_MISSING", "en")).toBe("/docs/reference/hub/core-v1/#REASON_MISSING");
     expect(hubTarget(hub, "google.protobuf.FieldMask", "de")).toBe(
       "https://protobuf.dev/reference/protobuf/google.protobuf/#field-mask",
     );
@@ -93,7 +99,7 @@ describe("links", () => {
     expect(commentPieces(hub, getItem.comment ?? "", "en")).toEqual([
       { text: "NOT_FOUND", code: true },
       { text: " with " },
-      { text: "REASON_MISSING", code: true, href: "/docs/reference/hub/core-v1/types/#REASON_MISSING" },
+      { text: "REASON_MISSING", code: true, href: "/docs/reference/hub/core-v1/#REASON_MISSING" },
       { text: "; see " },
       { text: "WatchItems", code: true, href: "/docs/reference/hub/core-v1/item-service/#ItemService.WatchItems" },
       { text: " and " },

@@ -89,7 +89,7 @@ const WELL_KNOWN_FILES: Record<string, string> = {
   ),
 };
 
-/** Each service gets a page with the messages and enums its calls reach first; the rest share a page. */
+/** Each service gets a page with the messages and enums its calls reach first; the rest share the package's page. */
 export function hubPages(reference: HubReference): HubPage[] {
   const pages: HubPage[] = [];
   for (const pkg of reference.packages) {
@@ -117,7 +117,8 @@ export function hubPages(reference: HubReference): HubPage[] {
       pages.push(page(`${slug}/`, service.name, service, reached));
     }
     const rest = new Set([...pkg.messages, ...pkg.enums].map(({ fullName }) => fullName).filter((n) => !placed.has(n)));
-    if (rest.size > 0) pages.push(page("types/", `${pkg.name} types`, null, rest));
+    // The package's own folder, since no service name gives an empty slug.
+    if (rest.size > 0) pages.push(page("", `${pkg.name} types`, null, rest));
   }
   return pages;
 }
