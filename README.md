@@ -5,7 +5,9 @@ The website and the dashboard of Libre Bots, in one pnpm workspace:
 - `site/`: the website at `librebots.org`, built with Astro. It holds the home page, a page per bot and the
   documentation, which Starlight serves under `/docs`. English is at the root and German under `/de/`; a page without
   a German version shows the English one with a notice. Pages are prerendered, except the roadmap, which is rendered on each request; the Node adapter serves both.
-  The docs pages are MDX files in `site/src/content/docs/docs/`; their sidebar is in `site/astro.config.ts`.
+  The docs pages are MDX files in `site/src/content/docs/docs/`, split into topics (General, one per bot, Self-hosting,
+  Reference) in `site/astro.config.ts`. A bot's pages, commands and settings are listed once in its module in
+  `site/src/lib/docs/`, such as `starboard.ts`, which its sidebar, its reference tables and their links read.
 - `dashboard/`: the dashboard, a SvelteKit app served by the Node adapter.
 - `ui/`: the Svelte components and the brand colours both use, as Tailwind theme tokens in `ui/src/theme.css`.
 
