@@ -13,6 +13,8 @@ export interface Bot {
   short: string;
   colour: string;
   state: BotState;
+  /** What the bot does, in a few words. */
+  job: string;
   tagline: string;
   logo: Logo;
 }
@@ -34,6 +36,7 @@ export const BOTS: readonly Bot[] = [
     short: "Starboard",
     colour: "#ef9f27",
     state: "in development",
+    job: "Best messages on a board",
     tagline: "Your server's best messages, kept where they can't scroll away.",
     logo: {
       viewBox: "0 0 1024 1024",
@@ -47,6 +50,7 @@ export const BOTS: readonly Bot[] = [
     short: "Tickets",
     colour: "#5dcaa5",
     state: "planned",
+    job: "Support tickets and modmail",
     tagline: "Members ask, staff answer, and nothing gets lost in #general.",
     logo: {
       viewBox: "0 0 1024 1024",
@@ -60,6 +64,7 @@ export const BOTS: readonly Bot[] = [
     short: "Moderation",
     colour: "#f0997b",
     state: "planned",
+    job: "Cases, automod, anti-raid, logs",
     tagline: "Protects the server by hand and on its own, and writes down what it did.",
     logo: {
       viewBox: "0 0 1024 1024",
@@ -73,6 +78,7 @@ export const BOTS: readonly Bot[] = [
     short: "Welcome",
     colour: "#85b7eb",
     state: "planned",
+    job: "Greetings, join roles, verification",
     tagline: "Says hello, checks they're human, hands out roles and knows who sent them.",
     logo: {
       viewBox: "0 0 1024 1024",
@@ -86,6 +92,7 @@ export const BOTS: readonly Bot[] = [
     short: "Giveaways",
     colour: "#ed93b1",
     state: "planned",
+    job: "Fair giveaways",
     tagline: "Fair draws, real requirements, and a reroll when the winner ghosts.",
     logo: {
       viewBox: "0 0 1024 1024",
@@ -99,6 +106,7 @@ export const BOTS: readonly Bot[] = [
     short: "Community",
     colour: "#afa9ec",
     state: "planned",
+    job: "Levels, events, polls, birthdays",
     tagline: "Levels, events, polls and suggestions: the stuff members show up for.",
     logo: {
       viewBox: "0 0 1024 1024",
@@ -112,6 +120,7 @@ export const BOTS: readonly Bot[] = [
     short: "Tools",
     colour: "#ceda84",
     state: "planned",
+    job: "Role menus, feeds, utilities",
     tagline: "Role menus, feeds, a message builder, voice rooms and every small job in between.",
     logo: {
       viewBox: "0 0 1024 1024",

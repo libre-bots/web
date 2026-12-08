@@ -1,17 +1,8 @@
 ---
-import { BOTS, Mascot, findBot, type BotSlug } from "@librebots/ui";
+import { BOTS, Mascot, findBot } from "@librebots/ui";
 import { sitePaths } from "../../config";
 import { botDocsPage, docsHref } from "../../lib/docs/bot-docs";
 import { STARBOARD_DOCS } from "../../lib/docs/starboard";
-
-const JOBS: Partial<Record<BotSlug, string>> = {
-  tickets: "Support tickets and modmail",
-  moderation: "Cases, automod, anti-raid, logs",
-  welcome: "Greetings, join roles, verification",
-  giveaways: "Fair giveaways",
-  community: "Levels, events, polls, birthdays",
-  tools: "Role menus, feeds, utilities",
-};
 
 const paths = sitePaths(Astro.locals.starlightRoute.locale);
 const starboard = findBot("starboard");
@@ -127,7 +118,7 @@ const row =
                 />
                 <b class="text-[15px]">{bot.name}</b>
               </span>
-              <span class="text-[13.5px] leading-[1.35] text-ash">{JOBS[bot.slug]}</span>
+              <span class="text-[13.5px] leading-[1.35] text-ash">{bot.job}</span>
             </a>
           </li>
         ))}
