@@ -1,153 +1,37 @@
 ---
 import Default from "@astrojs/starlight/components/Sidebar.astro";
-import { BOTS } from "@librebots/ui";
-import { sitePaths } from "../../config";
+import { TopicTabs } from "@librebots/ui";
+import { docsTabs } from "../../lib/docs/topics";
 
-type Topic = (typeof Astro.locals.starlightSidebarTopics.topics)[number];
-
-const { hasSidebar, locale } = Astro.locals.starlightRoute;
-const { isPageWithTopic, topics } = Astro.locals.starlightSidebarTopics;
-const paths = sitePaths(locale);
-const rows: { topic: Topic; planned: Topic[] }[] = [];
-for (const topic of topics) {
-  if (topic.badge?.text === "planned") rows.at(-1)?.planned.push(topic);
-  else rows.push({ topic, planned: [] });
-}
-const botNamed = (label: string) => BOTS.find(({ name }) => name === label);
+const { locale } = Astro.locals.starlightRoute;
 ---
 
-{hasSidebar && isPageWithTopic && (
-  <nav class="topics" aria-label="Topics">
-    <ul class="rows">
-      {rows.map(({ topic, planned }) => {
-        const bot = botNamed(topic.label);
-        return (
-          <li>
-            <a class="topic" href={topic.link} aria-current={topic.isCurrent ? "true" : undefined}>
-              {bot && <span class="swatch" style={`--swatch:${bot.colour}`} aria-hidden="true" />}
-              {topic.label}
-            </a>
-            {planned.length > 0 && (
-              <div class="planned">
-                <span class="planned-label" id="topics-planned">
-                  Planned
-                </span>
-                <ul aria-labelledby="topics-planned">
-                  {planned.map((plannedTopic) => {
-                    const plannedBot = botNamed(plannedTopic.label);
-                    return (
-                      <li>
-                        <a href={paths.roadmap} title={`${plannedTopic.label}: on the roadmap`}>
-                          {plannedBot && (
-                            <span class="swatch" style={`--swatch:${plannedBot.colour}`} aria-hidden="true" />
-                          )}
-                          {plannedBot?.short ?? plannedTopic.label}
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            )}
-          </li>
-        );
-      })}
-    </ul>
-  </nav>
-)}
+<div class="topics">
+  <TopicTabs
+    client:media="(max-width: 49.99rem)"
+    label="Docs topics"
+    place="menu"
+    tabs={docsTabs(Astro.url.pathname, locale)}
+  />
+</div>
 <Default>
   <slot />
 </Default>
 
 <style>
   .topics {
-    margin-bottom: 1rem;
-    border: 2px solid var(--color-ink);
-    border-radius: 10px;
-    background: var(--lb-sheet);
-    overflow: hidden;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: -1rem -1rem 0.75rem;
+    padding: 0.5rem 1rem;
+    border-bottom: 1.5px solid var(--color-dust);
+    background: var(--sl-color-black);
   }
 
-  .topics ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .rows > li + li {
-    border-top: 1.5px solid var(--color-dust);
-  }
-
-  .topic {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 0.75rem;
-    color: var(--color-ink);
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .topic:hover {
-    background: var(--color-shell);
-  }
-
-  .topic[aria-current="true"] {
-    background: var(--color-ink);
-    color: var(--color-paper);
-  }
-
-  .swatch {
-    flex: none;
-    width: 9px;
-    height: 9px;
-    border-radius: 3px;
-    background: var(--swatch);
-  }
-
-  .planned {
-    padding: 0.125rem 0.75rem 0.625rem 1.75rem;
-  }
-
-  .topic[aria-current="true"] + .planned {
-    padding-top: 0.5rem;
-  }
-
-  .planned-label {
-    display: block;
-    margin-bottom: 0.25rem;
-    font: 600 10.5px var(--font-mono);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-stone);
-  }
-
-  .planned ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
-  }
-
-  .planned a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3125rem;
-    padding: 0 0.4375rem;
-    border: 1.5px solid #b4b1a6;
-    border-radius: 99px;
-    color: var(--color-ash);
-    font: 600 11.5px/1.6 var(--font-mono);
-    text-decoration: none;
-  }
-
-  .planned a:hover {
-    border-color: var(--color-ink);
-    color: var(--color-ink);
-  }
-
-  .planned .swatch {
-    width: 7px;
-    height: 7px;
-    border-radius: 2px;
+  @media (min-width: 50rem) {
+    .topics {
+      display: none;
+    }
   }
 </style>

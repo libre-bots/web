@@ -2,33 +2,12 @@ import { satteri } from "@astrojs/markdown-satteri";
 import node from "@astrojs/node";
 import starlight from "@astrojs/starlight";
 import svelte from "@astrojs/svelte";
-import { BOTS } from "@librebots/ui/bots";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import starlightSidebarTopics from "starlight-sidebar-topics";
-import { GENERAL_PAGES, botDocsPage, docsSlug, type BotDocs, type DocsPage } from "./src/lib/docs/bot-docs";
 import { CODE_THEME } from "./src/lib/docs/code-theme";
 import { slashCommands } from "./src/lib/docs/slash-commands";
-import { STARBOARD_DOCS } from "./src/lib/docs/starboard";
-import { referenceSidebar } from "./src/lib/reference/pages";
-
-const item = (page: DocsPage) => ({ label: page.title, slug: docsSlug(page) });
-
-function botTopicItems(docs: BotDocs) {
-  const page = (name: string) => botDocsPage(docs, name);
-  return [
-    item(page("overview")),
-    { label: "Guides", items: docs.guides.map((guide) => item(page(guide))) },
-    { label: "Reference", items: [item(page("commands")), item(page("settings"))] },
-    item(page("troubleshooting")),
-  ];
-}
-
-const plannedBots = BOTS.filter((bot) => bot.state === "planned").map((bot) => ({
-  label: bot.name,
-  link: "/roadmap",
-  badge: "planned",
-}));
+import { SIDEBAR_TOPICS } from "./src/lib/docs/topics";
 
 export default defineConfig({
   site: "https://librebots.org",
@@ -90,32 +69,7 @@ export default defineConfig({
           },
         },
       },
-      plugins: [
-        starlightSidebarTopics([
-          {
-            label: "General",
-            link: "/docs/general/",
-            items: Object.values(GENERAL_PAGES).map((page) => item(page)),
-          },
-          { label: "LibreStarboard", link: "/docs/starboard/", items: botTopicItems(STARBOARD_DOCS) },
-          ...plannedBots,
-          {
-            label: "Self-hosting",
-            link: "/docs/self-hosting/",
-            items: [
-              { label: "Guide", slug: "docs/self-hosting" },
-              { label: "Configuration", slug: "docs/self-hosting/configuration" },
-              { label: "Updating", slug: "docs/self-hosting/updating" },
-              { label: "Several machines", slug: "docs/self-hosting/several-machines" },
-            ],
-          },
-          {
-            label: "Reference",
-            link: "/docs/reference/kit/",
-            items: referenceSidebar(),
-          },
-        ]),
-      ],
+      plugins: [starlightSidebarTopics(SIDEBAR_TOPICS.map(({ label, link, items }) => ({ label, link, items })))],
     }),
   ],
   vite: { plugins: [tailwindcss()], ssr: { noExternal: ["@librebots/ui", /^@fontsource-variable\//] } },
