@@ -46,6 +46,7 @@ const streaming = (client: boolean, server: boolean) =>
     </Heading>
     {service.methods.map((method) => {
       const kind = streaming(method.clientStreaming, method.serverStreaming);
+      const call = pythonCall(reference, method);
       return (
         <section class="lb-ref-symbol">
           <Heading level={3} id={`${service.name}.${method.name}`} label={method.name}>
@@ -74,7 +75,7 @@ const streaming = (client: boolean, server: boolean) =>
               </>
             )}
           </dl>
-          <Code code={pythonCall(reference, method)} lang="python" />
+          {call !== null && <Code code={call} lang="python" />}
         </section>
       );
     })}

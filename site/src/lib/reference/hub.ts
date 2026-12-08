@@ -71,6 +71,23 @@ export const HUB_ROOT = "/docs/reference/hub/";
 
 const PROTO_ROOT = "proto/";
 const WELL_KNOWN = "https://protobuf.dev/reference/protobuf/google.protobuf/";
+const WELL_KNOWN_PACKAGE = "google.protobuf.";
+const WELL_KNOWN_FILES: Record<string, string> = {
+  Any: "any",
+  Duration: "duration",
+  Empty: "empty",
+  FieldMask: "field_mask",
+  ListValue: "struct",
+  Struct: "struct",
+  Timestamp: "timestamp",
+  Value: "struct",
+  ...Object.fromEntries(
+    ["Bool", "Bytes", "Double", "Float", "Int32", "Int64", "String", "UInt32", "UInt64"].map((type) => [
+      `${type}Value`,
+      "wrappers",
+    ]),
+  ),
+};
 
 /** Each service gets a page with the messages and enums its calls reach first; the rest share a page. */
 export function hubPages(reference: HubReference): HubPage[] {
@@ -139,8 +156,10 @@ export function pythonStub(service: HubService): string {
 /** The imports and the stub a bot needs for the service, on a channel from the client's `connect`. */
 export function pythonSetup(reference: HubReference, service: HubService): string {
   const modules = new Set([pythonModule(service.file, "_pb2_grpc")]);
-  for (const method of service.methods)
-    modules.add(pythonModule(hubMessage(reference, method.requestType).file, "_pb2"));
+  for (const method of service.methods) {
+    const message = pythonMessage(reference, method.requestType);
+    if (message !== undefined) modules.add(message.module);
+  }
   const byPackage = new Map<string, string[]>();
   for (const module of [...modules].sort()) {
     const dot = module.lastIndexOf(".");
@@ -151,18 +170,30 @@ export function pythonSetup(reference: HubReference, service: HubService): strin
   return `${imports.join("\n")}\n\nstub = ${stub}(channel)`;
 }
 
-export function pythonCall(reference: HubReference, method: HubMethod): string {
-  const message = hubMessage(reference, method.requestType);
-  const request = `${pythonModule(message.file, "_pb2").split(".").at(-1)}.${message.name}(${message.fields.length === 0 ? "" : "..."})`;
-  const argument = method.clientStreaming ? "requests" : request;
+/** The call in Python, or `null` when the request's Python class is not known. */
+export function pythonCall(reference: HubReference, method: HubMethod): string | null {
+  const message = pythonMessage(reference, method.requestType);
+  const argument = method.clientStreaming
+    ? "requests"
+    : message && `${message.module.split(".").at(-1)}.${message.name}(${message.empty ? "" : "..."})`;
+  if (argument === undefined) return null;
   const call = `stub.${method.name}(${argument})`;
   return method.serverStreaming ? `async for response in ${call}:\n    ...` : `response = await ${call}`;
 }
 
-function hubMessage(reference: HubReference, fullName: string): HubMessage {
+interface PythonMessage {
+  module: string;
+  name: string;
+  empty: boolean;
+}
+
+function pythonMessage(reference: HubReference, fullName: string): PythonMessage | undefined {
   const found = reference.packages.flatMap(({ messages }) => messages).find((message) => message.fullName === fullName);
-  if (found === undefined) throw new Error(`The hub reference has no message ${fullName}`);
-  return found;
+  if (found !== undefined)
+    return { module: pythonModule(found.file, "_pb2"), name: found.name, empty: found.fields.length === 0 };
+  const name = fullName.slice(WELL_KNOWN_PACKAGE.length);
+  const file = fullName.startsWith(WELL_KNOWN_PACKAGE) ? WELL_KNOWN_FILES[name] : undefined;
+  return file === undefined ? undefined : { module: `google.protobuf.${file}_pb2`, name, empty: name === "Empty" };
 }
 
 const targetCache = new WeakMap<HubReference, Map<string, string>>();
@@ -195,9 +226,9 @@ export function hubTarget(reference: HubReference, name: string, locale: string 
     for (const key of ambiguous) targets.delete(key);
     targetCache.set(reference, targets);
   }
-  if (name.startsWith("google.protobuf.")) {
+  if (name.startsWith(WELL_KNOWN_PACKAGE)) {
     return `${WELL_KNOWN}#${name
-      .slice("google.protobuf.".length)
+      .slice(WELL_KNOWN_PACKAGE.length)
       .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
       .toLowerCase()}`;
   }

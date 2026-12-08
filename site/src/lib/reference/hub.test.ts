@@ -127,6 +127,43 @@ describe("Python client", () => {
     );
   });
 
+  it("imports well-known requests from protobuf and leaves out the call for requests it does not know", () => {
+    const method = (name: string, requestType: string, clientStreaming = false) => ({
+      ...getItem,
+      name,
+      requestType,
+      clientStreaming,
+    });
+    const service = {
+      ...items,
+      methods: [
+        method("Ping", "google.protobuf.Empty"),
+        method("Since", "google.protobuf.Timestamp"),
+        method("Other", "example.other.v1.Thing"),
+        method("Upload", "example.other.v1.Thing", true),
+      ],
+    };
+    const [ping, since, other, upload] = service.methods as [
+      typeof getItem,
+      typeof getItem,
+      typeof getItem,
+      typeof getItem,
+    ];
+    expect(pythonSetup(hub, service)).toBe(
+      [
+        "from example.core.v1 import items_pb2_grpc",
+        "from google.protobuf import empty_pb2, timestamp_pb2",
+        "",
+        "stub = items_pb2_grpc.ItemServiceStub(channel)",
+      ].join("\n"),
+    );
+    expect(pythonCall(hub, ping)).toBe("response = await stub.Ping(empty_pb2.Empty())");
+    expect(pythonCall(hub, since)).toBe("response = await stub.Since(timestamp_pb2.Timestamp(...))");
+    expect(pythonCall(hub, other)).toBeNull();
+    expect(pythonCall(hub, upload)).toBe("response = await stub.Upload(requests)");
+    expect(serviceDefinition(service, core)).toContain("  rpc Other(example.other.v1.Thing) returns (Item);");
+  });
+
   it("declares the service as its proto file does", () => {
     expect(serviceDefinition(items, core)).toBe(
       [
