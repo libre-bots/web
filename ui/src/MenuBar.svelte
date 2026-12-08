@@ -1,13 +1,4 @@
 <script lang="ts" module>
-  import type { Bot } from "./bots";
-
-  export interface MenuBot {
-    bot: Bot;
-    href: string;
-    current?: boolean;
-    note?: string;
-  }
-
   export interface MenuLink {
     label: string;
     href: string;
@@ -16,6 +7,7 @@
 </script>
 
 <script lang="ts">
+  import BotMenuItems, { type MenuBot } from "./BotMenuItems.svelte";
   import { ORG } from "./bots";
   import Mascot from "./Mascot.svelte";
 
@@ -61,27 +53,6 @@
 </script>
 
 <svelte:window onclick={closeOnOutsideClick} oncontextmenu={() => (open = null)} onkeydown={closeOnEscape} />
-
-{#snippet botList()}
-  {#each bots as { bot, href, current, note } (bot.slug)}
-    <li>
-      <a
-        class={[
-          "flex items-center gap-2.5 rounded-control px-2 py-[5px] no-underline hover:aria-[current=false]:bg-sand",
-          current ? "bg-ink text-paper" : "text-ink",
-        ]}
-        {href}
-        aria-current={current ? "page" : "false"}
-      >
-        <Mascot logo={bot.logo} colour={bot.colour} width={28} class="flex-none" />
-        <span class="flex min-w-0 flex-col">
-          <b class="font-sans text-sm font-bold">{bot.name}</b>
-          <span class={["text-[11px]", current ? "text-sand" : "text-stone"]}>{note ?? bot.state}</span>
-        </span>
-      </a>
-    </li>
-  {/each}
-{/snippet}
 
 <header
   class={[
@@ -129,7 +100,7 @@
           data-nav="bots"
           class="absolute top-8 left-0 box-content w-[270px] rounded-menu border-2 border-night bg-paper p-[5px] text-ink shadow-menu"
         >
-          {@render botList()}
+          <BotMenuItems {bots} />
         </ul>
       {/if}
     </div>
@@ -177,7 +148,7 @@
     >
       <p class="px-2 pt-1.5 pb-1 font-mono text-[11px] font-semibold text-stone">Bots</p>
       <ul>
-        {@render botList()}
+        <BotMenuItems {bots} />
       </ul>
       <span aria-hidden="true" class="mx-2 my-1 block h-[2px] bg-dust"></span>
       {#each links as { label, href, current } (label)}

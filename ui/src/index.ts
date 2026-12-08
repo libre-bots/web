@@ -1,3 +1,5 @@
+export { default as BotMenuItems } from "./BotMenuItems.svelte";
+export type { MenuBot } from "./BotMenuItems.svelte";
 export { BOTS, ORG, blinkDelay, findBot } from "./bots";
 export type { Bot, BotSlug, BotState, Logo } from "./bots";
 export { default as Button } from "./Button.svelte";
@@ -8,5 +10,7 @@ export { default as Footer } from "./Footer.svelte";
 export type { FooterBot, FooterLink } from "./Footer.svelte";
 export { default as Mascot } from "./Mascot.svelte";
 export { default as MenuBar } from "./MenuBar.svelte";
-export type { MenuBot, MenuLink } from "./MenuBar.svelte";
+export type { MenuLink } from "./MenuBar.svelte";
+export { default as TopicTabs } from "./TopicTabs.svelte";
+export type { TopicLink, TopicMenu, TopicTab } from "./TopicTabs.svelte";
 export { default as Window } from "./Window.svelte";
