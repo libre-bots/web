@@ -1,0 +1,34 @@
+---
+title: Edits and deletions
+description: How LibreStarboard posts follow edits and deletions, and which reactions the bot adds to them.
+---
+
+import SettingTable from "../../../../components/docs/SettingTable.astro";
+import { STARBOARD_DOCS } from "../../../../lib/docs/starboard";
+
+<p class="lead">How posts follow their messages, and how the bot reacts on them.</p>
+
+## How it works
+
+- **Follow edits**: when someone edits a starred message, the bot rebuilds its post to match.
+- **Follow deletions**: when someone deletes a starred message, the bot deletes its post too.
+- When someone deletes a post on the board by hand, **When a post is deleted** decides what follows:
+
+| Choice     | What happens                                                        |
+| ---------- | ------------------------------------------------------------------- |
+| Nothing    | The next reaction can post the message again.                       |
+| Post again | The bot posts the message again right away.                         |
+| Freeze     | The message stops counting and stays off the board.                 |
+| Trash      | The message stops counting and is marked as removed by a moderator. |
+
+## Reactions on new posts
+
+When the bot posts a message, it reacts to the post with the first plus emoji, so members can add theirs with one
+click. **Reactions on posts** changes that to none, or to the first plus and the first minus emoji.
+
+## Change it
+
+`/settings behaviour` opens the panel's **Behaviour** page. It has no options: the switches set edits and deletions,
+the menus the other two.
+
+<SettingTable docs={STARBOARD_DOCS} page="edits" />

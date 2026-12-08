@@ -1,0 +1,2418 @@
+{
+  "distribution": "librebots-kit",
+  "package": "librebots.kit",
+  "summary": "Shared functions and extensions every Libre Bot uses",
+  "version": "0.7.1",
+  "tag": "v0.7.1",
+  "repository": "https://github.com/libre-bots/kit",
+  "exports": [
+    "LOCALES",
+    "ApplicationEmojis",
+    "BotInfo",
+    "Catalog",
+    "CatalogError",
+    "CommandMentions",
+    "Config",
+    "ConfigError",
+    "EmojiFolderError",
+    "GuildLanguages",
+    "GuildReporter",
+    "Hub",
+    "HubError",
+    "HubRequestError",
+    "HubUnavailableError",
+    "LanguageSetting",
+    "Presence",
+    "PresenceLine",
+    "Privacy",
+    "SyncResult",
+    "call_hub",
+    "connect_hub"
+  ],
+  "modules": [
+    {
+      "path": "librebots.kit.bot",
+      "kind": "module",
+      "docstring": null,
+      "file": "src/librebots/kit/bot.py",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "BotInfo",
+          "path": "librebots.kit.bot.BotInfo",
+          "docstring": "What kit's commands, such as `/info`, show about the bot.\n\nIts one-line description is the text `bot-description` in the bot's files. `hub_name` is the bot's name in the\nhub's `HUB_BOT_TOKENS`, such as `\"starboard\"`.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/bot.py",
+            "start": 8,
+            "end": 19
+          },
+          "bases": [
+            "msgspec.Struct"
+          ],
+          "keywords": {
+            "frozen": "True",
+            "kw_only": "True"
+          },
+          "members": [
+            {
+              "kind": "attribute",
+              "name": "name",
+              "path": "librebots.kit.bot.BotInfo.name",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/bot.py",
+                "start": 15,
+                "end": 15
+              },
+              "annotation": "str",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "hub_name",
+              "path": "librebots.kit.bot.BotInfo.hub_name",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/bot.py",
+                "start": 16,
+                "end": 16
+              },
+              "annotation": "str",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "version",
+              "path": "librebots.kit.bot.BotInfo.version",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/bot.py",
+                "start": 17,
+                "end": 17
+              },
+              "annotation": "str",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "accent_color",
+              "path": "librebots.kit.bot.BotInfo.accent_color",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/bot.py",
+                "start": 18,
+                "end": 18
+              },
+              "annotation": "int",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "source_url",
+              "path": "librebots.kit.bot.BotInfo.source_url",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/bot.py",
+                "start": 19,
+                "end": 19
+              },
+              "annotation": "str",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "librebots.kit.config",
+      "kind": "module",
+      "docstring": null,
+      "file": "src/librebots/kit/config.py",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "ConfigError",
+          "path": "librebots.kit.config.ConfigError",
+          "docstring": "The environment does not describe a valid configuration.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/config.py",
+            "start": 22,
+            "end": 23
+          },
+          "bases": [
+            "Exception"
+          ],
+          "keywords": {},
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "Config",
+          "path": "librebots.kit.config.Config",
+          "docstring": "The settings of one bot process, each field read from the environment variable of the same name in upper case.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/config.py",
+            "start": 26,
+            "end": 80
+          },
+          "bases": [
+            "msgspec.Struct"
+          ],
+          "keywords": {
+            "frozen": "True",
+            "kw_only": "True",
+            "rename": "'upper'"
+          },
+          "members": [
+            {
+              "kind": "attribute",
+              "name": "discord_token",
+              "path": "librebots.kit.config.Config.discord_token",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/config.py",
+                "start": 29,
+                "end": 29
+              },
+              "annotation": "str",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "hub_address",
+              "path": "librebots.kit.config.Config.hub_address",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/config.py",
+                "start": 30,
+                "end": 30
+              },
+              "annotation": "str",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "hub_token",
+              "path": "librebots.kit.config.Config.hub_token",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/config.py",
+                "start": 31,
+                "end": 31
+              },
+              "annotation": "str",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "hub_tls",
+              "path": "librebots.kit.config.Config.hub_tls",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/config.py",
+                "start": 32,
+                "end": 32
+              },
+              "annotation": "bool",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "hub_ca_file",
+              "path": "librebots.kit.config.Config.hub_ca_file",
+              "docstring": null,
+              "labels": [
+                "class-attribute",
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/config.py",
+                "start": 33,
+                "end": 33
+              },
+              "annotation": "str | None",
+              "value": "None"
+            },
+            {
+              "kind": "attribute",
+              "name": "shard_ids",
+              "path": "librebots.kit.config.Config.shard_ids",
+              "docstring": null,
+              "labels": [
+                "class-attribute",
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/config.py",
+                "start": 34,
+                "end": 34
+              },
+              "annotation": "tuple[_ShardId, ...] | None",
+              "value": "None"
+            },
+            {
+              "kind": "attribute",
+              "name": "shard_count",
+              "path": "librebots.kit.config.Config.shard_count",
+              "docstring": null,
+              "labels": [
+                "class-attribute",
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/config.py",
+                "start": 35,
+                "end": 35
+              },
+              "annotation": "_ShardCount | None",
+              "value": "None"
+            },
+            {
+              "kind": "attribute",
+              "name": "operator_name",
+              "path": "librebots.kit.config.Config.operator_name",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/config.py",
+                "start": 36,
+                "end": 36
+              },
+              "annotation": "str",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "operator_contact",
+              "path": "librebots.kit.config.Config.operator_contact",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/config.py",
+                "start": 37,
+                "end": 37
+              },
+              "annotation": "str",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "privacy_policy_url",
+              "path": "librebots.kit.config.Config.privacy_policy_url",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/config.py",
+                "start": 38,
+                "end": 38
+              },
+              "annotation": "str",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "support_url",
+              "path": "librebots.kit.config.Config.support_url",
+              "docstring": null,
+              "labels": [
+                "class-attribute",
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/config.py",
+                "start": 39,
+                "end": 39
+              },
+              "annotation": "str | None",
+              "value": "None"
+            },
+            {
+              "kind": "attribute",
+              "name": "rest_url",
+              "path": "librebots.kit.config.Config.rest_url",
+              "docstring": null,
+              "labels": [
+                "class-attribute",
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/config.py",
+                "start": 40,
+                "end": 40
+              },
+              "annotation": "str | None",
+              "value": "None"
+            },
+            {
+              "kind": "attribute",
+              "name": "apply_profile",
+              "path": "librebots.kit.config.Config.apply_profile",
+              "docstring": null,
+              "labels": [
+                "class-attribute",
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/config.py",
+                "start": 41,
+                "end": 41
+              },
+              "annotation": "bool",
+              "value": "True"
+            },
+            {
+              "kind": "attribute",
+              "name": "log_level",
+              "path": "librebots.kit.config.Config.log_level",
+              "docstring": null,
+              "labels": [
+                "class-attribute",
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/config.py",
+                "start": 42,
+                "end": 42
+              },
+              "annotation": "LogLevel",
+              "value": "'INFO'"
+            },
+            {
+              "kind": "function",
+              "name": "from_env",
+              "path": "librebots.kit.config.Config.from_env",
+              "docstring": "Read the configuration from `environ`, by default `os.environ`.\n\n`DISCORD_TOKEN` and `HUB_TOKEN` can instead be read from the file a `_FILE` variable names. Raises\n`ConfigError` on the first problem.",
+              "labels": [
+                "classmethod"
+              ],
+              "source": {
+                "file": "src/librebots/kit/config.py",
+                "start": 44,
+                "end": 55
+              },
+              "parameters": [
+                {
+                  "name": "cls",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "environ",
+                  "kind": "positional or keyword",
+                  "annotation": "Mapping[str, str] | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "Self"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "librebots.kit.emojis",
+      "kind": "module",
+      "docstring": null,
+      "file": "src/librebots/kit/emojis.py",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "EmojiFolderError",
+          "path": "librebots.kit.emojis.EmojiFolderError",
+          "docstring": "The emoji folder holds something that cannot become an application emoji.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/emojis.py",
+            "start": 22,
+            "end": 23
+          },
+          "bases": [
+            "Exception"
+          ],
+          "keywords": {},
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "ApplicationEmojis",
+          "path": "librebots.kit.emojis.ApplicationEmojis",
+          "docstring": "The application's own emojis, made from the PNG and GIF files in one folder and found by file stem.\n\nOn Discord each emoji is named `<stem>_<hash>`, such as `star_1a2b3c4d` for `star.png`, after the first 8 hex\ncharacters of the file's SHA-256, so a changed file gets a new name and the bot never needs an emoji's id. The\nset-up step calls `sync`; the running bot calls `load` once at start and then `emoji` and `markup`.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/emojis.py",
+            "start": 26,
+            "end": 101
+          },
+          "bases": [],
+          "keywords": {},
+          "members": [
+            {
+              "kind": "function",
+              "name": "__init__",
+              "path": "librebots.kit.emojis.ApplicationEmojis.__init__",
+              "docstring": null,
+              "labels": [],
+              "source": {
+                "file": "src/librebots/kit/emojis.py",
+                "start": 34,
+                "end": 36
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "rest",
+                  "kind": "positional or keyword",
+                  "annotation": "hikari.api.RESTClient",
+                  "default": null
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "sync",
+              "path": "librebots.kit.emojis.ApplicationEmojis.sync",
+              "docstring": "Make the application's emojis match `folder`: create new and changed ones, then delete all others.\n\nRaises `EmojiFolderError` before any change if the folder holds anything but PNG and GIF files of at most\n256 KiB with stems of 2 to 23 of `a-z`, `0-9` and `_`, and `hikari.HTTPError` if Discord fails. A sync that\nstops midway leaves extra emojis, never missing ones; the next sync removes them.",
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/emojis.py",
+                "start": 38,
+                "end": 68
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "application",
+                  "kind": "positional or keyword",
+                  "annotation": "hikari.SnowflakeishOr[hikari.PartialApplication]",
+                  "default": null
+                },
+                {
+                  "name": "folder",
+                  "kind": "positional or keyword",
+                  "annotation": "Path",
+                  "default": null
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "load",
+              "path": "librebots.kit.emojis.ApplicationEmojis.load",
+              "docstring": "Read the application's emojis for `emoji` and `markup`.\n\nGiven the folder, logs a warning naming its files the application has no emoji for. Raises `hikari.HTTPError`\nwhen Discord cannot be asked, keeping the emojis known so far, and `EmojiFolderError` as `sync` does.",
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/emojis.py",
+                "start": 70,
+                "end": 86
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "application",
+                  "kind": "positional or keyword",
+                  "annotation": "hikari.SnowflakeishOr[hikari.PartialApplication]",
+                  "default": null
+                },
+                {
+                  "name": "folder",
+                  "kind": "positional or keyword",
+                  "annotation": "Path | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "emoji",
+              "path": "librebots.kit.emojis.ApplicationEmojis.emoji",
+              "docstring": "Return the emoji made from the file `stem`, such as `star` for `star.png`, or `None` if there is none.\n\nButtons and select options take the emoji itself; message text takes its `markup`.",
+              "labels": [],
+              "source": {
+                "file": "src/librebots/kit/emojis.py",
+                "start": 88,
+                "end": 93
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "stem",
+                  "kind": "positional or keyword",
+                  "annotation": "str",
+                  "default": null
+                }
+              ],
+              "returns": "hikari.KnownCustomEmoji | None"
+            },
+            {
+              "kind": "function",
+              "name": "markup",
+              "path": "librebots.kit.emojis.ApplicationEmojis.markup",
+              "docstring": "Return the message markup of the emoji made from the file `stem`, such as `<:star_1a2b3c4d:123>`.\n\nGives `\"\"` if there is no such emoji, so a reply still reads well without it.",
+              "labels": [],
+              "source": {
+                "file": "src/librebots/kit/emojis.py",
+                "start": 95,
+                "end": 101
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "stem",
+                  "kind": "positional or keyword",
+                  "annotation": "str",
+                  "default": null
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "librebots.kit.guilds",
+      "kind": "module",
+      "docstring": null,
+      "file": "src/librebots/kit/guilds.py",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "SyncResult",
+          "path": "librebots.kit.guilds.SyncResult",
+          "docstring": "How many guilds a sync registered and how many it marked as left.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/guilds.py",
+            "start": 20,
+            "end": 24
+          },
+          "bases": [
+            "msgspec.Struct"
+          ],
+          "keywords": {
+            "frozen": "True",
+            "kw_only": "True"
+          },
+          "members": [
+            {
+              "kind": "attribute",
+              "name": "joined",
+              "path": "librebots.kit.guilds.SyncResult.joined",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/guilds.py",
+                "start": 23,
+                "end": 23
+              },
+              "annotation": "int",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "left",
+              "path": "librebots.kit.guilds.SyncResult.left",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/guilds.py",
+                "start": 24,
+                "end": 24
+              },
+              "annotation": "int",
+              "value": null
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "GuildReporter",
+          "path": "librebots.kit.guilds.GuildReporter",
+          "docstring": "Reports to the hub which guilds the shards of this process are in.\n\nCall `joined` and `left` for the gateway's join and leave events, and `sync` once the shards have started, after\na shard opens a new session and once a day. A join or leave reported while a sync runs is sent again after the\nnext sync that succeeds, so the older guild list a sync read cannot undo it. Every call to the hub gives up after\n`timeout` seconds.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/guilds.py",
+            "start": 27,
+            "end": 101
+          },
+          "bases": [],
+          "keywords": {},
+          "members": [
+            {
+              "kind": "function",
+              "name": "__init__",
+              "path": "librebots.kit.guilds.GuildReporter.__init__",
+              "docstring": null,
+              "labels": [],
+              "source": {
+                "file": "src/librebots/kit/guilds.py",
+                "start": 36,
+                "end": 40
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "hub",
+                  "kind": "positional or keyword",
+                  "annotation": "Hub",
+                  "default": null
+                },
+                {
+                  "name": "timeout",
+                  "kind": "keyword-only",
+                  "annotation": "float",
+                  "default": "30"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "joined",
+              "path": "librebots.kit.guilds.GuildReporter.joined",
+              "docstring": "Report that the bot joined a guild and return the guild's language. Raises `HubError` if the hub fails.",
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/guilds.py",
+                "start": 42,
+                "end": 46
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "guild_id",
+                  "kind": "positional or keyword",
+                  "annotation": "int",
+                  "default": null
+                },
+                {
+                  "name": "preferred_locale",
+                  "kind": "keyword-only",
+                  "annotation": "str",
+                  "default": null
+                },
+                {
+                  "name": "member_count",
+                  "kind": "keyword-only",
+                  "annotation": "int | None",
+                  "default": null
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "left",
+              "path": "librebots.kit.guilds.GuildReporter.left",
+              "docstring": "Report that the bot left or was removed from a guild. Raises `HubError` if the hub fails.",
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/guilds.py",
+                "start": 48,
+                "end": 52
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "guild_id",
+                  "kind": "positional or keyword",
+                  "annotation": "int",
+                  "default": null
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "sync",
+              "path": "librebots.kit.guilds.GuildReporter.sync",
+              "docstring": "Send every guild on these shards, and the hub marks the bot's other guilds on them as left.\n\nSyncs run one at a time. Raises `HubError` if the hub fails.",
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/guilds.py",
+                "start": 54,
+                "end": 71
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "rest",
+                  "kind": "positional or keyword",
+                  "annotation": "hikari.api.RESTClient",
+                  "default": null
+                },
+                {
+                  "name": "shard_ids",
+                  "kind": "positional or keyword",
+                  "annotation": "Collection[int]",
+                  "default": null
+                },
+                {
+                  "name": "shard_count",
+                  "kind": "positional or keyword",
+                  "annotation": "int",
+                  "default": null
+                }
+              ],
+              "returns": "SyncResult"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "librebots.kit.hub",
+      "kind": "module",
+      "docstring": null,
+      "file": "src/librebots/kit/hub.py",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "HubError",
+          "path": "librebots.kit.hub.HubError",
+          "docstring": "Something went wrong with the hub. The message says what, for the log.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/hub.py",
+            "start": 30,
+            "end": 31
+          },
+          "bases": [
+            "Exception"
+          ],
+          "keywords": {},
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "HubUnavailableError",
+          "path": "librebots.kit.hub.HubUnavailableError",
+          "docstring": "The hub could not be reached or did not answer in time. Trying again later can work.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/hub.py",
+            "start": 34,
+            "end": 35
+          },
+          "bases": [
+            "HubError"
+          ],
+          "keywords": {},
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "HubRequestError",
+          "path": "librebots.kit.hub.HubRequestError",
+          "docstring": "The hub answered a call with an error.\n\n`reason` is the name of the hub's reason code, such as `\"REASON_GUILD_NOT_REGISTERED\"`, or `None` if it sent none.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/hub.py",
+            "start": 38,
+            "end": 47
+          },
+          "bases": [
+            "HubError"
+          ],
+          "keywords": {},
+          "members": [
+            {
+              "kind": "function",
+              "name": "__init__",
+              "path": "librebots.kit.hub.HubRequestError.__init__",
+              "docstring": null,
+              "labels": [],
+              "source": {
+                "file": "src/librebots/kit/hub.py",
+                "start": 44,
+                "end": 47
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "message",
+                  "kind": "positional or keyword",
+                  "annotation": "str",
+                  "default": null
+                },
+                {
+                  "name": "code",
+                  "kind": "keyword-only",
+                  "annotation": "grpc.StatusCode",
+                  "default": null
+                },
+                {
+                  "name": "reason",
+                  "kind": "keyword-only",
+                  "annotation": "str | None",
+                  "default": null
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "attribute",
+              "name": "code",
+              "path": "librebots.kit.hub.HubRequestError.code",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/hub.py",
+                "start": 46,
+                "end": 46
+              },
+              "annotation": "grpc.StatusCode",
+              "value": "code"
+            },
+            {
+              "kind": "attribute",
+              "name": "reason",
+              "path": "librebots.kit.hub.HubRequestError.reason",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/hub.py",
+                "start": 47,
+                "end": 47
+              },
+              "annotation": "str | None",
+              "value": "reason"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "Hub",
+          "path": "librebots.kit.hub.Hub",
+          "docstring": "A connection to the hub with the stubs of the services every bot uses.\n\nA bot's own services take `channel`, for example `StarboardServiceStub(hub.channel)`.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/hub.py",
+            "start": 50,
+            "end": 64
+          },
+          "bases": [
+            "msgspec.Struct"
+          ],
+          "keywords": {
+            "frozen": "True",
+            "kw_only": "True"
+          },
+          "members": [
+            {
+              "kind": "attribute",
+              "name": "channel",
+              "path": "librebots.kit.hub.Hub.channel",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/hub.py",
+                "start": 56,
+                "end": 56
+              },
+              "annotation": "grpc.aio.Channel",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "version",
+              "path": "librebots.kit.hub.Hub.version",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/hub.py",
+                "start": 57,
+                "end": 57
+              },
+              "annotation": "str",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "guilds",
+              "path": "librebots.kit.hub.Hub.guilds",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/hub.py",
+                "start": 58,
+                "end": 58
+              },
+              "annotation": "GuildServiceStub",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "privacy",
+              "path": "librebots.kit.hub.Hub.privacy",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/hub.py",
+                "start": 59,
+                "end": 59
+              },
+              "annotation": "PrivacyServiceStub",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "stats",
+              "path": "librebots.kit.hub.Hub.stats",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/hub.py",
+                "start": 60,
+                "end": 60
+              },
+              "annotation": "StatsServiceStub",
+              "value": null
+            },
+            {
+              "kind": "function",
+              "name": "close",
+              "path": "librebots.kit.hub.Hub.close",
+              "docstring": "Close the connection and cancel the calls still running on it.",
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/hub.py",
+                "start": 62,
+                "end": 64
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "connect_hub",
+          "path": "librebots.kit.hub.connect_hub",
+          "docstring": "Connect to the hub and return once it has answered.\n\nEvery call names the shards of this process: those `shards` runs at that moment, or else `SHARD_IDS` and\n`SHARD_COUNT` from the configuration. Waits up to `timeout` seconds for the hub to come up. Raises `HubError` if\nit does not, if it rejects `HUB_TOKEN`, or if it is older than the installed `librebots-hub` client.",
+          "labels": [
+            "async"
+          ],
+          "source": {
+            "file": "src/librebots/kit/hub.py",
+            "start": 67,
+            "end": 94
+          },
+          "parameters": [
+            {
+              "name": "config",
+              "kind": "positional or keyword",
+              "annotation": "Config",
+              "default": null
+            },
+            {
+              "name": "shards",
+              "kind": "keyword-only",
+              "annotation": "hikari.ShardAware | None",
+              "default": "None"
+            },
+            {
+              "name": "timeout",
+              "kind": "keyword-only",
+              "annotation": "float",
+              "default": "60"
+            }
+          ],
+          "returns": "Hub"
+        },
+        {
+          "kind": "function",
+          "name": "call_hub",
+          "path": "librebots.kit.hub.call_hub",
+          "docstring": "Await a call to the hub and raise the matching `HubError` if it fails.\n\nFor calls to a bot's own service: `await call_hub(\"ReportStars\", stub.ReportStars(request, timeout=10))`.",
+          "labels": [
+            "async"
+          ],
+          "source": {
+            "file": "src/librebots/kit/hub.py",
+            "start": 161,
+            "end": 169
+          },
+          "parameters": [
+            {
+              "name": "method",
+              "kind": "positional or keyword",
+              "annotation": "str",
+              "default": null
+            },
+            {
+              "name": "request",
+              "kind": "positional or keyword",
+              "annotation": "Awaitable[T]",
+              "default": null
+            }
+          ],
+          "returns": "T"
+        }
+      ]
+    },
+    {
+      "path": "librebots.kit.i18n",
+      "kind": "module",
+      "docstring": null,
+      "file": "src/librebots/kit/i18n.py",
+      "symbols": [
+        {
+          "kind": "attribute",
+          "name": "LOCALES",
+          "path": "librebots.kit.i18n.LOCALES",
+          "docstring": "kit's own texts. A bot loads them before its own: `Catalog.load(LOCALES, \"locales\")`.",
+          "labels": [
+            "module-attribute"
+          ],
+          "source": {
+            "file": "src/librebots/kit/i18n.py",
+            "start": 20,
+            "end": 20
+          },
+          "annotation": null,
+          "value": "Path(__file__).parent / 'locales'"
+        },
+        {
+          "kind": "class",
+          "name": "CatalogError",
+          "path": "librebots.kit.i18n.CatalogError",
+          "docstring": "The translation files are broken or incomplete.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/i18n.py",
+            "start": 25,
+            "end": 26
+          },
+          "bases": [
+            "Exception"
+          ],
+          "keywords": {},
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "Catalog",
+          "path": "librebots.kit.i18n.Catalog",
+          "docstring": "Texts from Fluent files, one folder per Discord locale such as `en-US` or `de`.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/i18n.py",
+            "start": 29,
+            "end": 87
+          },
+          "bases": [
+            "msgspec.Struct"
+          ],
+          "keywords": {
+            "frozen": "True"
+          },
+          "members": [
+            {
+              "kind": "function",
+              "name": "load",
+              "path": "librebots.kit.i18n.Catalog.load",
+              "docstring": "Read the `.ftl` files in the language folders inside each of `folders`.\n\nEnglish (`en-US`) is required. Raises `CatalogError` for a syntax error, a key defined twice in one language,\nor a text, attribute or variable that a translation has and English does not.",
+              "labels": [
+                "classmethod"
+              ],
+              "source": {
+                "file": "src/librebots/kit/i18n.py",
+                "start": 34,
+                "end": 53
+              },
+              "parameters": [
+                {
+                  "name": "cls",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "folders",
+                  "kind": "variadic positional",
+                  "annotation": "Path | str",
+                  "default": "()"
+                }
+              ],
+              "returns": "Self"
+            },
+            {
+              "kind": "attribute",
+              "name": "locales",
+              "path": "librebots.kit.i18n.Catalog.locales",
+              "docstring": "The languages that have texts, for example to offer them in a set-up command.",
+              "labels": [
+                "property"
+              ],
+              "source": {
+                "file": "src/librebots/kit/i18n.py",
+                "start": 56,
+                "end": 58
+              },
+              "annotation": "frozenset[hikari.Locale]",
+              "value": null
+            },
+            {
+              "kind": "function",
+              "name": "text",
+              "path": "librebots.kit.i18n.Catalog.text",
+              "docstring": "Return the text for `key` in `locale`, else in another variant of that language, else in English.\n\n`key` is a message id, or `message.attribute` for an attribute. Raises `KeyError` if no language has it.",
+              "labels": [],
+              "source": {
+                "file": "src/librebots/kit/i18n.py",
+                "start": 60,
+                "end": 70
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional-only",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "locale",
+                  "kind": "positional-only",
+                  "annotation": "hikari.Locale | str",
+                  "default": null
+                },
+                {
+                  "name": "key",
+                  "kind": "positional-only",
+                  "annotation": "str",
+                  "default": null
+                },
+                {
+                  "name": "args",
+                  "kind": "variadic keyword",
+                  "annotation": "str | int | float",
+                  "default": "{}"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "localization_provider",
+              "path": "librebots.kit.i18n.Catalog.localization_provider",
+              "docstring": "Return `key` in every language that has it; pass this to lightbulb as `localization_provider`.",
+              "labels": [],
+              "source": {
+                "file": "src/librebots/kit/i18n.py",
+                "start": 72,
+                "end": 79
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "key",
+                  "kind": "positional or keyword",
+                  "annotation": "str",
+                  "default": null
+                }
+              ],
+              "returns": "Mapping[hikari.Locale, str]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "librebots.kit.language_setting",
+      "kind": "module",
+      "docstring": "`/settings language`: shows or changes the language the bot writes in on a server.\n\nA bot adds it to its own `/settings` group, which must be guild-only, with `settings.register(LanguageSetting)`. The\ngroup's `default_member_permissions` decide who may use it, as the command checks no permission itself. Needs\n`GuildLanguages`, `GuildReporter`, `BotInfo`, `hikari.GatewayBot` and a `Catalog` with kit's texts in lightbulb's\ndependency injection.",
+      "file": "src/librebots/kit/language_setting.py",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "LanguageSetting",
+          "path": "librebots.kit.language_setting.LanguageSetting",
+          "docstring": "Shows the server's language, or changes it to one the bot has texts in.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/language_setting.py",
+            "start": 42,
+            "end": 105
+          },
+          "bases": [
+            "lightbulb.SlashCommand"
+          ],
+          "keywords": {
+            "name": "'kit-cmd-language.name'",
+            "description": "'kit-cmd-language.description'",
+            "localize": "True"
+          },
+          "members": [
+            {
+              "kind": "attribute",
+              "name": "language",
+              "path": "librebots.kit.language_setting.LanguageSetting.language",
+              "docstring": null,
+              "labels": [
+                "class-attribute",
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/language_setting.py",
+                "start": 50,
+                "end": 56
+              },
+              "annotation": null,
+              "value": "lightbulb.string('kit-cmd-language-option.name', 'kit-cmd-language-option.description', localize=True, default=None, autocomplete=_offer_languages)"
+            },
+            {
+              "kind": "function",
+              "name": "show_or_change_language",
+              "path": "librebots.kit.language_setting.LanguageSetting.show_or_change_language",
+              "docstring": null,
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/language_setting.py",
+                "start": 58,
+                "end": 105
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "ctx",
+                  "kind": "positional or keyword",
+                  "annotation": "lightbulb.Context",
+                  "default": null
+                },
+                {
+                  "name": "languages",
+                  "kind": "positional or keyword",
+                  "annotation": "GuildLanguages",
+                  "default": "lightbulb.di.INJECTED"
+                },
+                {
+                  "name": "reporter",
+                  "kind": "positional or keyword",
+                  "annotation": "GuildReporter",
+                  "default": "lightbulb.di.INJECTED"
+                },
+                {
+                  "name": "catalog",
+                  "kind": "positional or keyword",
+                  "annotation": "Catalog",
+                  "default": "lightbulb.di.INJECTED"
+                },
+                {
+                  "name": "bot",
+                  "kind": "positional or keyword",
+                  "annotation": "BotInfo",
+                  "default": "lightbulb.di.INJECTED"
+                },
+                {
+                  "name": "app",
+                  "kind": "positional or keyword",
+                  "annotation": "hikari.GatewayBot",
+                  "default": "lightbulb.di.INJECTED"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "librebots.kit.languages",
+      "kind": "module",
+      "docstring": null,
+      "file": "src/librebots/kit/languages.py",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "GuildLanguages",
+          "path": "librebots.kit.languages.GuildLanguages",
+          "docstring": "Reads and changes each guild's language for the bot's public messages.\n\nCall `start` once the shards are up, for example with `bot.shards.keys()` and `bot.shard_count`, to keep languages\nbetween lookups, and `close` before closing the hub. While the hub's stream of changes for those shards is\nconnected, a guild's language is asked once and then kept current; while it is not, every lookup asks the hub. A\nlost stream is followed again after `retry_after` seconds. Every other call to the hub gives up after `timeout`\nseconds.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/languages.py",
+            "start": 23,
+            "end": 124
+          },
+          "bases": [],
+          "keywords": {},
+          "members": [
+            {
+              "kind": "function",
+              "name": "__init__",
+              "path": "librebots.kit.languages.GuildLanguages.__init__",
+              "docstring": null,
+              "labels": [],
+              "source": {
+                "file": "src/librebots/kit/languages.py",
+                "start": 33,
+                "end": 41
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "hub",
+                  "kind": "positional or keyword",
+                  "annotation": "Hub",
+                  "default": null
+                },
+                {
+                  "name": "timeout",
+                  "kind": "keyword-only",
+                  "annotation": "float",
+                  "default": "30"
+                },
+                {
+                  "name": "retry_after",
+                  "kind": "keyword-only",
+                  "annotation": "float",
+                  "default": "5"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "locale",
+              "path": "librebots.kit.languages.GuildLanguages.locale",
+              "docstring": "Return a guild's language, such as `de` or `en-US`; `en-US` for a guild the hub does not know.\n\nRaises `HubError` if the hub fails.",
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/languages.py",
+                "start": 43,
+                "end": 63
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "guild_id",
+                  "kind": "positional or keyword",
+                  "annotation": "int",
+                  "default": null
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "set_locale",
+              "path": "librebots.kit.languages.GuildLanguages.set_locale",
+              "docstring": "Change a guild's language.\n\nRaises `HubError`: a `HubRequestError` with reason `REASON_GUILD_NOT_REGISTERED` for a guild the hub does not\nknow, `REASON_INVALID_LOCALE` for a language it does not accept.",
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/languages.py",
+                "start": 65,
+                "end": 77
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "guild_id",
+                  "kind": "positional or keyword",
+                  "annotation": "int",
+                  "default": null
+                },
+                {
+                  "name": "locale",
+                  "kind": "positional or keyword",
+                  "annotation": "str",
+                  "default": null
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "start",
+              "path": "librebots.kit.languages.GuildLanguages.start",
+              "docstring": "Follow the hub's language changes for the guilds on these shards until `close`.\n\nRaises `RuntimeError` if it already runs.",
+              "labels": [],
+              "source": {
+                "file": "src/librebots/kit/languages.py",
+                "start": 79,
+                "end": 87
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "shard_ids",
+                  "kind": "positional or keyword",
+                  "annotation": "Collection[int]",
+                  "default": null
+                },
+                {
+                  "name": "shard_count",
+                  "kind": "positional or keyword",
+                  "annotation": "int",
+                  "default": null
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "close",
+              "path": "librebots.kit.languages.GuildLanguages.close",
+              "docstring": "Stop following the hub's changes; every lookup asks the hub again.",
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/languages.py",
+                "start": 89,
+                "end": 94
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "librebots.kit.mentions",
+      "kind": "module",
+      "docstring": null,
+      "file": "src/librebots/kit/mentions.py",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "CommandMentions",
+          "path": "librebots.kit.mentions.CommandMentions",
+          "docstring": "Turns slash command names into mentions such as `</privacy:123>`, which fill in the command when clicked.\n\n`load` looks up the ids of the application's global slash commands; the extension `librebots.kit.ext.mentions`\ncalls it once the bot has started and every ten minutes after. Until then, and for a name Discord does not list,\n`mention` names the command as plain text, such as `/privacy`.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/mentions.py",
+            "start": 8,
+            "end": 31
+          },
+          "bases": [],
+          "keywords": {},
+          "members": [
+            {
+              "kind": "function",
+              "name": "__init__",
+              "path": "librebots.kit.mentions.CommandMentions.__init__",
+              "docstring": null,
+              "labels": [],
+              "source": {
+                "file": "src/librebots/kit/mentions.py",
+                "start": 16,
+                "end": 19
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "rest",
+                  "kind": "positional or keyword",
+                  "annotation": "hikari.api.RESTClient",
+                  "default": null
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "load",
+              "path": "librebots.kit.mentions.CommandMentions.load",
+              "docstring": "Look up the command ids. Raises `hikari.HTTPError` when Discord cannot be asked; known ids stay.",
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/mentions.py",
+                "start": 21,
+                "end": 26
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "mention",
+              "path": "librebots.kit.mentions.CommandMentions.mention",
+              "docstring": "Mention `command`, a name such as `privacy` or `starboard setup`, or name it as `/command` without an id.",
+              "labels": [],
+              "source": {
+                "file": "src/librebots/kit/mentions.py",
+                "start": 28,
+                "end": 31
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "command",
+                  "kind": "positional or keyword",
+                  "annotation": "str",
+                  "default": null
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "librebots.kit.presence",
+      "kind": "module",
+      "docstring": null,
+      "file": "src/librebots/kit/presence.py",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "PresenceLine",
+          "path": "librebots.kit.presence.PresenceLine",
+          "docstring": "One line of the rotating status, such as \"Watching 1,234 starred messages\".\n\n`key` is a text in the bot's files, always read in English (`en-US`); Discord puts the activity in front of it.\n`figures` returns the text's arguments when the line comes up, or `None` to skip the line this round; an exception\ncounts as `None`. Raises `ValueError` for `STREAMING` and `CUSTOM`.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/presence.py",
+            "start": 20,
+            "end": 36
+          },
+          "bases": [
+            "msgspec.Struct"
+          ],
+          "keywords": {
+            "frozen": "True",
+            "kw_only": "True"
+          },
+          "members": [
+            {
+              "kind": "attribute",
+              "name": "activity",
+              "path": "librebots.kit.presence.PresenceLine.activity",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/presence.py",
+                "start": 28,
+                "end": 28
+              },
+              "annotation": "hikari.ActivityType",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "key",
+              "path": "librebots.kit.presence.PresenceLine.key",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/presence.py",
+                "start": 29,
+                "end": 29
+              },
+              "annotation": "str",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "figures",
+              "path": "librebots.kit.presence.PresenceLine.figures",
+              "docstring": null,
+              "labels": [
+                "class-attribute",
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/presence.py",
+                "start": 30,
+                "end": 30
+              },
+              "annotation": "Callable[[], Awaitable[Mapping[str, int | str] | None]] | None",
+              "value": "None"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "Presence",
+          "path": "librebots.kit.presence.Presence",
+          "docstring": "The bot's own lines of the rotating status, shown in order after kit's server count and version.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/presence.py",
+            "start": 39,
+            "end": 42
+          },
+          "bases": [
+            "msgspec.Struct"
+          ],
+          "keywords": {
+            "frozen": "True",
+            "kw_only": "True"
+          },
+          "members": [
+            {
+              "kind": "attribute",
+              "name": "lines",
+              "path": "librebots.kit.presence.Presence.lines",
+              "docstring": null,
+              "labels": [
+                "instance-attribute"
+              ],
+              "source": {
+                "file": "src/librebots/kit/presence.py",
+                "start": 42,
+                "end": 42
+              },
+              "annotation": "tuple[PresenceLine, ...]",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "librebots.kit.privacy",
+      "kind": "module",
+      "docstring": null,
+      "file": "src/librebots/kit/privacy.py",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "Privacy",
+          "path": "librebots.kit.privacy.Privacy",
+          "docstring": "Counts, exports and deletes what the bot stores in the hub about a person or a guild.\n\nDeleting a person's data runs in the background and survives a restart: the hub records the request first, then\n`on_user_deletion` removes what the bot keeps on Discord for that person, then the hub deletes the rest. A deletion\nthat fails stays pending, and `resume_deletions` starts it again. `on_user_deletion` can therefore run several\ntimes for one person, also after an earlier run removed some or all of it, and must succeed when nothing is left\nto remove. Every call to the hub gives up after `timeout` seconds.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/privacy.py",
+            "start": 25,
+            "end": 122
+          },
+          "bases": [],
+          "keywords": {},
+          "members": [
+            {
+              "kind": "function",
+              "name": "__init__",
+              "path": "librebots.kit.privacy.Privacy.__init__",
+              "docstring": null,
+              "labels": [],
+              "source": {
+                "file": "src/librebots/kit/privacy.py",
+                "start": 35,
+                "end": 45
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "hub",
+                  "kind": "positional or keyword",
+                  "annotation": "Hub",
+                  "default": null
+                },
+                {
+                  "name": "on_user_deletion",
+                  "kind": "keyword-only",
+                  "annotation": "Callable[[int], Awaitable[None]] | None",
+                  "default": "None"
+                },
+                {
+                  "name": "timeout",
+                  "kind": "keyword-only",
+                  "annotation": "float",
+                  "default": "30"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "count_user",
+              "path": "librebots.kit.privacy.Privacy.count_user",
+              "docstring": "Return what the bot stores about a person, counted by category. Raises `HubError` if the hub fails.",
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/privacy.py",
+                "start": 47,
+                "end": 51
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "user_id",
+                  "kind": "positional or keyword",
+                  "annotation": "int",
+                  "default": null
+                }
+              ],
+              "returns": "dict[str, int]"
+            },
+            {
+              "kind": "function",
+              "name": "export_user",
+              "path": "librebots.kit.privacy.Privacy.export_user",
+              "docstring": "Return everything the bot stores about a person as a JSON document. Raises `HubError` if the hub fails.",
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/privacy.py",
+                "start": 53,
+                "end": 57
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "user_id",
+                  "kind": "positional or keyword",
+                  "annotation": "int",
+                  "default": null
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "delete_user",
+              "path": "librebots.kit.privacy.Privacy.delete_user",
+              "docstring": "Record that a person's data is to be deleted and start deleting it in the background.\n\nReturns once the hub has recorded the request. Raises `HubError` if it cannot.",
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/privacy.py",
+                "start": 59,
+                "end": 66
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "user_id",
+                  "kind": "positional or keyword",
+                  "annotation": "int",
+                  "default": null
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "resume_deletions",
+              "path": "librebots.kit.privacy.Privacy.resume_deletions",
+              "docstring": "Start every pending deletion that is not running yet and return how many it started.\n\nRaises `HubError` if the hub fails.",
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/privacy.py",
+                "start": 68,
+                "end": 77
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                }
+              ],
+              "returns": "int"
+            },
+            {
+              "kind": "function",
+              "name": "wait_for_deletions",
+              "path": "librebots.kit.privacy.Privacy.wait_for_deletions",
+              "docstring": "Wait until every running deletion has finished or failed.",
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/privacy.py",
+                "start": 79,
+                "end": 82
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "count_guild",
+              "path": "librebots.kit.privacy.Privacy.count_guild",
+              "docstring": "Return what the bot stores about a guild, counted by category. Raises `HubError` if the hub fails.",
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/privacy.py",
+                "start": 84,
+                "end": 88
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "guild_id",
+                  "kind": "positional or keyword",
+                  "annotation": "int",
+                  "default": null
+                }
+              ],
+              "returns": "dict[str, int]"
+            },
+            {
+              "kind": "function",
+              "name": "delete_guild",
+              "path": "librebots.kit.privacy.Privacy.delete_guild",
+              "docstring": "Delete what the bot stores about a guild and return what was deleted. Raises `HubError` if the hub fails.",
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/privacy.py",
+                "start": 90,
+                "end": 94
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                },
+                {
+                  "name": "guild_id",
+                  "kind": "positional or keyword",
+                  "annotation": "int",
+                  "default": null
+                }
+              ],
+              "returns": "dict[str, int]"
+            },
+            {
+              "kind": "function",
+              "name": "close",
+              "path": "librebots.kit.privacy.Privacy.close",
+              "docstring": "Stop the running deletions; they stay pending in the hub.",
+              "labels": [
+                "async"
+              ],
+              "source": {
+                "file": "src/librebots/kit/privacy.py",
+                "start": 96,
+                "end": 101
+              },
+              "parameters": [
+                {
+                  "name": "self",
+                  "kind": "positional or keyword",
+                  "annotation": null,
+                  "default": null
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "librebots.kit.ext.errors",
+      "kind": "extension",
+      "docstring": "Answers a failed command or click that no handler of the bot took, and logs it.\n\nNeeds a `Catalog` with kit's texts (`kit.LOCALES`) and a risa client in lightbulb's dependency injection. Its handlers\nrun last, so a bot's own error handlers at the default priority come first.\n\nThe answer is visible to the caller only, except after a public defer: it then replaces the \"thinking\" message, and\nDiscord keeps that message's visibility.",
+      "file": "src/librebots/kit/ext/errors.py",
+      "symbols": [
+        {
+          "kind": "attribute",
+          "name": "loader",
+          "path": "librebots.kit.ext.errors.loader",
+          "docstring": null,
+          "labels": [
+            "module-attribute"
+          ],
+          "source": {
+            "file": "src/librebots/kit/ext/errors.py",
+            "start": 34,
+            "end": 34
+          },
+          "annotation": null,
+          "value": "lightbulb.Loader()"
+        }
+      ]
+    },
+    {
+      "path": "librebots.kit.ext.guilds",
+      "kind": "extension",
+      "docstring": "Reports joins and leaves to the hub, and syncs a shard's guilds when it opens a session and daily at 04:00 UTC.\n\nNeeds a `GuildReporter` in lightbulb's dependency injection.",
+      "file": "src/librebots/kit/ext/guilds.py",
+      "symbols": [
+        {
+          "kind": "attribute",
+          "name": "loader",
+          "path": "librebots.kit.ext.guilds.loader",
+          "docstring": null,
+          "labels": [
+            "module-attribute"
+          ],
+          "source": {
+            "file": "src/librebots/kit/ext/guilds.py",
+            "start": 21,
+            "end": 21
+          },
+          "annotation": null,
+          "value": "lightbulb.Loader()"
+        },
+        {
+          "kind": "function",
+          "name": "sync_own_shards",
+          "path": "librebots.kit.ext.guilds.sync_own_shards",
+          "docstring": "Sync the guilds of every shard this process runs, as the extension does daily at 04:00 UTC.\n\nTakes its arguments from lightbulb's dependency injection, so call it from a command, listener or task.",
+          "labels": [
+            "async"
+          ],
+          "source": {
+            "file": "src/librebots/kit/ext/guilds.py",
+            "start": 50,
+            "end": 60
+          },
+          "parameters": [
+            {
+              "name": "bot",
+              "kind": "positional or keyword",
+              "annotation": "hikari.GatewayBot",
+              "default": "lightbulb.di.INJECTED"
+            },
+            {
+              "name": "reporter",
+              "kind": "positional or keyword",
+              "annotation": "GuildReporter",
+              "default": "lightbulb.di.INJECTED"
+            },
+            {
+              "name": "rest",
+              "kind": "positional or keyword",
+              "annotation": "hikari.api.RESTClient",
+              "default": "lightbulb.di.INJECTED"
+            }
+          ],
+          "returns": "None"
+        }
+      ]
+    },
+    {
+      "path": "librebots.kit.ext.info",
+      "kind": "extension",
+      "docstring": "Adds `/info`: the bot's name, description and version, how many servers it serves, who runs it, and links.\n\nNeeds `BotInfo`, `Config`, `Hub`, `CommandMentions` and a `Catalog` with kit's texts and the bot's `bot-description` in\nlightbulb's dependency injection.",
+      "file": "src/librebots/kit/ext/info.py",
+      "symbols": [
+        {
+          "kind": "attribute",
+          "name": "loader",
+          "path": "librebots.kit.ext.info.loader",
+          "docstring": null,
+          "labels": [
+            "module-attribute"
+          ],
+          "source": {
+            "file": "src/librebots/kit/ext/info.py",
+            "start": 28,
+            "end": 28
+          },
+          "annotation": null,
+          "value": "lightbulb.Loader()"
+        }
+      ]
+    },
+    {
+      "path": "librebots.kit.ext.mentions",
+      "kind": "extension",
+      "docstring": "Loads the command ids for `CommandMentions` once the bot has started and every ten minutes after.\n\nA lookup that fails is tried again on the next run, and commands registered later are picked up. Needs\n`CommandMentions` in lightbulb's dependency injection.",
+      "file": "src/librebots/kit/ext/mentions.py",
+      "symbols": [
+        {
+          "kind": "attribute",
+          "name": "loader",
+          "path": "librebots.kit.ext.mentions.loader",
+          "docstring": null,
+          "labels": [
+            "module-attribute"
+          ],
+          "source": {
+            "file": "src/librebots/kit/ext/mentions.py",
+            "start": 20,
+            "end": 20
+          },
+          "annotation": null,
+          "value": "lightbulb.Loader()"
+        },
+        {
+          "kind": "function",
+          "name": "load_command_mentions",
+          "path": "librebots.kit.ext.mentions.load_command_mentions",
+          "docstring": "Load the command ids, as the extension does on start and every ten minutes.\n\nTakes its argument from lightbulb's dependency injection, so call it from a command, listener or task.",
+          "labels": [
+            "async"
+          ],
+          "source": {
+            "file": "src/librebots/kit/ext/mentions.py",
+            "start": 23,
+            "end": 32
+          },
+          "parameters": [
+            {
+              "name": "mentions",
+              "kind": "positional or keyword",
+              "annotation": "CommandMentions",
+              "default": "lightbulb.di.INJECTED"
+            }
+          ],
+          "returns": "None"
+        }
+      ]
+    },
+    {
+      "path": "librebots.kit.ext.presence",
+      "kind": "extension",
+      "docstring": "Shows a status that changes every minute: the bot's server count, its version and then the bot's own lines.\n\nNeeds `BotInfo`, `Hub`, `Presence` and a `Catalog` with kit's texts and the bot's line texts in lightbulb's dependency\ninjection. The status is the same in every server, so it is always the English (`en-US`) text.",
+      "file": "src/librebots/kit/ext/presence.py",
+      "symbols": [
+        {
+          "kind": "attribute",
+          "name": "loader",
+          "path": "librebots.kit.ext.presence.loader",
+          "docstring": null,
+          "labels": [
+            "module-attribute"
+          ],
+          "source": {
+            "file": "src/librebots/kit/ext/presence.py",
+            "start": 31,
+            "end": 31
+          },
+          "annotation": null,
+          "value": "lightbulb.Loader()"
+        },
+        {
+          "kind": "function",
+          "name": "rotate_presence",
+          "path": "librebots.kit.ext.presence.rotate_presence",
+          "docstring": "Show `lines` in turn on every shard, each for `interval` seconds, and start again after the last one.\n\nRuns until cancelled. A line whose figures are missing, fail or take longer than `figures_timeout` seconds is\nskipped at once; when a whole round is skipped, the next one starts after `interval` seconds. `sleep` waits the\nseconds it is given, `asyncio.sleep` unless a test stands in for it.",
+          "labels": [
+            "async"
+          ],
+          "source": {
+            "file": "src/librebots/kit/ext/presence.py",
+            "start": 35,
+            "end": 86
+          },
+          "parameters": [
+            {
+              "name": "bot",
+              "kind": "positional or keyword",
+              "annotation": "hikari.GatewayBot",
+              "default": null
+            },
+            {
+              "name": "catalog",
+              "kind": "positional or keyword",
+              "annotation": "Catalog",
+              "default": null
+            },
+            {
+              "name": "lines",
+              "kind": "positional or keyword",
+              "annotation": "Sequence[PresenceLine]",
+              "default": null
+            },
+            {
+              "name": "interval",
+              "kind": "keyword-only",
+              "annotation": "float",
+              "default": "60"
+            },
+            {
+              "name": "figures_timeout",
+              "kind": "keyword-only",
+              "annotation": "float",
+              "default": "10"
+            },
+            {
+              "name": "sleep",
+              "kind": "keyword-only",
+              "annotation": "Callable[[float], Awaitable[None]]",
+              "default": "asyncio.sleep"
+            }
+          ],
+          "returns": "None"
+        },
+        {
+          "kind": "function",
+          "name": "kit_lines",
+          "path": "librebots.kit.ext.presence.kit_lines",
+          "docstring": "Return the lines kit shows before the bot's own: the server count from the hub and the version.",
+          "labels": [],
+          "source": {
+            "file": "src/librebots/kit/ext/presence.py",
+            "start": 89,
+            "end": 110
+          },
+          "parameters": [
+            {
+              "name": "info",
+              "kind": "positional or keyword",
+              "annotation": "BotInfo",
+              "default": null
+            },
+            {
+              "name": "hub",
+              "kind": "positional or keyword",
+              "annotation": "Hub",
+              "default": null
+            }
+          ],
+          "returns": "tuple[PresenceLine, PresenceLine]"
+        }
+      ]
+    },
+    {
+      "path": "librebots.kit.ext.privacy",
+      "kind": "extension",
+      "docstring": "Adds `/privacy`: who runs the bot, what it stores about the caller, and export and deletion of that data.\n\nDeleting asks for the person's username, or for the server's name from the server owner, typed into a modal. Needs\n`Privacy`, `Config`, `BotInfo`, a risa client and a `Catalog` with kit's texts and the bot's `privacy-category-<name>`\ntexts in lightbulb's dependency injection.",
+      "file": "src/librebots/kit/ext/privacy.py",
+      "symbols": [
+        {
+          "kind": "attribute",
+          "name": "loader",
+          "path": "librebots.kit.ext.privacy.loader",
+          "docstring": null,
+          "labels": [
+            "module-attribute"
+          ],
+          "source": {
+            "file": "src/librebots/kit/ext/privacy.py",
+            "start": 33,
+            "end": 33
+          },
+          "annotation": null,
+          "value": "lightbulb.Loader()"
+        }
+      ]
+    }
+  ]
+}

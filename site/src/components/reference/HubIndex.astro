@@ -1,0 +1,130 @@
+---
+import { Code } from "@astrojs/starlight/components";
+import { localHref, sitePaths } from "../../config";
+import { HUB_ROOT, hubPages, hubTarget, pythonStub, type HubReference } from "../../lib/reference/hub";
+import { KIT, kitTarget } from "../../lib/reference/kit";
+import Heading from "./Heading.astro";
+
+interface Props {
+  reference: HubReference;
+}
+
+const { reference } = Astro.props;
+const locale = Astro.currentLocale;
+const pages = hubPages(reference);
+const kitHub = kitTarget(KIT, "Hub", locale);
+const kitConnect = kitTarget(KIT, "connect_hub", locale);
+const example = `import asyncio
+
+from librebots.hub import connect
+from librebots.hub.v1 import stats_pb2, stats_pb2_grpc
+
+
+async def main() -> None:
+    async with connect("localhost:50051", "dev-token", tls=False) as channel:
+        stats = await stats_pb2_grpc.StatsServiceStub(channel).GetStats(stats_pb2.GetStatsRequest())
+        print(stats.total.guild_count)
+
+
+asyncio.run(main())`;
+const names = (types: { name: string; fullName: string }[]) =>
+  types.map(({ name, fullName }) => ({ name, href: hubTarget(reference, fullName, locale) }));
+---
+
+<p class="lead">
+  The hub is a gRPC service that owns the Postgres database for a family of Discord bots. Bots do not talk to the
+  database; they call the hub.
+</p>
+
+<Heading level={2} id="authentication" label="Authentication">
+  Authentication
+</Heading>
+<p>
+  Every call carries the calling bot's token. The hub knows each bot by its name in <code>HUB_BOT_TOKENS</code> and
+  stores only the token's SHA-256 hash (see <a href={`${sitePaths(locale).selfHosting}configuration/`}>Configuration</a>
+  ). The services of <code>librebots.starboard.v1</code> answer only the bot named <code>starboard</code>; other bots
+  get <code>PERMISSION_DENIED</code>.
+</p>
+
+<Heading level={2} id="python-client" label="Python client">
+  Python client
+</Heading>
+<p>
+  <code>{reference.distribution}</code> holds a stub for every service. <code>connect</code> opens the channel; a bot
+  built on the kit gets it as{" "}
+  <a href={kitHub}>
+    <code>Hub.channel</code>
+  </a>{" "}
+  from{" "}
+  <a href={kitConnect}>
+    <code>connect_hub</code>
+  </a>
+  .
+</p>
+<Code code={`pip install ${reference.distribution}==${reference.version}`} lang="sh" />
+<Code code={example} lang="python" />
+<p>
+  <code>tls</code> has to be given. With <code>tls=True</code>, <code>root_certificates</code> takes the CA certificate
+  when the hub uses one of its own.
+</p>
+
+{reference.packages.map((pkg) => (
+  <>
+    <Heading level={2} id={pkg.name} label={pkg.name}>
+      {pkg.name}
+    </Heading>
+    <table class="lb-ref-table lb-ref-index">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>RPCs</th>
+        </tr>
+      </thead>
+      <tbody>
+        {pkg.services.map((service) => {
+          const page = pages.find((candidate) => candidate.service === service);
+          return (
+            <tr>
+              <td>
+                <a href={localHref(`${HUB_ROOT}${page?.path ?? ""}`, locale)}>
+                  <code>{service.name}</code>
+                </a>
+                <div class="lb-ref-stub">
+                  <code>{pythonStub(service)}</code>
+                </div>
+              </td>
+              <td>
+                {service.methods.map((method, index) => (
+                  <>
+                    {index > 0 && ", "}
+                    <a href={hubTarget(reference, `${service.fullName}.${method.name}`, locale)}>
+                      <code>{method.name}</code>
+                    </a>
+                  </>
+                ))}
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+    {[
+      { label: "Messages", types: names(pkg.messages) },
+      { label: "Enums", types: names(pkg.enums) },
+    ].map(({ label, types }) =>
+      types.length === 0 ? null : (
+        <p class="lb-ref-names">
+          <span class="lb-ref-label">{label}</span>
+          {types.map(({ name, href }, index) => (
+            <>
+              {index > 0 && ", "}
+              <a href={href}>
+                <code>{name}</code>
+              </a>
+            </>
+          ))}
+        </p>
+      ),
+    )}
+  </>
+))}

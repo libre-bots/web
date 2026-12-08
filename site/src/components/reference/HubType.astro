@@ -1,0 +1,21 @@
+---
+import { hubTarget, hubTypeName, type HubPackage, type HubReference } from "../../lib/reference/hub";
+
+interface Props {
+  reference: HubReference;
+  pkg: HubPackage;
+  type: string;
+}
+
+const { reference, pkg, type } = Astro.props;
+const href = hubTarget(reference, type, Astro.currentLocale);
+const name = hubTypeName(type, pkg);
+---
+
+{href === undefined ? (
+  <code>{name}</code>
+) : (
+  <a href={href}>
+    <code>{name}</code>
+  </a>
+)}

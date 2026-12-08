@@ -5,6 +5,9 @@ The website and the dashboard of Libre Bots, in one pnpm workspace:
 - `site/`: the website at `librebots.org`, built with Astro. It holds the home page, a page per bot and the
   documentation, which Starlight serves under `/docs`. English is at the root and German under `/de/`; a page without
   a German version shows the English one with a notice. Pages are prerendered, except the roadmap, which is rendered on each request; the Node adapter serves both.
+  The docs pages are MDX files in `site/src/content/docs/docs/`, split into topics (Getting started, one per bot, Self-hosting,
+  Reference) in `site/src/lib/docs/topics.ts`, which gives each topic its sidebar and the docs bar its tabs. A bot's pages, commands and settings are listed once in its module in
+  `site/src/lib/docs/`, such as `starboard.ts`, which its sidebar, its reference tables and their links read.
 - `dashboard/`: the dashboard, a SvelteKit app served by the Node adapter.
 - `ui/`: the Svelte components and the brand colours both use, as Tailwind theme tokens in `ui/src/theme.css`.
 
@@ -30,6 +33,14 @@ features:
 To change a status, edit the `status` of that feature and commit to `main`. `make test` checks the file against the
 schema in `site/src/lib/roadmap/schema.ts`; an invalid file on `main` is ignored by the live site, not shown.
 
+## The API reference
+
+The Reference topic of the docs is generated from code: the kit's pages from the released `librebots-kit` package,
+the hub's from the `.proto` files of its release tag. `reference/versions.toml` pins both versions. `make reference`
+reads them with Griffe and `protoc` and writes `site/src/lib/reference/kit.json` and `hub.json`, which are committed;
+the site's build only reads them. To move to a new release, change the version in `reference/versions.toml`, run
+`make reference` and commit both. CI runs `make reference` and fails when the committed files differ.
+
 ## Development
 
 You need [mise](https://mise.jdx.dev) and Docker.
@@ -41,9 +52,12 @@ pnpm install
 
 - `pnpm dev` in `site/` serves the site on http://localhost:4321
 - `pnpm dev` in `dashboard/` serves the dashboard on http://localhost:5173
-- `make lint`: Prettier, ESLint, `astro check`, `svelte-check` and actionlint
+- `make lint`: Prettier, ESLint, `astro check`, `svelte-check`, ruff for `reference/` and actionlint
 - `make test`: the Vitest tests of every package
 - `make build`: builds the site into `site/dist` and the dashboard into `dashboard/build`
+- `make links`: builds, serves the built site and fails on any internal link that does not resolve, apart from
+  the pages not built yet that `site/scripts/check-links.ts` names
+- `make reference`: regenerates the API reference data from the pinned versions (needs `uv`, which mise installs)
 
 Each app has an image, built from the repository root:
 

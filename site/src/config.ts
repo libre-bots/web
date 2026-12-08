@@ -5,8 +5,9 @@ export const GITHUB_URL = "https://github.com/libre-bots";
 /** The roadmap's data on `main`, read by the live site so a status change needs no release. */
 export const ROADMAP_URL = "https://raw.githubusercontent.com/libre-bots/web/main/roadmap/roadmap.yaml";
 
-// Placeholders until the community server and the public bot application exist.
-export const DISCORD_URL = "#";
+export const DISCORD_URL = "https://discord.librebots.org/";
+
+// Placeholder until the public bot application exists.
 export const ADD_TO_DISCORD_URL = "#";
 
 export const SERVER_COUNT_PLACEHOLDER = "[N]";
@@ -19,23 +20,26 @@ export interface Paths {
   home: string;
   roadmap: string;
   docs: string;
+  gettingStarted: string;
   selfHosting: string;
   kit: string;
   privacy: string;
   discord: string;
   github: string;
   bots: Record<BotSlug, string>;
+  botDocs: Partial<Record<BotSlug, string>>;
 }
 
 /** The links of the site, under `/de/` for German pages. */
 export function sitePaths(locale: string | undefined): Paths {
-  const prefix = locale === "de" ? "/de" : "";
+  const prefix = localePrefix(locale);
   return {
     home: `${prefix}/`,
     roadmap: `${prefix}/roadmap`,
     docs: `${prefix}/docs/`,
+    gettingStarted: `${prefix}/docs/getting-started/`,
     selfHosting: `${prefix}/docs/self-hosting/`,
-    kit: `${prefix}/docs/kit/`,
+    kit: `${prefix}/docs/reference/kit/`,
     privacy: `${prefix}/privacy`,
     discord: DISCORD_URL,
     github: GITHUB_URL,
@@ -48,5 +52,15 @@ export function sitePaths(locale: string | undefined): Paths {
       community: `${prefix}/community`,
       tools: `${prefix}/tools`,
     },
+    botDocs: { starboard: `${prefix}/docs/starboard/` },
   };
+}
+
+/** The link under `/de/` on German pages when it points into this site; links elsewhere stay as they are. */
+export function localHref(href: string, locale: string | undefined): string {
+  return href.startsWith("/") ? `${localePrefix(locale)}${href}` : href;
+}
+
+function localePrefix(locale: string | undefined): string {
+  return locale === "de" ? "/de" : "";
 }

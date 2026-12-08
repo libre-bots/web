@@ -1,0 +1,42 @@
+---
+title: Quickstart
+description: Pick a Libre Bot, add it to your server and set it up.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import AddToDiscord from "../../../../components/docs/AddToDiscord.astro";
+import BotCards from "../../../../components/docs/BotCards.astro";
+import { DISCORD_URL } from "../../../../config";
+
+<p class="lead">Free, open-source Discord bots, one job each. Three steps get one going on your server.</p>
+
+<Steps>
+
+1. ## Pick a bot
+
+   <BotCards />
+
+2. ## Add it
+
+   <AddToDiscord />
+
+   | Who                         | Where                       | Needs                                                                          |
+   | --------------------------- | --------------------------- | ------------------------------------------------------------------------------ |
+   | You, to add the bot         | The server                  | **Manage Server**                                                              |
+   | LibreStarboard              | The board channel           | View Channel, Send Messages, Read Message History, Add Reactions, Attach Files |
+   | LibreStarboard              | Channels where people react | View Channel, Read Message History                                             |
+   | Members who use `/settings` | The server                  | **Manage Server**, or a role allowed under Server Settings → Integrations      |
+
+   When a permission is missing, the bot says which one. A bot you run yourself also needs **Message Content Intent**,
+   switched on in the Discord developer portal.
+
+3. ## Set it up
+
+   Members with **Manage Server** set the bot up with `/settings`, as commands or in its settings panel.
+   [LibreStarboard's setup](/docs/starboard/#set-it-up-in-five-minutes) takes five minutes.
+
+</Steps>
+
+## Help
+
+Stuck? <a href={DISCORD_URL}>Ask on Discord</a>. Search (<kbd>⌘K</kbd> or <kbd>Ctrl K</kbd>) covers every page.

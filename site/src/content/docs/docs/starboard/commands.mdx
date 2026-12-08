@@ -1,0 +1,32 @@
+---
+title: Commands
+description: Every LibreStarboard command, its options and who may use it.
+---
+
+import CommandTable from "../../../../components/docs/CommandTable.astro";
+import OptionTable from "../../../../components/docs/OptionTable.astro";
+import { STARBOARD_DOCS } from "../../../../lib/docs/starboard";
+
+<p class="lead">Every command, what it does and who may use it.</p>
+
+The `/settings` commands work only in servers. Every answer is visible only to the member who used the command.
+
+<CommandTable docs={STARBOARD_DOCS} />
+
+## Options
+
+### `/settings board`
+
+<OptionTable docs={STARBOARD_DOCS} command="/settings board" />
+
+### `/settings counting`
+
+<OptionTable docs={STARBOARD_DOCS} command="/settings counting" />
+
+### `/settings emojis`
+
+<OptionTable docs={STARBOARD_DOCS} command="/settings emojis" />
+
+### `/settings language`
+
+<OptionTable docs={STARBOARD_DOCS} command="/settings language" />

@@ -13,7 +13,7 @@ const starboard = findBot("starboard");
 const paths = sitePaths(Astro.currentLocale);
 const links = {
   addToDiscord: ADD_TO_DISCORD_URL,
-  docs: `${paths.docs}starboard/`,
+  docs: paths.botDocs.starboard ?? paths.docs,
   github: botRepository(starboard.slug),
 };
 const footerLinks = [

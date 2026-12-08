@@ -1,0 +1,46 @@
+---
+import { botDocsPage, docsHref, type BotDocs } from "../../lib/docs/bot-docs";
+import { sitePaths } from "../../config";
+import DocsText from "./DocsText.astro";
+
+interface Props {
+  docs: BotDocs;
+}
+
+const { docs } = Astro.props;
+const root = sitePaths(Astro.locals.starlightRoute.locale).docs;
+---
+
+<table>
+  <thead>
+    <tr>
+      <th>Command</th>
+      <th>What it does</th>
+      <th>Who may use it</th>
+      <th>Explained in</th>
+    </tr>
+  </thead>
+  <tbody>
+    {docs.commands.map((command) => (
+      <tr>
+        <td>
+          <DocsText text={`\`${command.name}\``} />
+          {command.options.length > 0 && (
+            <span class="lb-options">
+              {command.options.map((option) => (
+                <code>{option.name}</code>
+              ))}
+            </span>
+          )}
+        </td>
+        <td>{command.does}</td>
+        <td>{command.who}</td>
+        <td>
+          <a href={docsHref(root, botDocsPage(docs, command.page), command.section)}>
+            {botDocsPage(docs, command.page).title}
+          </a>
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

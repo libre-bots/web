@@ -35,13 +35,7 @@
     >
       Meet the bots
     </button>
-    <button
-      type="button"
-      class="cursor-pointer rounded-menu border-2 border-ink px-4 py-2.5 text-ink"
-      onclick={(event) => desktop.openTerminal(event)}
-    >
-      docker compose up
-    </button>
+    <a class="rounded-menu border-2 border-ink px-4 py-2.5 text-ink no-underline" href={paths.docs}>Documentation</a>
     <span class="ml-1.5 flex gap-2.5 whitespace-nowrap">
       <a class="text-ink underline" href={paths.roadmap}>Roadmap</a>
       <a class="text-ink underline" href={paths.github}>GitHub</a>

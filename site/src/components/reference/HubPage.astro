@@ -1,0 +1,185 @@
+---
+import { Code } from "@astrojs/starlight/components";
+import {
+  hubSourceUrl,
+  pythonCall,
+  pythonSetup,
+  pythonStub,
+  serviceDefinition,
+  type HubPage,
+  type HubReference,
+} from "../../lib/reference/hub";
+import Comment from "./Comment.astro";
+import Heading from "./Heading.astro";
+import HubType from "./HubType.astro";
+
+interface Props {
+  reference: HubReference;
+  page: HubPage;
+}
+
+const { reference, page } = Astro.props;
+const { service, package: pkg } = page;
+const fileName = (file: string, line: number | null) => `${file.split("/").at(-1)}${line === null ? "" : `:${line}`}`;
+const streaming = (client: boolean, server: boolean) =>
+  client && server ? "bidirectional streaming" : client ? "client streaming" : server ? "server streaming" : null;
+---
+
+{service === null ? (
+  <p>
+    The messages and enums of <code>{pkg.name}</code> that no service's calls take or return.
+  </p>
+) : (
+  <>
+    <p class="lb-ref-meta">
+      <code>service {service.fullName}</code>
+      <a href={hubSourceUrl(reference, service.file, service.line)}>{fileName(service.file, service.line)}</a>
+    </p>
+    <Comment reference={reference} comment={service.comment} />
+    <Code code={serviceDefinition(service, pkg)} lang="proto" />
+    <p>
+      The Python client's stub is <code>{pythonStub(service)}</code>:
+    </p>
+    <Code code={pythonSetup(reference, service)} lang="python" />
+    <Heading level={2} id="rpcs" label="RPCs">
+      RPCs
+    </Heading>
+    {service.methods.map((method) => {
+      const kind = streaming(method.clientStreaming, method.serverStreaming);
+      const call = pythonCall(reference, method);
+      return (
+        <section class="lb-ref-symbol">
+          <Heading level={3} id={`${service.name}.${method.name}`} label={method.name}>
+            <span class="lb-ref-kind">rpc</span>
+            {method.name}
+          </Heading>
+          <p class="lb-ref-meta">
+            <a href={hubSourceUrl(reference, service.file, method.line)}>{fileName(service.file, method.line)}</a>
+          </p>
+          <Comment reference={reference} comment={method.comment} />
+          <dl class="lb-ref-io">
+            <dt>Request</dt>
+            <dd>
+              <HubType reference={reference} pkg={pkg} type={method.requestType} />
+              {method.clientStreaming && " (stream)"}
+            </dd>
+            <dt>Response</dt>
+            <dd>
+              <HubType reference={reference} pkg={pkg} type={method.responseType} />
+              {method.serverStreaming && " (stream)"}
+            </dd>
+            {kind !== null && (
+              <>
+                <dt>Kind</dt>
+                <dd>{kind}</dd>
+              </>
+            )}
+          </dl>
+          {call !== null && <Code code={call} lang="python" />}
+        </section>
+      );
+    })}
+  </>
+)}
+{page.messages.length > 0 && (
+  <Heading level={2} id="messages" label="Messages">
+    Messages
+  </Heading>
+)}
+{page.messages.map((message) => (
+  <section class="lb-ref-symbol">
+    <Heading level={3} id={message.name} label={message.name}>
+      <span class="lb-ref-kind">message</span>
+      {message.name}
+    </Heading>
+    <p class="lb-ref-meta">
+      <code>{message.fullName}</code>
+      <a href={hubSourceUrl(reference, message.file, message.line)}>{fileName(message.file, message.line)}</a>
+    </p>
+    <Comment reference={reference} comment={message.comment} />
+    {message.fields.length === 0 ? (
+      <p>No fields.</p>
+    ) : (
+      <table class="lb-ref-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Field</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {message.fields.map((field) => (
+            <tr>
+              <td class="lb-ref-number">{field.number}</td>
+              <td class="lb-ref-name">
+                <code>{field.name}</code>
+              </td>
+              <td class="lb-ref-type">
+                {field.label === "map" ? (
+                  <>
+                    <code>map&lt;</code>
+                    <HubType reference={reference} pkg={pkg} type={field.keyType ?? ""} />
+                    <code>, </code>
+                    <HubType reference={reference} pkg={pkg} type={field.type} />
+                    <code>&gt;</code>
+                  </>
+                ) : (
+                  <>
+                    {field.label !== null && <span class="lb-ref-tag">{field.label}</span>}
+                    {field.oneof !== undefined && <span class="lb-ref-tag">oneof {field.oneof}</span>}
+                    <HubType reference={reference} pkg={pkg} type={field.type} />
+                  </>
+                )}
+              </td>
+              <td>
+                <Comment reference={reference} comment={field.comment} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+  </section>
+))}
+{page.enums.length > 0 && (
+  <Heading level={2} id="enums" label="Enums">
+    Enums
+  </Heading>
+)}
+{page.enums.map((enumType) => (
+  <section class="lb-ref-symbol">
+    <Heading level={3} id={enumType.name} label={enumType.name}>
+      <span class="lb-ref-kind">enum</span>
+      {enumType.name}
+    </Heading>
+    <p class="lb-ref-meta">
+      <code>{enumType.fullName}</code>
+      <a href={hubSourceUrl(reference, enumType.file, enumType.line)}>{fileName(enumType.file, enumType.line)}</a>
+    </p>
+    <Comment reference={reference} comment={enumType.comment} />
+    <table class="lb-ref-table">
+      <thead>
+        <tr>
+          <th>Value</th>
+          <th>#</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        {enumType.values.map((value) => (
+          <tr id={value.name}>
+            <td class="lb-ref-name">
+              <code>{value.name}</code>
+            </td>
+            <td class="lb-ref-number">{value.number}</td>
+            <td>
+              <Comment reference={reference} comment={value.comment} />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+))}

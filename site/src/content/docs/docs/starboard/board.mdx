@@ -1,0 +1,46 @@
+---
+title: Board and channel
+description: Choose LibreStarboard's board channel, switch the board on or off, or reset it.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import OptionTable from "../../../../components/docs/OptionTable.astro";
+import SettingTable from "../../../../components/docs/SettingTable.astro";
+import { STARBOARD_DOCS } from "../../../../lib/docs/starboard";
+
+<p class="lead">Where starred messages are posted, and whether the board is on.</p>
+
+## How it works
+
+The board is one text or announcement channel. While the board is on, the bot counts reactions and posts the messages
+that reach the count there. While it is off, nothing is counted and the posts already on the board stay.
+
+- Before the board switches on, the bot checks its permissions in the channel and names any that are missing. Without
+  a channel, the board stays off.
+- Messages from age-restricted channels only go to an age-restricted board.
+- Deleting the board channel switches the board off and clears its channel until you choose a new one.
+
+## Change it
+
+```text title="Discord · message box"
+/settings board channel: #starboard active: True
+```
+
+<OptionTable docs={STARBOARD_DOCS} command="/settings board" />
+
+Without options, `/settings board` opens the panel's **Board** page: the channel, a menu to choose another one, and a
+switch for the board. If the bot misses permissions in the channel, the page lists them.
+
+<SettingTable docs={STARBOARD_DOCS} page="board" />
+
+## Switch off or start over
+
+To pause the board, switch it off with `/settings board active: False` or the switch on the **Board** page. Your
+settings stay.
+
+To start over, `/settings reset` switches the starboard off and deletes its settings: the board channel, the emojis and
+how many reactions a message needs. To confirm, you type the server's name.
+
+<Aside type="caution" title="No undo">
+  A reset can't be undone. Posts already on the board stay.
+</Aside>

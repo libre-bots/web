@@ -1,0 +1,30 @@
+---
+title: Several machines
+description: Run the hub and the bots on different machines, and split a bot into shards.
+---
+
+<p class="lead">Run the hub and the bots on different machines, and split a bot into shards.</p>
+
+## Reach the hub safely
+
+Every call to the hub carries the bot's token. When hub and bots run on different machines, protect that traffic in
+one of two ways:
+
+- **TLS.** Give the hub `HUB_TLS_CERT_FILE` and `HUB_TLS_KEY_FILE`, and set `HUB_TLS=true` for the bots. With a
+  certificate of your own CA, name it in the bots' `HUB_CA_FILE`.
+- **An encrypted overlay network.** Both machines must belong to the same Docker swarm. Containers started with Docker
+  Compose can only join the network if it is attachable:
+
+  ```sh
+  docker network create --driver overlay --opt encrypted --attachable <name>
+  ```
+
+## One hub per database
+
+Run one hub process per database. Bots learn of changed settings from the hub process they are connected to, and a
+second process would not pass them on.
+
+## Shards
+
+A bot can run its shards in several processes. Give each process `SHARD_IDS`, the shards it runs, and `SHARD_COUNT`,
+the number of shards in all. With both unset, one process runs all of them.

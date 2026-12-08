@@ -1,0 +1,37 @@
+---
+title: Counting
+description: How LibreStarboard counts reactions, and when a message comes to the board or leaves it.
+---
+
+import OptionTable from "../../../../components/docs/OptionTable.astro";
+import SettingTable from "../../../../components/docs/SettingTable.astro";
+import { STARBOARD_DOCS } from "../../../../lib/docs/starboard";
+
+<p class="lead">How many reactions bring a message to the board, and which ones count.</p>
+
+## How it works
+
+- The count is the [plus reactions minus the minus reactions](/docs/starboard/emojis/), each person once per emoji.
+- Reactions on the post count too, as if they were on the message.
+- Reactions from bots never count. The author's own reactions count only when **Count own reactions** is on.
+- When the count reaches **Reactions needed**, the bot posts the message. The post's count follows the reactions, and
+  the post leaves the board when the count falls to **Post removed at**.
+- With **Allow bot messages** off, messages from bots never come to the board.
+
+The bot counts about a second after the first new reaction, so a burst of reactions is counted once.
+
+## Change it
+
+```text title="Discord · message box"
+/settings counting required: 5 remove-at: 2
+```
+
+<OptionTable docs={STARBOARD_DOCS} command="/settings counting" />
+
+Without options, `/settings counting` opens the panel's **Counting** page. **Change numbers** opens a form for both
+numbers; leave **Post removed at** empty for one below the reactions needed. The switches set own reactions and bot
+messages.
+
+**Post removed at** has to be below **Reactions needed**, or the bot refuses the numbers.
+
+<SettingTable docs={STARBOARD_DOCS} page="counting" />

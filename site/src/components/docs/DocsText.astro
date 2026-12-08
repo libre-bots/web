@@ -1,0 +1,21 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const pieces = text.split("`").map((piece, index) => ({ piece, code: index % 2 === 1 }));
+---
+
+{pieces.map(({ piece, code }) =>
+  !code ? (
+    piece
+  ) : piece.startsWith("/") ? (
+    <code class="lb-command">
+      <span class="lb-slash">/</span>
+      {piece.slice(1)}
+    </code>
+  ) : (
+    <code>{piece}</code>
+  ),
+)}

@@ -1,0 +1,36 @@
+---
+title: Settings
+description: Every LibreStarboard setting, its values and its default.
+---
+
+import SettingTable from "../../../../components/docs/SettingTable.astro";
+import { STARBOARD_DOCS } from "../../../../lib/docs/starboard";
+
+<p class="lead">Every setting, its values and its default.</p>
+
+Members with **Manage Server** change the settings with `/settings` or in the settings panel, which
+`/settings overview` opens. Changes apply at once.
+
+## Board and channel
+
+<SettingTable docs={STARBOARD_DOCS} page="board" intro />
+
+## Counting
+
+<SettingTable docs={STARBOARD_DOCS} page="counting" intro />
+
+## Emojis
+
+<SettingTable docs={STARBOARD_DOCS} page="emojis" intro />
+
+## How posts look
+
+<SettingTable docs={STARBOARD_DOCS} page="posts" intro />
+
+## Edits and deletions
+
+<SettingTable docs={STARBOARD_DOCS} page="edits" intro />
+
+## Language
+
+<SettingTable docs={STARBOARD_DOCS} page="language" intro />

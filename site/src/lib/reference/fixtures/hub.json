@@ -1,0 +1,164 @@
+{
+  "distribution": "example-hub",
+  "summary": "An example client",
+  "version": "2.0.0",
+  "tag": "v2.0.0",
+  "repository": "https://github.com/example/hub",
+  "packages": [
+    {
+      "name": "example.core.v1",
+      "services": [
+        {
+          "name": "ItemService",
+          "fullName": "example.core.v1.ItemService",
+          "file": "proto/example/core/v1/items.proto",
+          "comment": null,
+          "line": 7,
+          "methods": [
+            {
+              "name": "GetItem",
+              "requestType": "example.core.v1.GetItemRequest",
+              "responseType": "example.core.v1.Item",
+              "clientStreaming": false,
+              "serverStreaming": false,
+              "comment": "NOT_FOUND with REASON_MISSING; see WatchItems and item_id.",
+              "line": 9
+            },
+            {
+              "name": "WatchItems",
+              "requestType": "example.core.v1.WatchItemsRequest",
+              "responseType": "example.core.v1.Item",
+              "clientStreaming": false,
+              "serverStreaming": true,
+              "comment": null,
+              "line": 10
+            }
+          ]
+        },
+        {
+          "name": "TagService",
+          "fullName": "example.core.v1.TagService",
+          "file": "proto/example/core/v1/tags.proto",
+          "comment": null,
+          "line": 5,
+          "methods": [
+            {
+              "name": "ListTags",
+              "requestType": "example.core.v1.ListTagsRequest",
+              "responseType": "example.core.v1.Item",
+              "clientStreaming": false,
+              "serverStreaming": false,
+              "comment": null,
+              "line": 6
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "name": "Item",
+          "fullName": "example.core.v1.Item",
+          "file": "proto/example/core/v1/items.proto",
+          "comment": null,
+          "line": 13,
+          "fields": [
+            { "name": "item_id", "number": 1, "type": "uint64", "label": null, "comment": null, "line": 14 },
+            { "name": "kind", "number": 2, "type": "example.core.v1.Kind", "label": null, "comment": null, "line": 15 },
+            {
+              "name": "labels",
+              "number": 3,
+              "type": "string",
+              "label": "map",
+              "keyType": "string",
+              "comment": null,
+              "line": 16
+            },
+            {
+              "name": "text",
+              "number": 4,
+              "type": "string",
+              "label": null,
+              "oneof": "body",
+              "comment": null,
+              "line": 17
+            },
+            {
+              "name": "at",
+              "number": 5,
+              "type": "google.protobuf.Timestamp",
+              "label": null,
+              "comment": null,
+              "line": 18
+            }
+          ]
+        },
+        {
+          "name": "GetItemRequest",
+          "fullName": "example.core.v1.GetItemRequest",
+          "file": "proto/example/core/v1/items.proto",
+          "comment": null,
+          "line": 20,
+          "fields": [{ "name": "item_id", "number": 1, "type": "uint64", "label": null, "comment": null, "line": 21 }]
+        },
+        {
+          "name": "WatchItemsRequest",
+          "fullName": "example.core.v1.WatchItemsRequest",
+          "file": "proto/example/core/v1/items.proto",
+          "comment": null,
+          "line": 23,
+          "fields": [
+            {
+              "name": "shards",
+              "number": 1,
+              "type": "example.shared.v1.Shards",
+              "label": null,
+              "comment": null,
+              "line": 24
+            }
+          ]
+        },
+        {
+          "name": "ListTagsRequest",
+          "fullName": "example.core.v1.ListTagsRequest",
+          "file": "proto/example/core/v1/tags.proto",
+          "comment": null,
+          "line": 9,
+          "fields": []
+        }
+      ],
+      "enums": [
+        {
+          "name": "Kind",
+          "fullName": "example.core.v1.Kind",
+          "file": "proto/example/core/v1/items.proto",
+          "comment": null,
+          "line": 26,
+          "values": [{ "name": "KIND_UNSPECIFIED", "number": 0, "comment": null, "line": 27 }]
+        },
+        {
+          "name": "Reason",
+          "fullName": "example.core.v1.Reason",
+          "file": "proto/example/core/v1/reasons.proto",
+          "comment": null,
+          "line": 3,
+          "values": [{ "name": "REASON_MISSING", "number": 1, "comment": null, "line": 4 }]
+        }
+      ]
+    },
+    {
+      "name": "example.shared.v1",
+      "services": [],
+      "messages": [
+        {
+          "name": "Shards",
+          "fullName": "example.shared.v1.Shards",
+          "file": "proto/example/shared/v1/shards.proto",
+          "comment": null,
+          "line": 3,
+          "fields": []
+        }
+      ],
+      "enums": []
+    }
+  ]
+}

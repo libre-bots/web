@@ -1,0 +1,91 @@
+---
+import LanguageSelect from "@astrojs/starlight/components/LanguageSelect.astro";
+import Search from "@astrojs/starlight/components/Search.astro";
+import { BOTS, MenuBar, TopicTabs } from "@librebots/ui";
+import "@librebots/ui/fonts";
+import { SERVER_COUNT_PLACEHOLDER, sitePaths } from "../../config";
+import { docsTabs } from "../../lib/docs/topics";
+
+const { locale } = Astro.locals.starlightRoute;
+const { pathname } = Astro.url;
+const paths = sitePaths(locale);
+const bots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
+const links = [
+  { label: "Roadmap", href: paths.roadmap },
+  { label: "Docs", href: paths.docs, current: true },
+  { label: "Discord", href: paths.discord },
+  { label: "GitHub", href: paths.github },
+];
+---
+
+<MenuBar client:load app="Docs" homeHref={paths.home} {bots} {links} servers={SERVER_COUNT_PLACEHOLDER} />
+<div class="bar">
+  <a class="home" href={paths.docs} aria-current={pathname === paths.docs ? "page" : undefined}>
+    ~/docs
+  </a>
+  <TopicTabs client:load label="Docs topics" place="bar" tabs={docsTabs(pathname, locale)} class="tabs" />
+  <Search />
+  <div class="language">
+    <LanguageSelect />
+  </div>
+</div>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 48px;
+    padding: 0 0.75rem;
+    border-bottom: 2px solid var(--color-night);
+    background-color: var(--color-sand);
+    background-image: repeating-linear-gradient(180deg, #1b1b1a1f 0 2px, transparent 2px 5px);
+    font: 600 12px var(--font-mono);
+  }
+
+  .home {
+    flex: none;
+    padding: 3px 8px;
+    border-radius: var(--radius-control);
+    background: var(--color-sand);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .home:hover {
+    background: var(--color-paper);
+  }
+
+  .home[aria-current="page"] {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .bar :global(.tabs) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .language {
+    flex: none;
+    display: flex;
+    padding: 0 6px;
+    border-radius: var(--radius-control);
+    background: var(--color-sand);
+  }
+
+  @media (max-width: 49.99rem) {
+    :global([data-has-sidebar]) .bar {
+      padding-inline-start: calc(0.75rem + var(--sl-menu-button-size) + 0.5rem);
+    }
+
+    .bar :global(.tabs),
+    .language {
+      display: none;
+    }
+
+    .home {
+      margin-inline-end: auto;
+    }
+  }
+</style>

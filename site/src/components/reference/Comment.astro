@@ -1,0 +1,18 @@
+---
+import { commentPieces, type HubReference } from "../../lib/reference/hub";
+import Pieces from "./Pieces.astro";
+
+interface Props {
+  reference: HubReference;
+  comment: string | null;
+}
+
+const { reference, comment } = Astro.props;
+const locale = Astro.currentLocale;
+---
+
+{comment?.split("\n\n").map((paragraph) => (
+  <p>
+    <Pieces pieces={commentPieces(reference, paragraph, locale)} />
+  </p>
+))}

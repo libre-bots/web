@@ -1,0 +1,46 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { HUB } from "../../lib/reference/hub";
+import { KIT } from "../../lib/reference/kit";
+import { referenceHeadings, type ReferencePage } from "../../lib/reference/pages";
+import HubIndex from "./HubIndex.astro";
+import HubPage from "./HubPage.astro";
+import KitIndex from "./KitIndex.astro";
+import KitModule from "./KitModule.astro";
+
+interface Props {
+  page: ReferencePage;
+  fallback: boolean;
+}
+
+const { page, fallback } = Astro.props;
+const kit = page.kind === "kit-index" || page.kind === "kit-module";
+const description = kit
+  ? `API reference of ${page.kind === "kit-module" ? page.module.path : KIT.package}, ${KIT.distribution} ${KIT.version}.`
+  : `gRPC reference of ${page.kind === "hub-page" ? page.title : "the hub"}, hub ${HUB.tag}.`;
+---
+
+<StarlightPage
+  frontmatter={{ title: page.title, description }}
+  headings={referenceHeadings(page)}
+  isFallback={fallback}
+>
+  <p class="lb-ref-version">
+    {kit ? (
+      <>
+        Built from <code>{KIT.distribution}</code> {KIT.version} on PyPI, source at{" "}
+        <a href={`${KIT.repository}/tree/${KIT.tag}`}>{KIT.tag}</a>.
+      </>
+    ) : (
+      <>
+        Built from the hub's <code>.proto</code> files at{" "}
+        <a href={`${HUB.repository}/tree/${HUB.tag}/proto`}>{HUB.tag}</a>; Python client <code>{HUB.distribution}</code>{" "}
+        {HUB.version}.
+      </>
+    )}
+  </p>
+  {page.kind === "kit-index" && <KitIndex reference={KIT} />}
+  {page.kind === "kit-module" && <KitModule reference={KIT} module={page.module} />}
+  {page.kind === "hub-index" && <HubIndex reference={HUB} />}
+  {page.kind === "hub-page" && <HubPage reference={HUB} page={page.page} />}
+</StarlightPage>

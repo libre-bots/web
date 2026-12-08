@@ -1,0 +1,23 @@
+---
+import { kitResolver, kitSourceUrl, type KitModule, type KitReference } from "../../lib/reference/kit";
+import { renderMarkdown } from "../../lib/reference/text";
+import KitSymbol from "./KitSymbol.astro";
+
+interface Props {
+  reference: KitReference;
+  module: KitModule;
+}
+
+const { reference, module } = Astro.props;
+---
+
+<p class="lb-ref-meta">
+  <code>import {module.path}</code>
+  <a href={kitSourceUrl(reference, { file: module.file, start: null, end: null })}>{module.file}</a>
+</p>
+{module.docstring !== null && (
+  <Fragment set:html={renderMarkdown(module.docstring, kitResolver(reference, module, Astro.currentLocale))} />
+)}
+{module.symbols.map((symbol) => (
+  <KitSymbol reference={reference} module={module} symbol={symbol} />
+))}
