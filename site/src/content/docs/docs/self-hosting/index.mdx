@@ -34,15 +34,17 @@ A Libre Bots setup has three parts:
 4. Give the bot its Discord token in `DISCORD_TOKEN`, the hub's address in `HUB_ADDRESS` and the hub token in
    `HUB_TOKEN`. Every variable is on [Configuration](/docs/self-hosting/configuration/).
 
-5. Run the bot's set-up step once, then start the bot:
+5. With the bot as the service `starboard` in your `compose.yaml`, run its set-up step once in the bot's container,
+   then start the bot:
 
    ```sh
-   python -m starboard.setup
-   python -m starboard
+   docker compose run --rm --entrypoint "python -m starboard.setup" starboard
+   docker compose up -d starboard
    ```
 
-   The set-up step registers the slash commands, uploads the bot's emojis and sets its avatar and banner. Run it
-   before the bot starts, since the bot reads its emojis when it starts.
+   The image starts the bot itself, so the set-up step needs its own entry point. The set-up step registers the slash
+   commands, uploads the bot's emojis and sets its avatar and banner. Run it before the bot starts, since the bot reads
+   its emojis when it starts.
 
 6. Invite the bot to your server with the permissions from
    [LibreStarboard's overview](/docs/starboard/#add-the-bot), and set it up there.
