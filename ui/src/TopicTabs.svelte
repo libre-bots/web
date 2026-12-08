@@ -31,6 +31,19 @@
   let open = $state<number | null>(null);
   let root = $state<HTMLElement>();
   let buttons = $state<HTMLButtonElement[]>([]);
+  let row = $state<HTMLUListElement>();
+
+  $effect(() => {
+    if (place !== "menu" || !row) return;
+    const scrolling = row;
+    // The row has no size until the mobile menu opens, so the current tab is scrolled into view then.
+    const observer = new ResizeObserver(() => {
+      const current = scrolling.querySelector<HTMLElement>('[aria-current="true"]');
+      if (current) scrolling.scrollLeft = current.offsetLeft + current.offsetWidth - scrolling.clientWidth;
+    });
+    observer.observe(scrolling);
+    return () => observer.disconnect();
+  });
 
   function closeOnEscape(event: KeyboardEvent) {
     if (event.key !== "Escape" || open === null) return;
@@ -45,29 +58,39 @@
   }
 
   const tabClass = (current: boolean | undefined) => [
-    "flex items-center gap-1.5 rounded-control px-2 py-[3px] whitespace-nowrap no-underline",
+    "flex h-[38px] items-center gap-2 rounded-control px-2.5 font-sans text-[18px] leading-none font-bold whitespace-nowrap no-underline",
     current
       ? "bg-ink text-paper"
-      : place === "bar"
-        ? "bg-sand text-ink hover:bg-paper"
-        : "bg-transparent text-ink hover:bg-sand aria-expanded:bg-sand",
+      : [
+          "text-ink hover:shadow-[inset_0_0_0_2px_var(--color-ink)] aria-expanded:shadow-[inset_0_0_0_2px_var(--color-ink)]",
+          place === "bar"
+            ? "bg-sand hover:bg-paper aria-expanded:bg-paper"
+            : "bg-transparent hover:bg-sand aria-expanded:bg-sand",
+        ],
   ];
 </script>
 
 <svelte:window onclick={closeOnOutsideClick} onkeydown={closeOnEscape} />
 
 {#snippet botMenu(bots: TopicMenu["bots"], position: string)}
-  <ul class={["m-0 list-none rounded-menu border-2 border-night bg-paper p-[5px] text-ink shadow-menu", position]}>
+  <ul
+    class={[
+      "m-0 list-none rounded-menu border-2 border-night bg-paper p-[5px] font-mono text-[13px] text-ink shadow-menu",
+      position,
+    ]}
+  >
     <BotMenuItems {bots} ariaCurrent="true" />
   </ul>
 {/snippet}
 
-<nav
-  bind:this={root}
-  aria-label={label}
-  class={["relative font-mono", place === "menu" && "text-[13px] font-semibold", className]}
->
-  <ul class={["m-0 flex list-none items-center gap-1 p-0", place === "menu" && "overflow-x-auto py-1"]}>
+<nav bind:this={root} aria-label={label} class={["relative", className]}>
+  <ul
+    bind:this={row}
+    class={[
+      "m-0 flex list-none items-center gap-1 p-0",
+      place === "menu" && "overflow-x-auto py-1 [scrollbar-width:none]",
+    ]}
+  >
     {#each tabs as tab, index (tab.label)}
       <li class={["m-0 flex-none", place === "bar" && "relative"]}>
         {#if "bots" in tab}
@@ -80,12 +103,18 @@
             onclick={() => (open = open === index ? null : index)}
           >
             {tab.label}
-            <svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true">
+            <svg
+              viewBox="0 0 10 10"
+              width="12"
+              height="12"
+              aria-hidden="true"
+              class={["transition-transform", open === index && "rotate-180"]}
+            >
               <path
                 d="M1.5 3.5L5 7L8.5 3.5"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="1.8"
+                stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               />

@@ -56,7 +56,7 @@
   --sl-color-red-low: #f8e0d8;
   --sl-color-red-high: var(--color-ink);
 
-  --sl-nav-height: 5.125rem;
+  --sl-nav-height: 5.625rem;
   --sl-sidebar-width: 17rem;
   --sl-content-width: 44rem;
   --sl-text-body: 1.0625rem;
@@ -94,7 +94,7 @@ body {
 }
 
 .sl-menu-button {
-  top: calc(38px + (44px - var(--sl-menu-button-size)) / 2);
+  top: calc(38px + (52px - var(--sl-menu-button-size)) / 2);
   inset-inline: 0.75rem auto;
   border: 2px solid var(--color-ink);
   border-radius: var(--radius-control);
@@ -124,18 +124,22 @@ site-search > button[data-open-modal]:hover {
   color: var(--color-ink);
 }
 
-@media (min-width: 50rem) {
+@media (min-width: 64rem) {
   site-search > button[data-open-modal] {
     width: clamp(150px, 17vw, 250px);
     padding-inline: 8px 3px;
   }
 }
 
-@media (max-width: 49.99rem) {
+@media (max-width: 63.99rem) {
   site-search > button[data-open-modal] {
     width: 34px;
     justify-content: center;
     font-size: 1rem;
+  }
+
+  site-search > button[data-open-modal] > :not(svg) {
+    display: none;
   }
 }
 
