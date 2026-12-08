@@ -1,0 +1,12 @@
+---
+import type { GetStaticPaths } from "astro";
+import ReferencePage from "../../../../components/reference/ReferencePage.astro";
+import { referencePages } from "../../../../lib/reference/pages";
+
+export const getStaticPaths = (() =>
+  referencePages().map((page) => ({ params: { path: page.path }, props: { page } }))) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+
+<ReferencePage page={page} fallback={true} />

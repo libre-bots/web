@@ -1,0 +1,155 @@
+{
+  "distribution": "example-kit",
+  "package": "example.kit",
+  "summary": "An example",
+  "version": "1.2.3",
+  "tag": "v1.2.3",
+  "repository": "https://github.com/example/kit",
+  "exports": ["Store", "StoreError", "open_store"],
+  "modules": [
+    {
+      "path": "example.kit.store",
+      "kind": "module",
+      "docstring": null,
+      "file": "src/example/kit/store.py",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "StoreError",
+          "path": "example.kit.store.StoreError",
+          "docstring": "The store failed.",
+          "labels": [],
+          "source": { "file": "src/example/kit/store.py", "start": 5, "end": 6 },
+          "bases": ["Exception"],
+          "keywords": {},
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "Store",
+          "path": "example.kit.store.Store",
+          "docstring": "Keeps values. `path` is where, such as `data.db`. Call `load` first.",
+          "labels": [],
+          "source": { "file": "src/example/kit/store.py", "start": 9, "end": 30 },
+          "bases": ["msgspec.Struct"],
+          "keywords": { "frozen": "True" },
+          "members": [
+            {
+              "kind": "attribute",
+              "name": "path",
+              "path": "example.kit.store.Store.path",
+              "docstring": null,
+              "labels": ["instance-attribute"],
+              "source": { "file": "src/example/kit/store.py", "start": 12, "end": 12 },
+              "annotation": "str",
+              "value": null
+            },
+            {
+              "kind": "attribute",
+              "name": "size",
+              "path": "example.kit.store.Store.size",
+              "docstring": null,
+              "labels": ["class-attribute", "instance-attribute"],
+              "source": { "file": "src/example/kit/store.py", "start": 13, "end": 13 },
+              "annotation": "int",
+              "value": "10"
+            },
+            {
+              "kind": "function",
+              "name": "load",
+              "path": "example.kit.store.Store.load",
+              "docstring": "Read the file. Raises `StoreError` if it is broken and `OSError` if it is gone.",
+              "labels": ["async", "classmethod"],
+              "source": { "file": "src/example/kit/store.py", "start": 15, "end": 20 },
+              "parameters": [
+                { "name": "cls", "kind": "positional or keyword", "annotation": null, "default": null },
+                { "name": "folders", "kind": "variadic positional", "annotation": "str", "default": "()" }
+              ],
+              "returns": "Self"
+            },
+            {
+              "kind": "function",
+              "name": "get",
+              "path": "example.kit.store.Store.get",
+              "docstring": "Return the value of `key`, see `load`. `key` is a name such as `a.b`.",
+              "labels": [],
+              "source": { "file": "src/example/kit/store.py", "start": 22, "end": 30 },
+              "parameters": [
+                { "name": "self", "kind": "positional-only", "annotation": null, "default": null },
+                { "name": "key", "kind": "positional-only", "annotation": "str", "default": null },
+                { "name": "fallback", "kind": "positional or keyword", "annotation": "int | None", "default": "None" }
+              ],
+              "returns": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "cached",
+              "path": "example.kit.store.Store.cached",
+              "docstring": null,
+              "labels": ["instance-attribute"],
+              "source": { "file": "src/example/kit/store.py", "start": 25, "end": 25 },
+              "annotation": "bool",
+              "value": "True"
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "open_store",
+          "path": "example.kit.store.open_store",
+          "docstring": "Open a `Store` and wait up to `timeout` seconds. `retries` counts the tries.",
+          "labels": ["async"],
+          "source": { "file": "src/example/kit/store.py", "start": 33, "end": 40 },
+          "parameters": [
+            { "name": "path", "kind": "positional or keyword", "annotation": "str", "default": null },
+            { "name": "timeout", "kind": "keyword-only", "annotation": "float", "default": "60" },
+            { "name": "retries", "kind": "keyword-only", "annotation": "int", "default": "3" },
+            {
+              "name": "on_error",
+              "kind": "keyword-only",
+              "annotation": "Callable[[StoreError], None] | None",
+              "default": "None"
+            }
+          ],
+          "returns": "Store"
+        }
+      ]
+    },
+    {
+      "path": "example.kit.ext.first",
+      "kind": "extension",
+      "docstring": "Adds the first thing. Needs a `Store`.",
+      "file": "src/example/kit/ext/first.py",
+      "symbols": [
+        {
+          "kind": "attribute",
+          "name": "loader",
+          "path": "example.kit.ext.first.loader",
+          "docstring": null,
+          "labels": ["module-attribute"],
+          "source": { "file": "src/example/kit/ext/first.py", "start": 3, "end": 3 },
+          "annotation": null,
+          "value": "lightbulb.Loader()"
+        }
+      ]
+    },
+    {
+      "path": "example.kit.ext.second",
+      "kind": "extension",
+      "docstring": null,
+      "file": "src/example/kit/ext/second.py",
+      "symbols": [
+        {
+          "kind": "attribute",
+          "name": "loader",
+          "path": "example.kit.ext.second.loader",
+          "docstring": null,
+          "labels": ["module-attribute"],
+          "source": { "file": "src/example/kit/ext/second.py", "start": 4, "end": 4 },
+          "annotation": null,
+          "value": "lightbulb.Loader()"
+        }
+      ]
+    }
+  ]
+}

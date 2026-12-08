@@ -381,3 +381,125 @@ starlight-tabs [role="tab"][aria-selected="true"] {
   margin-top: 0.375rem;
   font-size: 0.875rem;
 }
+
+.sl-markdown-content .lb-ref-version {
+  font: 400 13px var(--font-mono);
+  color: var(--color-stone);
+}
+
+h1#_top {
+  overflow-wrap: anywhere;
+}
+
+.sl-markdown-content .lb-ref-symbol .sl-heading-wrapper.level-h3 {
+  margin-top: 2.5rem;
+}
+
+.sl-markdown-content :is(h2, h3) .lb-ref-kind,
+.sl-markdown-content .lb-ref-owner {
+  font: 400 0.8125rem var(--font-mono);
+  color: var(--color-stone);
+}
+
+.sl-markdown-content :is(h2, h3) .lb-ref-kind {
+  margin-inline-end: 0.5rem;
+  letter-spacing: 0.04em;
+}
+
+.sl-markdown-content :is(h2, h3):has(.lb-ref-kind) {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.sl-markdown-content .lb-ref-owner {
+  font-size: inherit;
+}
+
+.sl-markdown-content .lb-ref-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.5rem;
+  font: 400 13px var(--font-mono);
+  color: var(--color-stone);
+}
+
+.sl-markdown-content .lb-ref-meta a {
+  color: var(--color-stone);
+}
+
+.sl-markdown-content .lb-ref-meta code {
+  overflow-wrap: anywhere;
+}
+
+.sl-markdown-content :is(.lb-ref-type, .lb-ref-stub) code {
+  overflow-wrap: anywhere;
+}
+
+.sl-markdown-content .lb-ref-name > code {
+  white-space: nowrap;
+}
+
+.sl-markdown-content .lb-ref-table td > p {
+  margin: 0;
+}
+
+.sl-markdown-content .lb-ref-table td > p + p {
+  margin-top: 0.5rem;
+}
+
+.sl-markdown-content .lb-ref-index td.lb-ref-kind,
+.sl-markdown-content .lb-ref-number {
+  font: 400 13px var(--font-mono);
+  color: var(--color-stone);
+  white-space: nowrap;
+}
+
+.sl-markdown-content .lb-ref-group td {
+  background: var(--lb-well);
+  font: 600 13px var(--font-mono);
+}
+
+.sl-markdown-content .lb-ref-stub {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+}
+
+.sl-markdown-content .lb-ref-tag {
+  display: inline-block;
+  margin-inline: 0.375rem;
+  padding: 0 6px;
+  border: 1px solid var(--color-dust);
+  border-radius: 99px;
+  font: 400 11.5px/18px var(--font-mono);
+  color: var(--color-stone);
+  white-space: nowrap;
+}
+
+.sl-markdown-content .lb-ref-tag:first-child {
+  margin-inline-start: 0;
+}
+
+.sl-markdown-content :is(.lb-ref-label, .lb-ref-io dt) {
+  margin-inline-end: 0.5rem;
+  font: 600 11.5px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sl-markdown-content .lb-ref-io {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+}
+
+.sl-markdown-content .lb-ref-io :is(dt, dd) {
+  margin: 0;
+}
+
+.sl-markdown-content .lb-ref-index :is(th, td):not(:where(.not-content *)) {
+  padding-block: 0.375rem;
+  font-size: 0.9375rem;
+}

@@ -1,0 +1,181 @@
+---
+import { Code } from "@astrojs/starlight/components";
+import {
+  attributeDefault,
+  callerParameters,
+  describedBy,
+  isConstructor,
+  kitAttributes,
+  kitImport,
+  kitKindLabel,
+  kitMethods,
+  kitResolver,
+  kitSignature,
+  kitSourceUrl,
+  kitSymbolId,
+  raisedExceptions,
+  type KitClass,
+  type KitModule,
+  type KitReference,
+  type KitSymbol,
+} from "../../lib/reference/kit";
+import { linkNames, renderMarkdown } from "../../lib/reference/text";
+import Heading from "./Heading.astro";
+import Pieces from "./Pieces.astro";
+
+interface Props {
+  reference: KitReference;
+  module: KitModule;
+  symbol: KitSymbol;
+  owner?: KitClass;
+}
+
+const { reference, module, symbol, owner } = Astro.props;
+const resolve = kitResolver(reference, module, symbol.kind === "class" ? symbol : owner);
+const id = kitSymbolId(symbol, owner);
+const constructor = symbol.kind === "class" ? symbol.members.find(isConstructor) : undefined;
+const callable = symbol.kind === "function" ? symbol : constructor;
+const parameters = callable === undefined ? [] : callerParameters(callable, symbol.kind === "class" ? symbol : owner);
+const attributes = symbol.kind === "class" ? kitAttributes(symbol) : [];
+const raised = raisedExceptions(symbol.docstring);
+const stars = { "variadic positional": "*", "variadic keyword": "**" } as Record<string, string>;
+const parameterRows = parameters.map((parameter) => ({
+  ...parameter,
+  stars: stars[parameter.kind] ?? "",
+  default: stars[parameter.kind] ? null : parameter.default,
+  description: describedBy(symbol.docstring, parameter.name),
+}));
+const attributeRows = attributes.map((attribute) => ({
+  ...attribute,
+  default: attributeDefault(attribute),
+  description: attribute.docstring ?? describedBy(symbol.docstring, attribute.name),
+}));
+const columns = (rows: { default: string | null; description: string | null }[]) => ({
+  default: rows.some((row) => row.default !== null),
+  description: rows.some((row) => row.description !== null),
+});
+const parameterColumns = columns(parameterRows);
+const attributeColumns = columns(attributeRows);
+const fileName = symbol.source.file.split("/").at(-1);
+---
+
+<section class="lb-ref-symbol">
+  <Heading level={owner === undefined ? 2 : 3} id={id} label={symbol.name}>
+    <span class="lb-ref-kind">{kitKindLabel(symbol)}</span>
+    {owner !== undefined && <span class="lb-ref-owner">{owner.name}.</span>}
+    {symbol.name}
+  </Heading>
+  <p class="lb-ref-meta">
+    {owner === undefined && <code>{kitImport(reference, module, symbol)}</code>}
+    <a href={kitSourceUrl(reference, symbol.source)}>
+      {fileName}
+      {symbol.source.start !== null && `:${symbol.source.start}`}
+    </a>
+  </p>
+  <Code code={kitSignature(symbol)} lang="python" wrap />
+  {symbol.docstring !== null && <Fragment set:html={renderMarkdown(symbol.docstring, resolve)} />}
+  {parameterRows.length > 0 && (
+    <table class="lb-ref-table">
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>Type</th>
+          {parameterColumns.default && <th>Default</th>}
+          {parameterColumns.description && <th>Description</th>}
+        </tr>
+      </thead>
+      <tbody>
+        {parameterRows.map((row) => (
+          <tr>
+            <td class="lb-ref-name">
+              <code>
+                {row.stars}
+                {row.name}
+              </code>
+            </td>
+            <td class="lb-ref-type">
+              {row.annotation !== null && (
+                <code>
+                  <Pieces pieces={linkNames(row.annotation, resolve)} />
+                </code>
+              )}
+            </td>
+            {parameterColumns.default && <td>{row.default !== null && <code>{row.default}</code>}</td>}
+            {parameterColumns.description && (
+              <td>{row.description !== null && <Fragment set:html={renderMarkdown(row.description, resolve)} />}</td>
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+  {symbol.kind === "function" && symbol.returns !== null && symbol.returns !== "None" && (
+    <p class="lb-ref-returns">
+      <span class="lb-ref-label">Returns</span>
+      <code>
+        <Pieces pieces={linkNames(symbol.returns, resolve)} />
+      </code>
+    </p>
+  )}
+  {raised.length > 0 && (
+    <table class="lb-ref-table">
+      <thead>
+        <tr>
+          <th>Raises</th>
+          <th>When</th>
+        </tr>
+      </thead>
+      <tbody>
+        {raised.map(({ name, when }) => (
+          <tr>
+            <td class="lb-ref-name">
+              <code>
+                <Pieces pieces={linkNames(name, resolve)} />
+              </code>
+            </td>
+            <td>
+              <Fragment set:html={renderMarkdown(when, resolve)} />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+  {attributeRows.length > 0 && (
+    <table class="lb-ref-table">
+      <thead>
+        <tr>
+          <th>Attribute</th>
+          <th>Type</th>
+          {attributeColumns.default && <th>Default</th>}
+          {attributeColumns.description && <th>Description</th>}
+        </tr>
+      </thead>
+      <tbody>
+        {attributeRows.map((row) => (
+          <tr>
+            <td class="lb-ref-name">
+              <code>{row.name}</code>
+              {row.labels.includes("property") && <span class="lb-ref-tag">property</span>}
+            </td>
+            <td class="lb-ref-type">
+              {row.annotation !== null && (
+                <code>
+                  <Pieces pieces={linkNames(row.annotation, resolve)} />
+                </code>
+              )}
+            </td>
+            {attributeColumns.default && <td>{row.default !== null && <code>{row.default}</code>}</td>}
+            {attributeColumns.description && (
+              <td>{row.description !== null && <Fragment set:html={renderMarkdown(row.description, resolve)} />}</td>
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+  {symbol.kind === "class" &&
+    kitMethods(symbol).map((method) => (
+      <Astro.self reference={reference} module={module} symbol={method} owner={symbol} />
+    ))}
+</section>

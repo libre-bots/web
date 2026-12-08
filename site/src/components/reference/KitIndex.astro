@@ -1,0 +1,112 @@
+---
+import { Code } from "@astrojs/starlight/components";
+import {
+  KIT_ROOT,
+  kitKindLabel,
+  kitModulePath,
+  kitResolver,
+  kitSymbolId,
+  type KitReference,
+} from "../../lib/reference/kit";
+import { firstSentence, renderMarkdown } from "../../lib/reference/text";
+import Heading from "./Heading.astro";
+
+interface Props {
+  reference: KitReference;
+}
+
+const { reference } = Astro.props;
+const modules = reference.modules.filter(({ kind }) => kind === "module");
+const extensions = reference.modules.filter(({ kind }) => kind === "extension");
+const href = (path: string) => `${KIT_ROOT}${path}`;
+---
+
+<p class="lead">{reference.summary}.</p>
+
+<Heading level={2} id="install" label="Install">
+  Install
+</Heading>
+<Code code={`pip install ${reference.distribution}==${reference.version}`} lang="sh" />
+
+<Heading level={2} id={reference.package} label={reference.package}>
+  {reference.package}
+</Heading>
+<p>
+  Everything <code>{reference.package}</code> exports, by the module that defines it.
+</p>
+<table class="lb-ref-table lb-ref-index">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Kind</th>
+      <th>Summary</th>
+    </tr>
+  </thead>
+  <tbody>
+    {modules.flatMap((module) => [
+      <tr class="lb-ref-group">
+        <td colspan="3">
+          <a href={href(kitModulePath(reference, module))}>{module.path}</a>
+        </td>
+      </tr>,
+      ...module.symbols.map((symbol) => {
+        const summary = firstSentence(symbol.docstring);
+        return (
+          <tr>
+            <td>
+              <a href={`${href(kitModulePath(reference, module))}#${kitSymbolId(symbol)}`}>
+                <code>{symbol.name}</code>
+              </a>
+            </td>
+            <td class="lb-ref-kind">{kitKindLabel(symbol)}</td>
+            <td>
+              {summary !== null && <Fragment set:html={renderMarkdown(summary, kitResolver(reference, module))} />}
+            </td>
+          </tr>
+        );
+      }),
+    ])}
+  </tbody>
+</table>
+
+<Heading level={2} id="extensions" label="Extensions">
+  Extensions
+</Heading>
+<p>
+  The kit's lightbulb extensions, each a module with a <code>loader</code>.
+</p>
+<table class="lb-ref-table lb-ref-index">
+  <thead>
+    <tr>
+      <th>Extension</th>
+      <th>Summary</th>
+      <th>Names</th>
+    </tr>
+  </thead>
+  <tbody>
+    {extensions.map((module) => {
+      const summary = firstSentence(module.docstring);
+      const page = href(kitModulePath(reference, module));
+      return (
+        <tr>
+          <td>
+            <a href={page}>
+              <code>{module.path}</code>
+            </a>
+          </td>
+          <td>{summary !== null && <Fragment set:html={renderMarkdown(summary, kitResolver(reference, module))} />}</td>
+          <td>
+            {module.symbols.map((symbol, index) => (
+              <>
+                {index > 0 && ", "}
+                <a href={`${page}#${kitSymbolId(symbol)}`}>
+                  <code>{symbol.name}</code>
+                </a>
+              </>
+            ))}
+          </td>
+        </tr>
+      );
+    })}
+  </tbody>
+</table>

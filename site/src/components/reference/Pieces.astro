@@ -1,0 +1,14 @@
+---
+import type { TextPiece } from "../../lib/reference/text";
+
+interface Props {
+  pieces: TextPiece[];
+}
+
+const { pieces } = Astro.props;
+---
+
+{pieces.map(({ text, code, href }) => {
+  const inner = code ? <code>{text}</code> : text;
+  return href === undefined ? inner : <a href={href}>{inner}</a>;
+})}

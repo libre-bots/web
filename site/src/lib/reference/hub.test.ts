@@ -1,0 +1,137 @@
+import { describe, expect, it } from "vitest";
+import fixture from "./fixtures/hub.json";
+import kitFixture from "./fixtures/kit.json";
+import {
+  commentPieces,
+  hubPages,
+  hubTarget,
+  hubTypeName,
+  pythonCall,
+  pythonModule,
+  pythonSetup,
+  pythonStub,
+  serviceDefinition,
+  type HubReference,
+} from "./hub";
+import type { KitReference } from "./kit";
+import { referenceHeadings, referencePages, referenceSidebar } from "./pages";
+
+const hub = fixture as HubReference;
+const core = hub.packages[0] as HubReference["packages"][number];
+const [items, tags] = core.services as [(typeof core.services)[number], (typeof core.services)[number]];
+const [getItem, watchItems] = items.methods as [(typeof items.methods)[number], (typeof items.methods)[number]];
+
+describe("pages", () => {
+  it("puts each type on the page of the first service that reaches it, and the rest on a types page", () => {
+    expect(
+      hubPages(hub).map(({ path, messages, enums }) => ({
+        path,
+        types: [...messages, ...enums].map(({ name }) => name),
+      })),
+    ).toEqual([
+      { path: "core-v1/item-service/", types: ["Item", "GetItemRequest", "WatchItemsRequest", "Kind"] },
+      { path: "core-v1/tag-service/", types: ["ListTagsRequest"] },
+      { path: "core-v1/types/", types: ["Reason"] },
+      { path: "shared-v1/types/", types: ["Shards"] },
+    ]);
+  });
+
+  it("lists every reference page with its headings and the sidebar", () => {
+    const pages = referencePages(kitFixture as KitReference, hub);
+    expect(pages.map(({ path }) => path)).toEqual([
+      "kit",
+      "kit/store",
+      "kit/ext/first",
+      "kit/ext/second",
+      "hub",
+      "hub/core-v1/item-service",
+      "hub/core-v1/tag-service",
+      "hub/core-v1/types",
+      "hub/shared-v1/types",
+    ]);
+    const service = pages.find(({ path }) => path === "hub/core-v1/item-service");
+    expect(service && referenceHeadings(service).map(({ slug }) => slug)).toEqual([
+      "rpcs",
+      "ItemService.GetItem",
+      "ItemService.WatchItems",
+      "messages",
+      "Item",
+      "GetItemRequest",
+      "WatchItemsRequest",
+      "enums",
+      "Kind",
+    ]);
+    const module = pages.find(({ path }) => path === "kit/store");
+    expect(module && referenceHeadings(module).map(({ slug }) => slug)).toEqual([
+      "StoreError",
+      "Store",
+      "Store.load",
+      "Store.get",
+      "open_store",
+    ]);
+    expect(JSON.stringify(referenceSidebar(kitFixture as KitReference, hub))).toContain(
+      '{"label":"Other types","link":"/docs/reference/hub/core-v1/types/"}',
+    );
+  });
+});
+
+describe("links", () => {
+  it("links types, calls and enum values by full or short name, and well-known types to protobuf.dev", () => {
+    expect(hubTarget(hub, "example.core.v1.Kind")).toBe("/docs/reference/hub/core-v1/item-service/#Kind");
+    expect(hubTarget(hub, "WatchItems")).toBe("/docs/reference/hub/core-v1/item-service/#ItemService.WatchItems");
+    expect(hubTarget(hub, "REASON_MISSING")).toBe("/docs/reference/hub/core-v1/types/#REASON_MISSING");
+    expect(hubTarget(hub, "google.protobuf.FieldMask")).toBe(
+      "https://protobuf.dev/reference/protobuf/google.protobuf/#field-mask",
+    );
+    expect(hubTarget(hub, "Unknown")).toBeUndefined();
+  });
+
+  it("shows names written as code in a comment as code, linked when known", () => {
+    expect(commentPieces(hub, getItem.comment ?? "")).toEqual([
+      { text: "NOT_FOUND", code: true },
+      { text: " with " },
+      { text: "REASON_MISSING", code: true, href: "/docs/reference/hub/core-v1/types/#REASON_MISSING" },
+      { text: "; see " },
+      { text: "WatchItems", code: true, href: "/docs/reference/hub/core-v1/item-service/#ItemService.WatchItems" },
+      { text: " and " },
+      { text: "item_id", code: true },
+      { text: "." },
+    ]);
+  });
+
+  it("writes types short inside their package and in full outside", () => {
+    expect(hubTypeName("example.core.v1.Item", core)).toBe("Item");
+    expect(hubTypeName("example.shared.v1.Shards", core)).toBe("example.shared.v1.Shards");
+  });
+});
+
+describe("Python client", () => {
+  it("derives the stub and its modules from the proto file", () => {
+    expect(pythonModule(items.file, "_pb2")).toBe("example.core.v1.items_pb2");
+    expect(pythonStub(tags)).toBe("example.core.v1.tags_pb2_grpc.TagServiceStub");
+    expect(pythonSetup(hub, items)).toBe(
+      "from example.core.v1 import items_pb2, items_pb2_grpc\n\nstub = items_pb2_grpc.ItemServiceStub(channel)",
+    );
+  });
+
+  it("awaits a unary call and iterates a stream", () => {
+    expect(pythonCall(hub, getItem)).toBe("response = await stub.GetItem(items_pb2.GetItemRequest(...))");
+    expect(pythonCall(hub, watchItems)).toBe(
+      "async for response in stub.WatchItems(items_pb2.WatchItemsRequest(...)):\n    ...",
+    );
+    expect(pythonCall(hub, tags.methods[0] as typeof getItem)).toBe(
+      "response = await stub.ListTags(tags_pb2.ListTagsRequest())",
+    );
+  });
+
+  it("declares the service as its proto file does", () => {
+    expect(serviceDefinition(items, core)).toBe(
+      [
+        "service ItemService {",
+        "  rpc GetItem(GetItemRequest) returns (Item);",
+        "  rpc WatchItems(WatchItemsRequest) returns (stream Item);",
+        "}",
+      ].join("\n"),
+    );
+  });
+});

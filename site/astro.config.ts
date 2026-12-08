@@ -10,6 +10,7 @@ import { GENERAL_PAGES, botDocsPage, docsSlug, type BotDocs, type DocsPage } fro
 import { CODE_THEME } from "./src/lib/docs/code-theme";
 import { slashCommands } from "./src/lib/docs/slash-commands";
 import { STARBOARD_DOCS } from "./src/lib/docs/starboard";
+import { referenceSidebar } from "./src/lib/reference/pages";
 
 const item = (page: DocsPage) => ({ label: page.title, slug: docsSlug(page) });
 
@@ -111,10 +112,7 @@ export default defineConfig({
           {
             label: "Reference",
             link: "/docs/reference/kit/",
-            items: [
-              { label: "Kit", slug: "docs/reference/kit", badge: { text: "Python", class: "lb-badge-hint" } },
-              { label: "Hub", slug: "docs/reference/hub", badge: { text: "gRPC", class: "lb-badge-hint" } },
-            ],
+            items: referenceSidebar(),
           },
         ]),
       ],
