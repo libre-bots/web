@@ -1,0 +1,19 @@
+---
+import { botDocsPage, docsHref, type BotDocs } from "../../lib/docs/bot-docs";
+import { sitePaths } from "../../config";
+
+interface Props {
+  docs: BotDocs;
+}
+
+const { docs } = Astro.props;
+const root = sitePaths(Astro.locals.starlightRoute.locale).docs;
+---
+
+<ul>
+  {docs.wishes.map(({ text, page, section }) => (
+    <li>
+      I want to <a href={docsHref(root, botDocsPage(docs, page), section)}>{text}</a>
+    </li>
+  ))}
+</ul>

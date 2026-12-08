@@ -8,7 +8,8 @@ description: What to check when LibreStarboard does not do what you expect.
 ## Nothing reaches the board
 
 - `/settings board` shows whether the board is on and names the permissions the bot is missing in the board channel.
-- In the channels where people react, the bot needs View Channel and Read Message History.
+- In the channels where people react, the bot needs View Channel and Read Message History; see
+  [the permissions](/docs/starboard/#add-the-bot).
 - People have to react with an emoji from plus. Bots never count, and the author's own reactions only count when
   **Count own reactions** is on.
 - Messages from bots only come to the board when **Allow bot messages** is on.
@@ -29,7 +30,7 @@ description: What to check when LibreStarboard does not do what you expect.
 ## A post came back or stays away
 
 What happens when someone deletes a post by hand depends on **When a post is deleted** in `/settings behaviour`:
-nothing, post again, freeze or trash. See [Settings](/docs/starboard/settings/#behaviour).
+nothing, post again, freeze or trash. See [Edits and deletions](/docs/starboard/edits-and-deletions/).
 
 ## The reset was not confirmed
 

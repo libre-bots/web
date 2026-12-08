@@ -1,0 +1,55 @@
+---
+import { botDocsPage, docsHref, type BotDocs } from "../../lib/docs/bot-docs";
+import { sitePaths } from "../../config";
+import DocsText from "./DocsText.astro";
+
+interface Props {
+  docs: BotDocs;
+  page: string;
+  /** Leads the table with the command that changes these settings and the page that explains them. */
+  intro?: boolean;
+}
+
+const { docs, page, intro = false } = Astro.props;
+const settings = docs.settings.filter((setting) => setting.page === page);
+const command = settings[0]?.command;
+if (command === undefined) throw new Error(`${docs.bot} has no settings on ${page}`);
+const guide = botDocsPage(docs, page);
+const root = sitePaths(Astro.locals.starlightRoute.locale).docs;
+---
+
+{intro && (
+  <p>
+    Changed with <DocsText text={`\`${command}\``} /> or in the settings panel. Explained in{" "}
+    <a href={docsHref(root, guide)}>{guide.title}</a>.
+  </p>
+)}
+<table>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Values</th>
+      <th>Default</th>
+      <th>What it changes</th>
+    </tr>
+  </thead>
+  <tbody>
+    {settings.map((setting) => (
+      <tr>
+        <td>
+          <b>{setting.name}</b>
+          {setting.option && (
+            <span class="lb-options">
+              <code>{setting.option}</code>
+            </span>
+          )}
+        </td>
+        <td>{setting.values}</td>
+        <td>{setting.default ?? "–"}</td>
+        <td>
+          <DocsText text={setting.changes} />
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

@@ -1,94 +1,36 @@
 ---
 title: Settings
-description: Every LibreStarboard setting and what it changes.
+description: Every LibreStarboard setting, its values and its default.
 ---
 
-<p class="lead">Every setting of the starboard and what it changes.</p>
+import SettingTable from "../../../../components/docs/SettingTable.astro";
+import { STARBOARD_DOCS } from "../../../../lib/docs/starboard";
 
-Members who may manage the server change the settings with `/settings`. `/settings overview` opens the settings
-panel: an overview of every area, and a page per area with menus and buttons. Only the member who used the command
-sees the panel, and changes apply at once.
+<p class="lead">Every setting, its values and its default.</p>
 
-## Board
+Members with **Manage Server** change the settings with `/settings` or in the settings panel, which
+`/settings overview` opens. Changes apply at once.
 
-`/settings board`: where starred messages are posted, and whether the board is on.
+## Board and channel
 
-| Setting | What it changes                                                                 |
-| ------- | ------------------------------------------------------------------------------- |
-| Channel | The channel the starred messages are posted in: a text or announcement channel. |
-| Status  | Whether messages are posted to the board.                                       |
-
-The board needs a channel before it can switch on, and the bot checks its permissions there first. Deleting the board
-channel switches the board off and clears its channel until a new one is chosen.
+<SettingTable docs={STARBOARD_DOCS} page="board" intro />
 
 ## Counting
 
-`/settings counting`: how many reactions bring a message to the board, and which ones count.
-
-| Setting             | What it changes                                                                                              |
-| ------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Reactions needed    | How many reactions bring a message to the board, 1 to 1000.                                                  |
-| Post removed at     | At how many reactions a post leaves the board again, 0 to 999. Below the reactions needed; unset, one below. |
-| Count own reactions | Whether the author's own reactions count.                                                                    |
-| Allow bot messages  | Whether messages from bots can come to the board.                                                            |
+<SettingTable docs={STARBOARD_DOCS} page="counting" intro />
 
 ## Emojis
 
-`/settings emojis`: the reactions that count for or against a message.
+<SettingTable docs={STARBOARD_DOCS} page="emojis" intro />
 
-| Setting | What it changes                  |
-| ------- | -------------------------------- |
-| Plus    | Emojis that count for a message. |
-| Minus   | Emojis that count against it.    |
+## How posts look
 
-Use standard emojis or the server's own; single letters such as `:regional_indicator_a:` count too. Plus needs at least one emoji, each
-emoji goes in once, and the board takes at most 10, plus and minus together.
+<SettingTable docs={STARBOARD_DOCS} page="posts" intro />
 
-## Behaviour
+## Edits and deletions
 
-`/settings behaviour`: how posts follow their messages, and how the bot reacts to them.
-
-| Setting                | What it changes                                                        |
-| ---------------------- | ---------------------------------------------------------------------- |
-| Follow edits           | When someone edits a starred message, the bot edits its post to match. |
-| Follow deletions       | When someone deletes a starred message, the bot deletes its post too.  |
-| When a post is deleted | What happens when someone deletes a post on the board by hand.         |
-| Reactions on posts     | Which emojis the bot reacts with on a new post.                        |
-
-When someone deletes a post by hand:
-
-| Choice     | What happens                                                        |
-| ---------- | ------------------------------------------------------------------- |
-| Nothing    | The next reaction can post the message again.                       |
-| Post again | The bot posts the message again right away.                         |
-| Freeze     | The message stops counting and stays off the board.                 |
-| Trash      | The message stops counting and is marked as removed by a moderator. |
-
-Reactions on posts: none, the first plus emoji, or the first plus and the first minus emoji.
-
-## Post
-
-`/settings post`: how a post looks.
-
-| Setting             | What it changes                                                                                                |
-| ------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Author's name       | The nickname on this server, the display name or the username.                                                 |
-| Mention the author  | The post mentions the author without a ping instead of naming them.                                            |
-| Avatar              | The post shows the author's avatar beside their name.                                                          |
-| Replied-to message  | The post of a reply shows a snippet of the message it answers.                                                 |
-| Link to the message | A "Jump to message" button, a "Jump to message" link beside the count, or the message's link beside the count. |
-| Links as text       | The post leaves out link previews and keeps the links in its text.                                             |
-| Text length         | Longer text is cut at this many characters, 1 to 4000.                                                         |
-| Images              | At most this many images, videos and stickers, 0 to 10.                                                        |
-| Embeds              | At most this many link previews and embeds, 0 to 10.                                                           |
+<SettingTable docs={STARBOARD_DOCS} page="edits" intro />
 
 ## Language
 
-`/settings language`: the language the bot uses for messages everyone on the server can see, posts included. Without
-options, it shows the current language. The settings panel stays in your own Discord language.
-
-## Reset
-
-`/settings reset` switches the starboard off and deletes its settings: the board channel, the emojis and how many
-reactions a message needs. It can't be undone; posts already on the board stay. To confirm, you type the server's
-name.
+<SettingTable docs={STARBOARD_DOCS} page="language" intro />

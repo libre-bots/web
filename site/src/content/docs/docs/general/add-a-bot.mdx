@@ -1,0 +1,33 @@
+---
+title: Add a bot
+description: Invite a Libre Bot to your server.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+<p class="lead">Invite a bot to your server and let it in with the permissions it asks for.</p>
+
+<Aside title="Not open yet">
+  The hosted bots are not open yet, so there is no invite link to use. To run your own, follow the [self-hosting
+  guide](/docs/self-hosting/).
+</Aside>
+
+## Invite it
+
+To add a bot, you need **Manage Server** on that server. Discord asks you to pick the server and shows the permissions
+the bot asks for. Keep them: each bot asks only for what it uses, and its overview lists them, such as
+[LibreStarboard's](/docs/starboard/#add-the-bot).
+
+## Your own bot
+
+A bot you run yourself has its own application in the Discord developer portal. Switch on **Message Content Intent**
+for it there, or Discord refuses its connection. Then invite it with the permissions from its overview. The
+[self-hosting guide](/docs/self-hosting/) has every step.
+
+## Once it is in
+
+- The bot writes in the server's language in Discord, or in English if it doesn't have that one. See
+  [Languages](/docs/general/languages/).
+- Members who may manage the server set it up with `/settings`.
+- Removing the bot from the server stops it. The data it kept about the server is deleted 30 days later; see
+  [/privacy](/docs/general/privacy/).

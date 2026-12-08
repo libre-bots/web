@@ -1,0 +1,41 @@
+---
+title: Getting started
+description: What the Libre Bots are, and how to get one going on your server.
+---
+
+import { Aside, LinkCard, Steps } from "@astrojs/starlight/components";
+
+<p class="lead">Free, open-source Discord bots, one job each. Here is how to get one going.</p>
+
+LibreStarboard is the first bot and is in development. The other bots are planned; the [roadmap](/roadmap) shows how
+far each one got.
+
+<Aside title="Not open yet">
+  The hosted bots are not open yet. To run your own, follow the [self-hosting guide](/docs/self-hosting/).
+</Aside>
+
+<Steps>
+
+1. [Add the bot](/docs/general/add-a-bot/) to your server.
+
+2. Give it the [permissions](/docs/general/permissions/) it needs in the channels it works in.
+
+3. Set it up with `/settings`. Each bot's overview walks you through it in a few minutes.
+
+</Steps>
+
+<LinkCard
+  title="LibreStarboard"
+  description="Puts the messages your members like most on a board of their own."
+  href="/docs/starboard/"
+/>
+
+## Every bot has
+
+| Command     | What it does                                                        |
+| ----------- | ------------------------------------------------------------------- |
+| `/settings` | Changes how the bot works on the server, for members who manage it. |
+| `/info`     | Shows who runs the bot and links to its code and privacy policy.    |
+| `/privacy`  | Shows, exports or deletes what the bot stores about you.            |
+
+Each bot writes in the server's [language](/docs/general/languages/), which `/settings language` changes.

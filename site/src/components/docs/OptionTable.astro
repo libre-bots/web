@@ -1,0 +1,38 @@
+---
+import type { BotDocs } from "../../lib/docs/bot-docs";
+import DocsText from "./DocsText.astro";
+
+interface Props {
+  docs: BotDocs;
+  command: string;
+}
+
+const { docs, command } = Astro.props;
+const found = docs.commands.find(({ name }) => name === command);
+if (found === undefined) throw new Error(`${docs.bot} has no command ${command}`);
+---
+
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Takes</th>
+      <th>What it sets</th>
+    </tr>
+  </thead>
+  <tbody>
+    {found.options.map((option) => (
+      <tr>
+        <td>
+          <code>{option.name}</code>
+        </td>
+        <td>
+          <DocsText text={option.takes} />
+        </td>
+        <td>
+          <DocsText text={option.sets} />
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

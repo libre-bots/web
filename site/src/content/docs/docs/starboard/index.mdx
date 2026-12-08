@@ -1,0 +1,74 @@
+---
+title: Overview
+description: What LibreStarboard does, and how to set it up in five minutes.
+---
+
+import { Aside, TabItem, Tabs } from "@astrojs/starlight/components";
+import WishList from "../../../../components/docs/WishList.astro";
+import { STARBOARD_DOCS } from "../../../../lib/docs/starboard";
+
+<p class="lead">
+  LibreStarboard puts the messages your members like most on a board of their own. Once enough people react with a star,
+  the bot posts the message to the board channel and keeps its count up to date.
+</p>
+
+## Set it up in five minutes
+
+<Aside title="Not open yet">
+  The hosted LibreStarboard is not open yet. To run your own, follow the [self-hosting guide](/docs/self-hosting/).
+</Aside>
+
+### Add the bot
+
+[Invite it](/docs/general/add-a-bot/) to your server with these permissions:
+
+| Where                       | The bot needs                                                                  |
+| --------------------------- | ------------------------------------------------------------------------------ |
+| The board channel           | View Channel, Send Messages, Read Message History, Add Reactions, Attach Files |
+| Channels where people react | View Channel, Read Message History                                             |
+
+### Set up the board
+
+Members with **Manage Server** choose the board channel, the counting and the emojis with `/settings`, as commands or
+in the settings panel.
+
+<Tabs>
+<TabItem label="Commands">
+
+```text title="Discord · message box"
+/settings board channel: #starboard active: True
+/settings counting required: 3
+/settings emojis plus: ⭐
+```
+
+</TabItem>
+<TabItem label="Settings panel">
+
+Run `/settings overview`, then:
+
+1. **Board**: choose the channel in the menu and switch the board on.
+2. **Counting**: **Change numbers** sets how many reactions a message needs.
+3. **Emojis**: **Change emojis** sets which reactions count.
+
+</TabItem>
+</Tabs>
+
+The bot checks its permissions in the channel before the board switches on, and names any that are missing.
+
+### Try it
+
+React to a message with ⭐ until it reaches the number you set. The bot posts it to the board: a line with the emoji
+and the count, then a copy of the message.
+
+## The settings panel
+
+`/settings overview` opens the settings panel: an overview of every area, and a page per area with menus and buttons.
+Only you see it, and changes apply at once. `/settings board`, `counting` and `emojis` with options change those
+first, then open the panel on their page.
+
+## I want to …
+
+<WishList docs={STARBOARD_DOCS} />
+
+Every command and every setting, with its default, is under [Commands](/docs/starboard/commands/) and
+[Settings](/docs/starboard/settings/). What comes next for the bot is on the [roadmap](/roadmap).

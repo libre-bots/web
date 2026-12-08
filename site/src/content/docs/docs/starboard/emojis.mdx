@@ -1,0 +1,44 @@
+---
+title: Emojis
+description: Choose which reactions count for or against a message on LibreStarboard.
+---
+
+import OptionTable from "../../../../components/docs/OptionTable.astro";
+import SettingTable from "../../../../components/docs/SettingTable.astro";
+import { STARBOARD_DOCS } from "../../../../lib/docs/starboard";
+
+<p class="lead">The reactions that count for a message, and the ones that count against it.</p>
+
+## How it works
+
+- **Plus** emojis count for a message, **minus** emojis against it. A board starts with ⭐ as its only emoji.
+- Standard emojis and the server's own work, animated ones too. Single letters such as 🇦 count as well.
+- The first plus emoji is the one the post shows its count with.
+- Plus needs at least one emoji, each emoji goes in once, and the board takes at most 10, plus and minus together.
+
+If the server deletes one of its emojis, the **Emojis** page shows it by its id, marked as deleted.
+
+## Change it
+
+Type the emojis one after the other. Giving one list leaves the other as it is.
+
+```text title="Discord · message box"
+/settings emojis plus: ⭐ 🌟 minus: 👎
+/settings emojis minus: -
+```
+
+<OptionTable docs={STARBOARD_DOCS} command="/settings emojis" />
+
+Without options, `/settings emojis` opens the panel's **Emojis** page. **Change emojis** opens a form with both lists;
+leave minus empty for none.
+
+<SettingTable docs={STARBOARD_DOCS} page="emojis" />
+
+## When the bot refuses
+
+| Message                  | What to do                                           |
+| ------------------------ | ---------------------------------------------------- |
+| Not an emoji I can count | Use standard emojis or this server's own.            |
+| Plus can't be empty      | Give plus one emoji or more.                         |
+| Emoji given twice        | Give each emoji once, in plus or in minus.           |
+| Too many emojis          | The board takes at most 10, plus and minus together. |

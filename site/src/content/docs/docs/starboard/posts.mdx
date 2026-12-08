@@ -1,0 +1,38 @@
+---
+title: How posts look
+description: What a LibreStarboard post shows, and how to change it.
+---
+
+import SettingTable from "../../../../components/docs/SettingTable.astro";
+import { STARBOARD_DOCS } from "../../../../lib/docs/starboard";
+
+<p class="lead">What a post on the board shows, and how much of the message it copies.</p>
+
+## What a post shows
+
+A post starts with a line of the first plus emoji and the count, with a link to the message unless it is a button.
+Below it comes a copy of the message:
+
+- the author's name and avatar
+- the message it replies to, as a snippet
+- the text, cut at **Text length**
+- link previews in short, unless **Links as text** is on
+- images, GIFs, videos and stickers, up to **Images**, and the pictures of up to **Embeds** embeds
+- the names of other files, and the time it was sent
+
+Mentions in the copy never ping anyone. A forwarded message is marked as forwarded.
+
+## Change it
+
+`/settings post` opens the panel's **Post** page. It has no options: the menus choose the author's name and the link,
+the switches the rest, and **Change limits** opens a form for the three numbers.
+
+<SettingTable docs={STARBOARD_DOCS} page="posts" />
+
+**Link to the message** offers three styles:
+
+| Choice       | What the post shows                                                               |
+| ------------ | --------------------------------------------------------------------------------- |
+| Button       | A "Jump to message" button at the bottom of the post.                             |
+| Link         | A "Jump to message" link beside the count.                                        |
+| Message link | The message's link beside the count, which Discord shows with the channel's name. |

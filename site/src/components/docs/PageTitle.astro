@@ -4,7 +4,7 @@ import { BOTS, Mascot } from "@librebots/ui";
 import { sitePaths } from "../../config";
 
 const { id, locale, entry } = Astro.locals.starlightRoute;
-const bot = BOTS.find(({ slug }) => id.includes(`docs/${slug}/`));
+const bot = BOTS.find(({ slug }) => `${id}/`.includes(`docs/${slug}/`));
 const paths = sitePaths(locale);
 ---
 

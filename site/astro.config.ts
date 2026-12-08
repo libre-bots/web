@@ -5,13 +5,28 @@ import svelte from "@astrojs/svelte";
 import { BOTS } from "@librebots/ui/bots";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
+import starlightSidebarTopics from "starlight-sidebar-topics";
+import { GENERAL_PAGES, botDocsPage, docsSlug, type BotDocs, type DocsPage } from "./src/lib/docs/bot-docs";
 import { CODE_THEME } from "./src/lib/docs/code-theme";
 import { slashCommands } from "./src/lib/docs/slash-commands";
+import { STARBOARD_DOCS } from "./src/lib/docs/starboard";
+
+const item = (page: DocsPage) => ({ label: page.title, slug: docsSlug(page) });
+
+function botTopicItems(docs: BotDocs) {
+  const page = (name: string) => botDocsPage(docs, name);
+  return [
+    item(page("overview")),
+    { label: "Guides", items: docs.guides.map((guide) => item(page(guide))) },
+    { label: "Reference", items: [item(page("commands")), item(page("settings"))] },
+    item(page("troubleshooting")),
+  ];
+}
 
 const plannedBots = BOTS.filter((bot) => bot.state === "planned").map((bot) => ({
   label: bot.name,
   link: "/roadmap",
-  badge: { text: "planned", class: "lb-badge-planned" },
+  badge: "planned",
 }));
 
 export default defineConfig({
@@ -23,8 +38,10 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   redirects: {
-    "/docs/starboard": "/docs/starboard/getting-started/",
-    "/de/docs/starboard": "/de/docs/starboard/getting-started/",
+    "/docs/getting-started": "/docs/general/",
+    "/de/docs/getting-started": "/de/docs/general/",
+    "/docs/starboard/getting-started": "/docs/starboard/",
+    "/de/docs/starboard/getting-started": "/de/docs/starboard/",
   },
   markdown: { processor: satteri({ hastPlugins: [slashCommands] }) },
   integrations: [
@@ -41,6 +58,7 @@ export default defineConfig({
       components: {
         Header: "./src/components/docs/Header.astro",
         PageTitle: "./src/components/docs/PageTitle.astro",
+        Sidebar: "./src/components/docs/Sidebar.astro",
         ThemeProvider: "./src/components/docs/ThemeProvider.astro",
         ThemeSelect: "./src/components/docs/ThemeSelect.astro",
       },
@@ -71,39 +89,34 @@ export default defineConfig({
           },
         },
       },
-      sidebar: [
-        { label: "Getting started", slug: "docs/getting-started" },
-        {
-          label: "Bots",
-          items: [
-            {
-              label: "LibreStarboard",
-              items: [
-                { label: "Getting started", slug: "docs/starboard/getting-started" },
-                { label: "Settings", slug: "docs/starboard/settings" },
-                { label: "Commands", slug: "docs/starboard/commands" },
-                { label: "Troubleshooting", slug: "docs/starboard/troubleshooting" },
-              ],
-            },
-            ...plannedBots,
-          ],
-        },
-        {
-          label: "Self-hosting",
-          items: [
-            { label: "Guide", slug: "docs/self-hosting" },
-            { label: "Configuration", slug: "docs/self-hosting/configuration" },
-            { label: "Updating", slug: "docs/self-hosting/updating" },
-            { label: "Several machines", slug: "docs/self-hosting/several-machines" },
-          ],
-        },
-        {
-          label: "Reference",
-          items: [
-            { label: "Kit", slug: "docs/reference/kit", badge: { text: "Python", class: "lb-badge-hint" } },
-            { label: "Hub", slug: "docs/reference/hub", badge: { text: "gRPC", class: "lb-badge-hint" } },
-          ],
-        },
+      plugins: [
+        starlightSidebarTopics([
+          {
+            label: "General",
+            link: "/docs/general/",
+            items: Object.values(GENERAL_PAGES).map((page) => item(page)),
+          },
+          { label: "LibreStarboard", link: "/docs/starboard/", items: botTopicItems(STARBOARD_DOCS) },
+          ...plannedBots,
+          {
+            label: "Self-hosting",
+            link: "/docs/self-hosting/",
+            items: [
+              { label: "Guide", slug: "docs/self-hosting" },
+              { label: "Configuration", slug: "docs/self-hosting/configuration" },
+              { label: "Updating", slug: "docs/self-hosting/updating" },
+              { label: "Several machines", slug: "docs/self-hosting/several-machines" },
+            ],
+          },
+          {
+            label: "Reference",
+            link: "/docs/reference/kit/",
+            items: [
+              { label: "Kit", slug: "docs/reference/kit", badge: { text: "Python", class: "lb-badge-hint" } },
+              { label: "Hub", slug: "docs/reference/hub", badge: { text: "gRPC", class: "lb-badge-hint" } },
+            ],
+          },
+        ]),
       ],
     }),
   ],
