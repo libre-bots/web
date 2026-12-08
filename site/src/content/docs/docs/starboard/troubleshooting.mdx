@@ -1,0 +1,42 @@
+---
+title: Troubleshooting
+description: What to check when LibreStarboard does not do what you expect.
+---
+
+<p class="lead">What to check when the starboard does not do what you expect.</p>
+
+## Nothing reaches the board
+
+- `/settings board` shows whether the board is on and names the permissions the bot is missing in the board channel.
+- In the channels where people react, the bot needs View Channel and Read Message History.
+- People have to react with an emoji from plus. Bots never count, and the author's own reactions only count when
+  **Count own reactions** is on.
+- Messages from bots only come to the board when **Allow bot messages** is on.
+- Messages from age-restricted channels only go to an age-restricted board.
+
+## A setting is refused
+
+| Message                  | What to do                                                        |
+| ------------------------ | ----------------------------------------------------------------- |
+| No board channel         | Choose a channel before switching the board on.                   |
+| Missing permissions      | Give the bot the permissions it names, or choose another channel. |
+| Numbers don't fit        | Post removed at has to be below the reactions needed.             |
+| Not an emoji I can count | Use standard emojis or this server's own.                         |
+| Plus can't be empty      | Give plus one emoji or more.                                      |
+| Emoji given twice        | Give each emoji once, in plus or in minus.                        |
+| Too many emojis          | The board takes at most 10, plus and minus together.              |
+
+## A post came back or stays away
+
+What happens when someone deletes a post by hand depends on **When a post is deleted** in `/settings behaviour`:
+nothing, post again, freeze or trash. See [Settings](/docs/starboard/settings/#behaviour).
+
+## The reset was not confirmed
+
+The bot could not reach its data to finish, so it does not know whether the starboard was reset. Check again with
+`/settings reset` in a minute.
+
+## Your own bot does not connect
+
+Switch on **Message Content Intent** for the bot in the Discord developer portal. Without it, Discord refuses the
+bot's connection.

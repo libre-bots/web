@@ -1,0 +1,19 @@
+---
+title: Updating
+description: Move the hub and the bots to a new release.
+---
+
+<p class="lead">Move the hub and the bots to a new release.</p>
+
+Each release is published as an image: `ghcr.io/libre-bots/hub` for the hub, `ghcr.io/libre-bots/starboard` for
+LibreStarboard.
+
+## Before you update
+
+Back up the database. A newer hub can change the database schema, and an older hub does not start against a database
+with a migration it does not know. To go back to the older version, restore the database as it was before the update.
+
+## The bots
+
+Run the bot's set-up step, `python -m starboard.setup`, once for every rollout and before the new bot starts. It
+registers the slash commands and uploads the bot's emojis, and the bot reads its emojis when it starts.

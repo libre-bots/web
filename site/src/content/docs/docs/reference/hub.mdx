@@ -1,0 +1,62 @@
+---
+title: Hub
+description: The hub's gRPC services and its Python client.
+---
+
+<p class="lead">The hub's gRPC services and its Python client.</p>
+
+The hub owns the Postgres database. Bots never talk to the database; they call the hub's gRPC services with a token
+of their own, which the hub knows by its name in `HUB_BOT_TOKENS`.
+
+## Python client
+
+```sh
+pip install librebots-hub
+```
+
+```python
+import asyncio
+
+from librebots.hub import connect
+from librebots.hub.v1 import stats_pb2, stats_pb2_grpc
+
+
+async def main() -> None:
+    async with connect("localhost:50051", "dev-token", tls=False) as channel:
+        stats = await stats_pb2_grpc.StatsServiceStub(channel).GetStats(stats_pb2.GetStatsRequest())
+        print(stats.total.guild_count)
+
+
+asyncio.run(main())
+```
+
+`tls` has to be given. With `tls=True`, `root_certificates` takes the CA certificate when the hub uses one of its own.
+`shards` takes a function that returns the process's shard ids and shard count, for example `lambda: ([0, 1], 4)`;
+the hub only adds them to its log records.
+
+## Starboard services
+
+`librebots.starboard.v1.ConfigService` and `librebots.starboard.v1.EntryService` answer only the bot named
+`starboard`. Other bots get `PERMISSION_DENIED`.
+
+| `ConfigService`  | What it does                                                                                   |
+| ---------------- | ---------------------------------------------------------------------------------------------- |
+| `GetConfig`      | Returns the config of one server, created with the defaults when it has none.                  |
+| `WatchConfig`    | Streams each server with a config on the bot's shards, then the changes.                       |
+| `UpdateSettings` | Changes the settings named in a mask, after checking the limits.                               |
+| `SetEmojis`      | Replaces the board emojis of a server.                                                         |
+| `SetTiers`       | Replaces the display tiers of a server.                                                        |
+| `ResetSettings`  | Puts the named settings of a server back to the defaults; with none named, deletes its config. |
+
+| `EntryService`       | What it does                                                                                 |
+| -------------------- | -------------------------------------------------------------------------------------------- |
+| `GetEntry`           | Returns the entry of a message, found by the original, its post or the post's count message. |
+| `ReportStars`        | Takes the bot's evaluation of a message and tells it what to do with the post.               |
+| `ConfirmPost`        | Confirms that the bot sent the post it was told to create, and returns the latest counts.    |
+| `RemoveEntry`        | Handles a message whose original was deleted, and returns the post to delete, if any.        |
+| `MarkPostRemoved`    | Records that someone deleted a post or its count message by hand.                            |
+| `TakePostsToDelete`  | Hands the bot the messages of posts it still has to delete.                                  |
+| `ConfirmPostDeleted` | Tells the hub that such a message is gone.                                                   |
+| `GetFigures`         | Counts the bot's posts, their upvotes and its enabled boards, for its status.                |
+
+The full reference of every service will be on this page.

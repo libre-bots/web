@@ -1,0 +1,25 @@
+---
+title: Commands
+description: LibreStarboard's commands and their options.
+---
+
+<p class="lead">All commands and their options.</p>
+
+The `/settings` commands work only in a server, for members who may manage it. Each one except `language` and `reset`
+opens the settings panel on its page, visible only to you. With options, `board`, `counting` and `emojis` change what
+the options name first.
+
+| Command               | Options                                                  | What it does                                                         |
+| --------------------- | -------------------------------------------------------- | -------------------------------------------------------------------- |
+| `/settings overview`  |                                                          | Opens the settings panel with all settings at a glance.              |
+| `/settings board`     | `channel`, `active`                                      | Shows or changes the board channel and switches the board on or off. |
+| `/settings counting`  | `required`, `remove-at`, `own-reactions`, `bot-messages` | Shows or changes how many reactions a message needs and which count. |
+| `/settings emojis`    | `plus`, `minus`                                          | Shows or changes the emojis that count for or against a message.     |
+| `/settings behaviour` |                                                          | Shows or changes how posts follow their messages.                    |
+| `/settings post`      |                                                          | Shows or changes how posts look.                                     |
+| `/settings language`  |                                                          | Shows or changes the language the bot writes in on the server.       |
+| `/settings reset`     |                                                          | Switches the starboard off and deletes its settings.                 |
+
+`/info` and `/privacy` show who runs the bot, with links to its privacy policy and support.
+
+What each setting changes: [Settings](/docs/starboard/settings/).

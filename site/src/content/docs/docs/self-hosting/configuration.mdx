@@ -1,0 +1,40 @@
+---
+title: Configuration
+description: The environment variables of the hub and of LibreStarboard.
+---
+
+<p class="lead">The environment variables of the hub and of the bots.</p>
+
+## Hub
+
+| Variable            | Default  | What it sets                                                                                                                                                                          |
+| ------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`      |          | The Postgres connection string. Set this or `DATABASE_URL_FILE`, not both.                                                                                                            |
+| `DATABASE_URL_FILE` |          | A file that holds the connection string.                                                                                                                                              |
+| `HUB_LISTEN_ADDR`   | `:50051` | The address to listen on.                                                                                                                                                             |
+| `HUB_BOT_TOKENS`    | empty    | Comma-separated `name=sha256` entries, one per bot. Names match `^[a-z][a-z0-9_]{1,31}$` and are not `all`; hashes are 64 lower-case hex characters; names and hashes must be unique. |
+| `HUB_REFLECTION`    | `false`  | `true` turns gRPC reflection on.                                                                                                                                                      |
+| `HUB_TLS_CERT_FILE` |          | The certificate file. Needs `HUB_TLS_KEY_FILE`.                                                                                                                                       |
+| `HUB_TLS_KEY_FILE`  |          | The private key file. Needs `HUB_TLS_CERT_FILE`.                                                                                                                                      |
+
+The hub binary has four subcommands: `serve` (the default), `token`, `health` and `version`. `token` prints a new bot
+token and its hash.
+
+## LibreStarboard
+
+The bot and its set-up step read the same variables.
+
+| Variable                                | What it sets                                                                                                                                          |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DISCORD_TOKEN` or `DISCORD_TOKEN_FILE` | The bot's Discord token, or a file that holds it.                                                                                                     |
+| `HUB_ADDRESS`                           | Where the hub listens, for example `hub:50051`.                                                                                                       |
+| `HUB_TOKEN` or `HUB_TOKEN_FILE`         | The bot's token for the hub, named `starboard` in the hub's `HUB_BOT_TOKENS`.                                                                         |
+| `HUB_TLS`                               | `true` when the hub is reached over TLS; `HUB_CA_FILE` names a CA certificate for it.                                                                 |
+| `OPERATOR_NAME`, `OPERATOR_CONTACT`     | Who runs this bot, shown in `/info` and `/privacy`.                                                                                                   |
+| `PRIVACY_POLICY_URL`, `SUPPORT_URL`     | Links shown in `/info` and `/privacy`. The support link is optional.                                                                                  |
+| `SHARD_IDS`, `SHARD_COUNT`              | The shards this process runs. Both unset means all of them.                                                                                           |
+| `REST_URL`                              | Another base URL for Discord's REST API, such as a proxy; optional. It receives the bot's token, so use `https` unless it is inside your own network. |
+| `LOG_LEVEL`                             | `DEBUG`, `INFO` (the default), `WARNING`, `ERROR`, `CRITICAL` or `TRACE_HIKARI`.                                                                      |
+| `APPLY_PROFILE`                         | `false` keeps the bot's avatar and banner as they are; the default is `true`.                                                                         |
+
+`python -m starboard version` prints the bot's version.

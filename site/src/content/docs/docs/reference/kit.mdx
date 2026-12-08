@@ -1,0 +1,45 @@
+---
+title: Kit
+description: The Python package every Libre Bot builds on.
+---
+
+<p class="lead">The Python package every Libre Bot builds on.</p>
+
+The kit holds the functions and lightbulb extensions the bots share: configuration, the hub connection, translations,
+server reporting, languages, privacy, command mentions and application emojis. It is a toolbox, not a framework: a bot
+calls it from its own start-up code, and nothing in it runs unless the bot names it.
+
+```sh
+pip install librebots-kit
+```
+
+## Application emojis
+
+A bot's own emojis are PNG or GIF files in one folder of its package, each named with 2 to 23 of `a-z`, `0-9` and
+`_`, such as `star.png`. `ApplicationEmojis` finds an emoji by that file name, so the bot never names an id.
+
+```python
+await ApplicationEmojis(rest).sync(await rest.fetch_application(), EMOJIS)
+```
+
+`sync` makes the application's emojis match the folder: it creates new and changed ones and deletes every other
+application emoji. In the running bot, `emojis.markup("star")` gives the emoji for message text and
+`emojis.emoji("star")` the `hikari.KnownCustomEmoji` for buttons and select options.
+
+## Presence
+
+The extension `librebots.kit.ext.presence` gives the bot a status that changes every minute: first the server count
+and the bot's version, then the bot's own lines. A bot registers its lines as `Presence`:
+
+```python
+registry.register_value(
+    Presence,
+    Presence(lines=(PresenceLine(activity=hikari.ActivityType.LISTENING, key="bot-presence-reactions"),)),
+)
+```
+
+Each `PresenceLine` names its activity (`PLAYING`, `WATCHING`, `LISTENING` or `COMPETING`) and the key of its text. A
+line with live figures also gets `figures`, an async function that returns the text's arguments, or `None` to skip
+the line for that round.
+
+The full reference of the kit's functions will be on this page.
