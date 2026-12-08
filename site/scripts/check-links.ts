@@ -49,7 +49,7 @@ async function sitemapPaths(): Promise<string[]> {
 function internalLinks(html: string, page: string): URL[] {
   const links: URL[] = [];
   for (const [, href] of html.matchAll(/<a\b[^>]*?\shref="([^"]*)"/g)) {
-    if (!href || href.startsWith("#") || /^(mailto|tel|javascript):/.test(href)) continue;
+    if (!href || /^(mailto|tel|javascript):/.test(href)) continue;
     const url = new URL(href.replaceAll("&amp;", "&"), ORIGIN + page);
     if (url.origin === ORIGIN || url.origin === SITE) links.push(url);
   }
