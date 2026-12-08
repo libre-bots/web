@@ -6,7 +6,7 @@ import FeaturesSection from "../components/starboard/FeaturesSection.astro";
 import GetSection from "../components/starboard/GetSection.astro";
 import HeroDesk from "../components/starboard/HeroDesk.svelte";
 import TrySection from "../components/starboard/TrySection.astro";
-import { ADD_TO_DISCORD_URL, SERVER_COUNT_PLACEHOLDER, botRepository, sitePaths } from "../config";
+import { ADD_TO_DISCORD_URL, SERVER_COUNT_PLACEHOLDER, botRepository, footerLinks, sitePaths } from "../config";
 import Page from "../layouts/Page.astro";
 
 const starboard = findBot("starboard");
@@ -16,15 +16,6 @@ const links = {
   docs: paths.botDocs.starboard ?? paths.docs,
   github: botRepository(starboard.slug),
 };
-const footerLinks = [
-  { label: "Bots", href: `${paths.home}#store` },
-  { label: "Roadmap", href: paths.roadmap },
-  { label: "Docs", href: paths.docs },
-  { label: "Self-hosting guide", href: paths.selfHosting },
-  { label: "Discord", href: paths.discord },
-  { label: "GitHub", href: paths.github },
-  { label: "Privacy", href: paths.privacy },
-];
 const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug], current: bot.slug === starboard.slug }));
 ---
 
@@ -37,5 +28,5 @@ const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug], current
     <DetailsSection />
     <GetSection addToDiscord={links.addToDiscord} selfHosting={paths.selfHosting} github={links.github} />
   </main>
-  <Footer headline="Stars are free here. So is everything else." links={footerLinks} bots={footerBots} />
+  <Footer headline="Stars are free here. So is everything else." links={footerLinks(paths)} bots={footerBots} />
 </Page>

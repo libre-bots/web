@@ -1,3 +1,4 @@
+import type { FooterLink } from "@librebots/ui";
 import type { BotSlug } from "@librebots/ui/bots";
 
 export const GITHUB_URL = "https://github.com/libre-bots";
@@ -54,6 +55,19 @@ export function sitePaths(locale: string | undefined): Paths {
     },
     botDocs: { starboard: `${prefix}/docs/starboard/` },
   };
+}
+
+/** The links in the footer of every page outside the docs. */
+export function footerLinks(paths: Paths): FooterLink[] {
+  return [
+    { label: "Bots", href: `${paths.home}#store` },
+    { label: "Roadmap", href: paths.roadmap },
+    { label: "Docs", href: paths.docs },
+    { label: "Self-hosting guide", href: paths.selfHosting },
+    { label: "Discord", href: paths.discord },
+    { label: "GitHub", href: paths.github },
+    { label: "Privacy", href: paths.privacy },
+  ];
 }
 
 /** The link under `/de/` on German pages when it points into this site; links elsewhere stay as they are. */
