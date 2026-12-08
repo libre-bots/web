@@ -1,6 +1,6 @@
 ---
 interface Props {
-  addToDiscord: string;
+  addToDiscord: string | undefined;
   selfHosting: string;
   github: string;
 }
@@ -29,13 +29,16 @@ const code = "font-mono text-sm font-semibold";
           Add it, then <code class={code}>/settings board</code>. Nothing to run.
         </p>
         <p class="flex flex-wrap items-center gap-x-3.5 gap-y-2.5">
-          <a
-            class="rounded-menu border-2 border-ink bg-starboard px-4 py-[9px] font-bold text-ink no-underline shadow-[4px_4px_0_#2c2c2a] transition-transform duration-[250ms] ease-[cubic-bezier(.3,1.7,.5,1)] hover:-translate-y-[3px]"
-            href={addToDiscord}
-          >
-            Add to Discord
-          </a>
-          <span class="font-mono text-xs text-ash">not open yet</span>
+          {addToDiscord ? (
+            <a
+              class="rounded-menu border-2 border-ink bg-starboard px-4 py-[9px] font-bold text-ink no-underline shadow-[4px_4px_0_#2c2c2a] transition-transform duration-[250ms] ease-[cubic-bezier(.3,1.7,.5,1)] hover:-translate-y-[3px]"
+              href={addToDiscord}
+            >
+              Add to Discord
+            </a>
+          ) : (
+            <span class="font-mono text-xs text-ash">not open yet</span>
+          )}
         </p>
       </div>
       <div class="min-w-0 p-[clamp(18px,2.4vw,28px)]">

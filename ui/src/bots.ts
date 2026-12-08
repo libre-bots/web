@@ -1,6 +1,17 @@
 export type BotSlug = "starboard" | "tickets" | "moderation" | "welcome" | "giveaways" | "community" | "tools";
 export type BotState = "in development" | "planned";
 
+/** Discord's permission bits, as in https://discord.com/developers/docs/topics/permissions. */
+export const PERMISSIONS = {
+  addReactions: 1n << 6n,
+  viewChannel: 1n << 10n,
+  sendMessages: 1n << 11n,
+  attachFiles: 1n << 15n,
+  readMessageHistory: 1n << 16n,
+} as const;
+
+export type Permission = keyof typeof PERMISSIONS;
+
 export interface Logo {
   viewBox: string;
   body: string;
@@ -17,6 +28,10 @@ export interface Bot {
   job: string;
   tagline: string;
   logo: Logo;
+  /** The ID of the official application; without one the bot can't be added yet. */
+  clientId?: string;
+  /** What the bot asks for when it is added to a server. */
+  permissions?: readonly Permission[];
 }
 
 export const ORG = {
@@ -38,6 +53,7 @@ export const BOTS: readonly Bot[] = [
     state: "in development",
     job: "Best messages on a board",
     tagline: "Your server's best messages, kept where they can't scroll away.",
+    permissions: ["viewChannel", "sendMessages", "readMessageHistory", "addReactions", "attachFiles"],
     logo: {
       viewBox: "0 0 1024 1024",
       body: "M540.08 176.88 L639.256 358.348 L842.489 396.593 C867.357 401.272 877.211 431.601 859.843 450.004 L717.904 600.402 L744.333 805.507 C747.567 830.604 721.768 849.348 698.899 838.517 L512 750 L325.101 838.517 C302.232 849.348 276.433 830.604 279.667 805.507 L306.096 600.402 L164.157 450.004 C146.789 431.601 156.643 401.272 181.511 396.593 L384.744 358.348 L483.92 176.88 C496.055 154.675 527.945 154.675 540.08 176.88 Z",
@@ -134,6 +150,18 @@ export function findBot(slug: BotSlug): Bot {
   const bot = BOTS.find((candidate) => candidate.slug === slug);
   if (!bot) throw new Error(`No bot with the slug ${slug}`);
   return bot;
+}
+
+/** The link that adds `bot` to a server, or `undefined` while it has no official application. */
+export function inviteUrl(bot: Bot): string | undefined {
+  if (bot.clientId === undefined) return undefined;
+  const permissions = (bot.permissions ?? []).reduce((bits, name) => bits | PERMISSIONS[name], 0n);
+  const query = new URLSearchParams({
+    client_id: bot.clientId,
+    scope: "bot applications.commands",
+    permissions: permissions.toString(),
+  });
+  return `https://discord.com/oauth2/authorize?${query}`;
 }
 
 /** The blink delay, in seconds, of the bot at `index`, so a row of mascots never blinks at once. */

@@ -1,18 +1,18 @@
 ---
-import { BOTS, Footer, findBot } from "@librebots/ui";
+import { BOTS, Footer, findBot, inviteUrl } from "@librebots/ui";
 import DetailsSection from "../components/starboard/DetailsSection.astro";
 import DocsSection from "../components/starboard/DocsSection.astro";
 import FeaturesSection from "../components/starboard/FeaturesSection.astro";
 import GetSection from "../components/starboard/GetSection.astro";
 import HeroDesk from "../components/starboard/HeroDesk.svelte";
 import TrySection from "../components/starboard/TrySection.astro";
-import { ADD_TO_DISCORD_URL, SERVER_COUNT_PLACEHOLDER, botRepository, footerLinks, sitePaths } from "../config";
+import { SERVER_COUNT_PLACEHOLDER, botRepository, footerLinks, sitePaths } from "../config";
 import Page from "../layouts/Page.astro";
 
 const starboard = findBot("starboard");
 const paths = sitePaths(Astro.currentLocale);
 const links = {
-  addToDiscord: ADD_TO_DISCORD_URL,
+  addToDiscord: inviteUrl(starboard),
   docs: paths.botDocs.starboard ?? paths.docs,
   github: botRepository(starboard.slug),
 };

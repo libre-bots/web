@@ -8,9 +8,6 @@ export const ROADMAP_URL = "https://raw.githubusercontent.com/libre-bots/web/mai
 
 export const DISCORD_URL = "https://discord.librebots.org/";
 
-// Placeholder until the public bot application exists.
-export const ADD_TO_DISCORD_URL = "#";
-
 export const SERVER_COUNT_PLACEHOLDER = "[N]";
 
 export function botRepository(slug: BotSlug): string {
