@@ -37,10 +37,10 @@ const { docs } = Astro.props;
         </a>
       </div>
       <nav aria-label="Documentation" class="grid grid-cols-[repeat(auto-fit,minmax(min(170px,100%),1fr))] gap-3">
-        {DOC_TOPICS.map(({ slug, title, text, icon }) => (
+        {DOC_TOPICS.map(({ path, title, text, icon }) => (
           <a
             class="flex flex-col gap-2 rounded-window border-2 border-ink bg-paper p-3.5 text-ink no-underline transition-[translate,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-card focus-visible:-translate-y-1 focus-visible:shadow-card"
-            href={`${docs}${slug}/`}
+            href={`${docs}${path}`}
           >
             <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
               <rect width="32" height="32" rx="8" fill="#2c2c2a" />

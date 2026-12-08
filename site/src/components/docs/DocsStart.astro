@@ -1,6 +1,8 @@
 ---
 import { BOTS, Mascot, findBot, type BotSlug } from "@librebots/ui";
 import { sitePaths } from "../../config";
+import { botDocsPage, docsHref } from "../../lib/docs/bot-docs";
+import { STARBOARD_DOCS } from "../../lib/docs/starboard";
 
 const JOBS: Partial<Record<BotSlug, string>> = {
   tickets: "Support tickets and modmail",
@@ -14,12 +16,10 @@ const JOBS: Partial<Record<BotSlug, string>> = {
 const paths = sitePaths(Astro.locals.starlightRoute.locale);
 const starboard = findBot("starboard");
 const planned = BOTS.filter((bot) => bot.state === "planned");
-const starboardPages = [
-  { label: "Getting started", href: `${paths.docs}starboard/getting-started/` },
-  { label: "Settings", href: `${paths.docs}starboard/settings/` },
-  { label: "Commands", href: `${paths.docs}starboard/commands/` },
-  { label: "Troubleshooting", href: `${paths.docs}starboard/troubleshooting/` },
-];
+const starboardPages = ["overview", ...STARBOARD_DOCS.guides, "commands", "settings", "troubleshooting"].map((name) => {
+  const page = botDocsPage(STARBOARD_DOCS, name);
+  return { label: page.title, href: docsHref(paths.docs, page) };
+});
 const selfHosting = [
   { label: "Guide", href: paths.selfHosting },
   { label: "Configuration", href: `${paths.selfHosting}configuration/` },
@@ -52,7 +52,7 @@ const row =
   <div class="mt-[clamp(32px,4vw,52px)] grid grid-cols-12 gap-4 max-[899px]:grid-cols-[minmax(0,1fr)] max-[899px]:*:col-span-full">
     <a
       class={`${card} col-span-4 flex flex-col gap-3 no-underline transition-shadow hover:shadow-[5px_5px_0_var(--color-ink)]`}
-      href={`${paths.docs}getting-started/`}
+      href={paths.general}
     >
       <svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true">
         <rect width="32" height="32" rx="8" fill="#2c2c2a"></rect>
@@ -65,7 +65,7 @@ const row =
         ></path>
       </svg>
       <h2 class={heading}>Getting started</h2>
-      <p class="text-base leading-normal text-line">Add a bot to your server, give it its permissions and set it up.</p>
+      <p class="text-base leading-normal text-line">Add a bot, its permissions, languages, /info and /privacy.</p>
     </a>
 
     <section aria-labelledby="docs-starboard" class={`${card} col-span-8 flex items-start gap-5`}>
