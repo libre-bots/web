@@ -59,6 +59,14 @@ describe("docstrings", () => {
     );
   });
 
+  it("shows raw HTML in a docstring as text", () => {
+    const resolve = kitResolver(kit, storeModule, "en");
+    expect(renderMarkdown('Opens <a href="x" onclick="y">it</a>.', resolve)).toBe(
+      "<p>Opens &lt;a href=&quot;x&quot; onclick=&quot;y&quot;&gt;it&lt;/a&gt;.</p>\n",
+    );
+    expect(renderMarkdown("<script>alert(1)</script>", resolve)).toBe("&lt;script&gt;alert(1)&lt;/script&gt;");
+  });
+
   it("links the names in an annotation", () => {
     expect(linkNames("Callable[[StoreError], None] | None", kitResolver(kit, storeModule, "en"))).toEqual([
       { text: "Callable[[" },

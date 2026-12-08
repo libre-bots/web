@@ -35,10 +35,13 @@ export function escapeHtml(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-/** Renders Markdown to HTML, linking inline code that `resolve` knows. */
+/** Renders Markdown to HTML, linking inline code that `resolve` knows; raw HTML in it shows as text. */
 export function renderMarkdown(text: string, resolve: (name: string) => string | undefined): string {
   const marked = new Marked({
     renderer: {
+      html({ text: html }) {
+        return escapeHtml(html);
+      },
       codespan({ text: code }) {
         const html = `<code>${escapeHtml(code)}</code>`;
         const href = resolve(code);
