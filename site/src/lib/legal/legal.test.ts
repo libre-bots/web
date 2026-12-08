@@ -24,4 +24,15 @@ describe("the legal texts", () => {
   it.each(Object.keys(files))("%s is one of the documents", (path) => {
     expect(LEGAL_DOCUMENTS).toContain(/\/(\w+)\.md$/.exec(path)?.[1]);
   });
+
+  it.each([null, 0, true, ""])("rejects %j as the last updated date", (updated) => {
+    expect(legalSchema.safeParse({ title: "Terms", description: "The terms.", updated }).success).toBe(false);
+  });
+
+  it("accepts a date string and a date", () => {
+    const base = { title: "Terms", description: "The terms." };
+
+    expect(legalSchema.parse({ ...base, updated: "2026-12-08" }).updated.getUTCDate()).toBe(8);
+    expect(legalSchema.parse({ ...base, updated: new Date("2026-12-08") }).updated.getUTCDate()).toBe(8);
+  });
 });

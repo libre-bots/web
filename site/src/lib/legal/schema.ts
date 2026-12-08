@@ -4,7 +4,7 @@ import { z } from "astro/zod";
 export const legalSchema = z.strictObject({
   title: z.string().trim().min(1),
   description: z.string().trim().min(1),
-  updated: z.coerce.date(),
+  updated: z.union([z.date(), z.string().trim().min(1)]).pipe(z.coerce.date()),
 });
 
 export const LEGAL_DOCUMENTS = ["privacy", "terms"] as const;

@@ -1,0 +1,33 @@
+---
+import Default from "@astrojs/starlight/components/Footer.astro";
+import { sitePaths } from "../../config";
+
+const paths = sitePaths(Astro.locals.starlightRoute.locale);
+---
+
+<Default>
+  <slot />
+</Default>
+<nav class="legal" aria-label="Legal">
+  <a href={paths.privacy}>Privacy</a>
+  <a href={paths.terms}>Terms</a>
+</nav>
+
+<style>
+  .legal {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1.5px solid var(--color-dust);
+    font: 600 0.8125rem var(--font-mono);
+  }
+
+  .legal a {
+    color: var(--color-ash);
+  }
+
+  .legal a:hover {
+    color: var(--color-ink);
+  }
+</style>
