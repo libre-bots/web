@@ -1,9 +1,12 @@
 import { spawn } from "node:child_process";
+import { once } from "node:events";
 import { readFile } from "node:fs/promises";
+import { createServer, type AddressInfo } from "node:net";
 import { setTimeout as sleep } from "node:timers/promises";
 
-const PORT = 4399;
-const ORIGIN = `http://localhost:${PORT}`;
+const HOST = "127.0.0.1";
+const PORT = await freePort();
+const ORIGIN = `http://${HOST}:${PORT}`;
 const SITE = "https://librebots.org";
 const STARTS = ["/", "/de/", "/docs/", "/de/docs/", "/roadmap", "/de/roadmap", "/starboard", "/de/starboard"];
 // Docs pages that moved; their old addresses have to keep working.
@@ -23,26 +26,44 @@ const NOT_BUILT_YET = new Set(
 );
 
 const root = new URL("..", import.meta.url);
+const sitemap = await readFile(new URL("dist/client/sitemap-0.xml", root), "utf8");
 const server = spawn(process.execPath, ["dist/server/entry.mjs"], {
   cwd: root,
-  env: { ...process.env, HOST: "127.0.0.1", PORT: String(PORT) },
-  stdio: "ignore",
+  env: { ...process.env, HOST, PORT: String(PORT) },
+  stdio: ["ignore", "ignore", "inherit"],
+});
+let exited = false;
+server.on("exit", () => {
+  exited = true;
 });
 
+async function freePort(): Promise<number> {
+  const probe = createServer().listen(0, HOST);
+  await once(probe, "listening");
+  const { port } = probe.address() as AddressInfo;
+  probe.close();
+  await once(probe, "close");
+  return port;
+}
+
+// Serving our own sitemap proves the answer comes from this build, not from another service on the port.
 async function waitForServer(): Promise<void> {
-  for (let attempt = 0; attempt < 50; attempt++) {
+  for (let attempt = 0; attempt < 50 && !exited; attempt++) {
     try {
-      await fetch(ORIGIN);
-      return;
-    } catch {
+      const response = await fetch(`${ORIGIN}/sitemap-0.xml`);
+      if (response.ok && (await response.text()) === sitemap) return;
+      throw new Error(`${ORIGIN} does not serve this build's sitemap`);
+    } catch (error) {
+      if (!(error instanceof TypeError)) throw error;
       await sleep(100);
     }
   }
-  throw new Error(`The built site did not start on ${ORIGIN}`);
+  throw new Error(
+    exited ? "The built site exited before it served a page" : `The built site did not start on ${ORIGIN}`,
+  );
 }
 
-async function sitemapPaths(): Promise<string[]> {
-  const sitemap = await readFile(new URL("dist/client/sitemap-0.xml", root), "utf8");
+function sitemapPaths(): string[] {
   return [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => new URL(loc ?? "/").pathname);
 }
 
@@ -91,7 +112,7 @@ async function crawl(starts: string[]): Promise<Map<string, string[]>> {
 
 try {
   await waitForServer();
-  const broken = await crawl([...new Set([...STARTS, ...MOVED, ...(await sitemapPaths())])]);
+  const broken = await crawl([...new Set([...STARTS, ...MOVED, ...sitemapPaths()])]);
   for (const [path, pages] of broken) console.error(`Broken: ${path}, linked from ${pages.join(", ")}`);
   process.exitCode = broken.size > 0 ? 1 : 0;
 } finally {
