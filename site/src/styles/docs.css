@@ -287,8 +287,8 @@ h1#_top {
 }
 
 .sl-markdown-content table:not(:where(.not-content *)) {
-  display: block;
-  overflow-x: auto;
+  display: table;
+  width: 100%;
   border: 1.5px solid var(--color-ink);
   border-radius: 10px;
   border-collapse: separate;
@@ -296,6 +296,13 @@ h1#_top {
   background: var(--lb-sheet);
   font-size: 1rem;
   line-height: 1.5;
+}
+
+@media (max-width: 50rem) {
+  .sl-markdown-content table:not(:where(.not-content *)) {
+    display: block;
+    overflow-x: auto;
+  }
 }
 
 .sl-markdown-content :is(th, td):not(:where(.not-content *)) {
