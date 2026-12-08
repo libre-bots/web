@@ -1,7 +1,7 @@
 ---
 title: Privacy policy
 description: What the official Libre Bots and this website store about you, why, for how long, and how to see or delete it.
-updated: 2026-12-08
+updated: "08-12-2026"
 ---
 
 This policy explains what the official Libre Bots and this website store about you, why, how long we keep it, and how

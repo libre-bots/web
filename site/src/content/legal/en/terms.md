@@ -1,7 +1,7 @@
 ---
 title: Terms of service
 description: The terms for using the official Libre Bots and this website, free bots run by volunteers.
-updated: 2026-12-08
+updated: "08-12-2026"
 ---
 
 These terms apply when you use the official Libre Bots or this website. They are short because the service is simple:

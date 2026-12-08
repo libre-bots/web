@@ -25,14 +25,24 @@ describe("the legal texts", () => {
     expect(LEGAL_DOCUMENTS).toContain(/\/(\w+)\.md$/.exec(path)?.[1]);
   });
 
-  it.each([null, 0, true, ""])("rejects %j as the last updated date", (updated) => {
+  it.each([
+    null,
+    0,
+    true,
+    "",
+    new Date("2026-12-08"),
+    "2026-12-08",
+    "8-12-2026",
+    "30-02-2026",
+    "31-04-2026",
+    "00-01-2026",
+  ])("rejects %j as the last updated date", (updated) => {
     expect(legalSchema.safeParse({ title: "Terms", description: "The terms.", updated }).success).toBe(false);
   });
 
-  it("accepts a date string and a date", () => {
-    const base = { title: "Terms", description: "The terms." };
+  it("reads DD-MM-YYYY as a UTC date", () => {
+    const { updated } = legalSchema.parse({ title: "Terms", description: "The terms.", updated: "29-02-2028" });
 
-    expect(legalSchema.parse({ ...base, updated: "2026-12-08" }).updated.getUTCDate()).toBe(8);
-    expect(legalSchema.parse({ ...base, updated: new Date("2026-12-08") }).updated.getUTCDate()).toBe(8);
+    expect(updated.toISOString()).toBe("2028-02-29T00:00:00.000Z");
   });
 });
