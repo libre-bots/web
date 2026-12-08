@@ -58,15 +58,10 @@
   }
 
   const tabClass = (current: boolean | undefined) => [
-    "flex h-[38px] items-center gap-2 rounded-control px-2.5 font-sans text-[18px] leading-none font-bold whitespace-nowrap no-underline",
+    "flex h-full items-center gap-1.5 bg-transparent px-2.5 font-sans text-[16px] leading-none font-semibold whitespace-nowrap no-underline",
     current
-      ? "bg-ink text-paper"
-      : [
-          "text-ink hover:shadow-[inset_0_0_0_2px_var(--color-ink)] aria-expanded:shadow-[inset_0_0_0_2px_var(--color-ink)]",
-          place === "bar"
-            ? "bg-sand hover:bg-paper aria-expanded:bg-paper"
-            : "bg-transparent hover:bg-sand aria-expanded:bg-sand",
-        ],
+      ? "text-ink shadow-[inset_0_-3px_0_var(--color-ink)]"
+      : "text-ash hover:text-ink hover:shadow-[inset_0_-2px_0_var(--color-fog)] aria-expanded:text-ink aria-expanded:shadow-[inset_0_-2px_0_var(--color-fog)]",
   ];
 </script>
 
@@ -83,21 +78,18 @@
   </ul>
 {/snippet}
 
-<nav bind:this={root} aria-label={label} class={["relative", className]}>
+<nav bind:this={root} aria-label={label} class={["relative", place === "bar" && "self-stretch", className]}>
   <ul
     bind:this={row}
-    class={[
-      "m-0 flex list-none items-center gap-1 p-0",
-      place === "menu" && "overflow-x-auto py-1 [scrollbar-width:none]",
-    ]}
+    class={["m-0 flex list-none gap-1 p-0", place === "bar" ? "h-full" : "h-11 overflow-x-auto [scrollbar-width:none]"]}
   >
     {#each tabs as tab, index (tab.label)}
-      <li class={["m-0 flex-none", place === "bar" && "relative"]}>
+      <li class={["m-0 flex flex-none", place === "bar" && "relative"]}>
         {#if "bots" in tab}
           <button
             bind:this={buttons[index]}
             type="button"
-            class={["cursor-pointer border-0 font-[inherit]", tabClass(tab.current)]}
+            class={["cursor-pointer border-0", tabClass(tab.current)]}
             aria-expanded={open === index}
             aria-current={tab.current ? "true" : "false"}
             onclick={() => (open = open === index ? null : index)}
@@ -105,8 +97,8 @@
             {tab.label}
             <svg
               viewBox="0 0 10 10"
-              width="12"
-              height="12"
+              width="11"
+              height="11"
               aria-hidden="true"
               class={["transition-transform", open === index && "rotate-180"]}
             >

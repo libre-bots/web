@@ -56,7 +56,7 @@
   --sl-color-red-low: #f8e0d8;
   --sl-color-red-high: var(--color-ink);
 
-  --sl-nav-height: 5.625rem;
+  --sl-nav-height: 5.375rem;
   --sl-sidebar-width: 17rem;
   --sl-content-width: 44rem;
   --sl-text-body: 1.0625rem;
@@ -94,7 +94,7 @@ body {
 }
 
 .sl-menu-button {
-  top: calc(38px + (52px - var(--sl-menu-button-size)) / 2);
+  top: calc(38px + (48px - var(--sl-menu-button-size)) / 2);
   inset-inline: 0.75rem auto;
   border: 2px solid var(--color-ink);
   border-radius: var(--radius-control);
@@ -124,14 +124,14 @@ site-search > button[data-open-modal]:hover {
   color: var(--color-ink);
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 900px) {
   site-search > button[data-open-modal] {
     width: clamp(150px, 17vw, 250px);
     padding-inline: 8px 3px;
   }
 }
 
-@media (max-width: 63.99rem) {
+@media (max-width: 899.98px) {
   site-search > button[data-open-modal] {
     width: 34px;
     justify-content: center;
@@ -186,19 +186,19 @@ starlight-lang-select select {
   color: var(--color-ink);
 }
 
-.sidebar-content a {
+.sidebar-content .top-level a {
   border-radius: var(--radius-control);
 }
 
-.sidebar-content a:not([aria-current="page"]):hover {
+.sidebar-content .top-level a:not([aria-current="page"]):hover {
   background: var(--color-shell);
 }
 
-.sidebar-content a[aria-current="page"] {
+.sidebar-content .top-level a[aria-current="page"] {
   font-weight: 700;
 }
 
-.sidebar-content a[aria-current="page"][href*="/docs/starboard/"] {
+.sidebar-content .top-level a[aria-current="page"][href*="/docs/starboard/"] {
   box-shadow: inset 4px 0 0 var(--color-starboard);
 }
 
