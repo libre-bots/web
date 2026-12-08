@@ -1,11 +1,172 @@
 @source "./";
 
+@custom-variant phone (@media (max-width: 760px));
+
 @theme {
-  --color-background: #2c2c2a;
-  --color-org: #f1efe8;
+  --color-night: #1b1b1a;
+  --color-coal: #1e1e1c;
+  --color-soot: #232321;
+  --color-ink: #2c2c2a;
+  --color-line: #3a3a37;
+  --color-ash: #4a4945;
+  --color-stone: #5f5e5a;
+  --color-pebble: #8a887f;
+  --color-fog: #a8a59a;
+  --color-rule: #cfcbbf;
+  --color-sand: #d9d6cc;
+  --color-dust: #dad7cc;
+  --color-shell: #e4e1d6;
+  --color-linen: #e9e6dc;
+  --color-paper: #f1efe8;
+
   --color-starboard: #ef9f27;
   --color-tickets: #5dcaa5;
   --color-moderation: #f0997b;
+  --color-welcome: #85b7eb;
   --color-giveaways: #ed93b1;
-  --color-unassigned: #afa9ec;
+  --color-community: #afa9ec;
+  --color-tools: #ceda84;
+
+  --font-sans: "Figtree Variable", Figtree, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Unbounded Variable", Unbounded, sans-serif;
+
+  --radius-control: 6px;
+  --radius-menu: 10px;
+  --radius-window: 12px;
+  --radius-panel: 14px;
+  --radius-dock: 20px;
+
+  --shadow-menu: 6px 6px 0 var(--color-night);
+  --shadow-window: 8px 8px 0 var(--color-night);
+  --shadow-dock: 0 6px 0 var(--color-night);
+  --shadow-panel: 12px 12px 0 var(--color-ink);
+  --shadow-card: 6px 6px 0 var(--color-ink);
+
+  --animate-blink: blink 6s infinite;
+  --animate-antenna: antenna 7s steps(1) infinite;
+  --animate-pop: pop 0.62s linear(0, 0.25 7%, 0.9 18%, 1.1 27%, 1.05 38%, 0.98 50%, 1.01 66%, 1) both;
+  --animate-shrink: shrink 0.2s ease-in forwards;
+  --animate-pin: pin 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  --animate-stripes: stripes 0.9s linear infinite;
+  --animate-hop: hop 0.42s ease-in-out infinite alternate;
+  --animate-cursor: cursor 1s steps(1) infinite;
+
+  @keyframes blink {
+    0%,
+    94%,
+    100% {
+      transform: scaleY(1);
+    }
+    96% {
+      transform: scaleY(0.1);
+    }
+  }
+  @keyframes antenna {
+    0% {
+      fill: var(--color-starboard);
+    }
+    14% {
+      fill: var(--color-tickets);
+    }
+    28% {
+      fill: var(--color-moderation);
+    }
+    42% {
+      fill: var(--color-giveaways);
+    }
+    57% {
+      fill: var(--color-welcome);
+    }
+    71% {
+      fill: var(--color-community);
+    }
+    85% {
+      fill: var(--color-tools);
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.04);
+      opacity: 0;
+    }
+    12% {
+      opacity: 1;
+    }
+  }
+  @keyframes shrink {
+    to {
+      transform: scale(0.04);
+      opacity: 0;
+    }
+  }
+  @keyframes pin {
+    from {
+      transform: translateY(-10px) scale(0.96);
+      opacity: 0;
+    }
+  }
+  @keyframes stripes {
+    to {
+      background-position: 17px 0;
+    }
+  }
+  @keyframes hop {
+    from {
+      transform: scale(1.1, 0.86);
+    }
+    to {
+      transform: translateY(-20px) rotate(-8deg);
+    }
+  }
+  @keyframes cursor {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+@utility blink {
+  animation: var(--animate-blink);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@utility stripes {
+  animation: var(--animate-stripes);
+  background-size: 17px 17px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  a:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 0;
+    box-shadow: 0 0 0 6px var(--color-paper);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }

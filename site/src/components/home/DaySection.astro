@@ -1,0 +1,24 @@
+---
+import DayTimeline from "./DayTimeline.svelte";
+---
+
+<section
+  id="day"
+  aria-labelledby="day-heading"
+  class="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,5fr)_minmax(0,6fr)] items-center gap-[clamp(28px,4vw,64px)] pt-[clamp(64px,8vw,120px)] phone:grid-cols-[minmax(0,1fr)]"
+>
+  <div>
+    <p class="font-mono text-[13px] text-stone">Notification Centre</p>
+    <h2
+      id="day-heading"
+      class="mt-2.5 font-display text-[clamp(34px,4.4vw,62px)] leading-[.95] font-extrabold tracking-[-.02em]"
+    >
+      A day on a busy server.
+    </h2>
+    <p class="mt-5 max-w-[27em] text-[17px] leading-normal">
+      Somebody joins, somebody raids, somebody needs help, somebody posts a GIF that deserves to live forever. One bot
+      per job, each taking its own shift.
+    </p>
+  </div>
+  <DayTimeline client:visible />
+</section>

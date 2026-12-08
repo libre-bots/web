@@ -1,0 +1,44 @@
+---
+import type { Paths } from "../../config";
+import Installer from "./Installer.svelte";
+
+interface Props {
+  paths: Paths;
+}
+
+const { paths } = Astro.props;
+---
+
+<section
+  id="install"
+  aria-labelledby="install-heading"
+  class="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,7fr)_minmax(0,5fr)] items-center gap-[clamp(28px,4vw,64px)] pt-[clamp(80px,10vw,150px)] phone:grid-cols-[minmax(0,1fr)]"
+>
+  <div class="col-start-2 row-start-1 phone:col-auto phone:row-auto">
+    <p class="font-mono text-[13px] text-stone">Installer</p>
+    <h2
+      id="install-heading"
+      class="mt-2.5 font-display text-[clamp(34px,4.4vw,62px)] leading-[.95] font-extrabold tracking-[-.02em]"
+    >
+      Ours or yours.
+    </h2>
+    <p class="mt-5 max-w-[27em] text-[17px] leading-normal">
+      Most servers just add the hosted bots: free, kept up to date, nothing to run. Prefer to own the whole stack? One
+      compose file starts the hub, its database and the bots on your machine.
+    </p>
+    <p class="mt-3 max-w-[27em] text-[15px] leading-normal text-ash">
+      The bots are Python on hikari, the hub is Go and talks to them over gRPC. Same bots either way.
+    </p>
+    <p class="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-semibold">
+      <a class="text-ink underline" href={paths.selfHosting}>
+        Self-hosting guide
+      </a>
+      <a class="text-ink underline" href={paths.github}>
+        GitHub
+      </a>
+    </p>
+  </div>
+  <div class="col-start-1 row-start-1 phone:col-auto phone:row-auto">
+    <Installer client:visible {paths} />
+  </div>
+</section>

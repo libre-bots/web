@@ -1,0 +1,31 @@
+---
+import type { Paths } from "../../config";
+import AppStore from "./AppStore.svelte";
+
+interface Props {
+  paths: Paths;
+}
+
+const { paths } = Astro.props;
+---
+
+<section id="store" aria-labelledby="store-heading" class="mx-auto max-w-[1240px] pt-[clamp(80px,10vw,150px)]">
+  <div class="mb-[clamp(24px,3vw,40px)] flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+    <div>
+      <p class="font-mono text-[13px] text-stone">~/Applications/App Store</p>
+      <h2
+        id="store-heading"
+        class="mt-2.5 font-display text-[clamp(34px,4.6vw,66px)] leading-[.95] font-extrabold tracking-[-.02em]"
+      >
+        Pick the jobs
+        <br />
+        you need.
+      </h2>
+    </div>
+    <p class="max-w-[27em] text-[17px] leading-normal">
+      Each bot does one job and does all of it. Here's the short version of each; the full feature list lives on its own
+      page, and search finds any of them.
+    </p>
+  </div>
+  <AppStore client:visible {paths} />
+</section>

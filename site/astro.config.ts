@@ -12,6 +12,16 @@ export default defineConfig({
     locales: ["en", "de"],
     routing: { prefixDefaultLocale: false },
   },
-  integrations: [svelte({ compilerOptions: { runes: true } }), starlight({ title: "Libre Bots" })],
-  vite: { plugins: [tailwindcss()] },
+  integrations: [
+    svelte({ compilerOptions: { runes: true } }),
+    starlight({
+      favicon: "/favicon.svg",
+      head: [
+        { tag: "link", attrs: { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" } },
+        { tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } },
+      ],
+      title: "Libre Bots",
+    }),
+  ],
+  vite: { plugins: [tailwindcss()], ssr: { noExternal: ["@librebots/ui", /^@fontsource-variable\//] } },
 });

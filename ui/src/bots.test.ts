@@ -1,0 +1,42 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { BOTS, ORG, findBot } from "./bots";
+
+describe("the bot registry", () => {
+  it("lists the seven bots once each, Starboard first", () => {
+    expect(BOTS.map((bot) => bot.slug)).toEqual([
+      "starboard",
+      "tickets",
+      "moderation",
+      "welcome",
+      "giveaways",
+      "community",
+      "tools",
+    ]);
+  });
+
+  it("names every bot Libre plus its short name", () => {
+    for (const bot of BOTS) expect(bot.name).toBe(`Libre${bot.short}`);
+  });
+
+  it("marks only Starboard as in development", () => {
+    expect(BOTS.filter((bot) => bot.state === "in development").map((bot) => bot.slug)).toEqual(["starboard"]);
+  });
+
+  it("gives every logo a body and two eyes", () => {
+    for (const { logo } of [...BOTS, ORG]) {
+      expect(logo.body).toMatch(/^M/);
+      expect(logo.eyes.match(/M/g)).toHaveLength(2);
+    }
+  });
+
+  it("keeps the colours in step with the theme tokens", () => {
+    const theme = readFileSync(join(import.meta.dirname, "theme.css"), "utf8");
+    for (const bot of BOTS) expect(theme).toContain(`--color-${bot.slug}: ${bot.colour};`);
+  });
+
+  it("finds a bot by its slug", () => {
+    expect(findBot("welcome").name).toBe("LibreWelcome");
+  });
+});

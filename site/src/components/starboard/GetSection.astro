@@ -1,0 +1,58 @@
+---
+interface Props {
+  addToDiscord: string;
+  selfHosting: string;
+  github: string;
+}
+
+const { addToDiscord, selfHosting, github } = Astro.props;
+const heading = "font-display text-xl leading-[1.15] font-extrabold";
+const code = "font-mono text-sm font-semibold";
+---
+
+<section id="get" aria-labelledby="get-heading" class="mx-auto max-w-[1240px] py-[clamp(64px,7vw,104px)]">
+  <div class="overflow-hidden rounded-panel border-2 border-ink bg-paper shadow-panel">
+    <div
+      class="flex h-[38px] items-center bg-ink px-3 font-mono text-xs font-semibold text-paper"
+      style="background-image:repeating-linear-gradient(180deg,#f1efe824 0 2px,transparent 2px 5px)"
+    >
+      <span class="flex-1 text-center">
+        <span id="get-heading" class="rounded-control bg-ink px-3 py-[3px]">
+          Get LibreStarboard
+        </span>
+      </span>
+    </div>
+    <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] phone:grid-cols-[minmax(0,1fr)]">
+      <div class="border-r-2 border-dust p-[clamp(18px,2.4vw,28px)] phone:border-r-0 phone:border-b-2">
+        <h3 class={heading}>Hosted by us</h3>
+        <p class="mt-2 mb-3.5 text-[15.5px] leading-normal">
+          Add it, then <code class={code}>/settings board</code>. Nothing to run.
+        </p>
+        <p class="flex flex-wrap items-center gap-x-3.5 gap-y-2.5">
+          <a
+            class="rounded-menu border-2 border-ink bg-starboard px-4 py-[9px] font-bold text-ink no-underline shadow-[4px_4px_0_#2c2c2a] transition-transform duration-[250ms] ease-[cubic-bezier(.3,1.7,.5,1)] hover:-translate-y-[3px]"
+            href={addToDiscord}
+          >
+            Add to Discord
+          </a>
+          <span class="font-mono text-xs text-ash">not open yet</span>
+        </p>
+      </div>
+      <div class="min-w-0 p-[clamp(18px,2.4vw,28px)]">
+        <h3 class={heading}>On your own server</h3>
+        <p class="mt-2 mb-3 text-[15.5px] leading-normal">MIT. Runs next to the hub and its database.</p>
+        <p class="overflow-x-auto rounded-lg bg-coal px-3 py-2 font-mono text-[13px] whitespace-nowrap text-sand">
+          <span class="text-starboard">$</span> docker compose up
+        </p>
+        <p class="mt-3 flex flex-wrap gap-x-[18px] gap-y-1.5 font-semibold">
+          <a class="text-ink underline" href={selfHosting}>
+            Self-hosting guide
+          </a>
+          <a class="text-ink underline" href={github}>
+            {github.replace(/^https:\/\//, "")}
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

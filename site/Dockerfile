@@ -8,6 +8,7 @@ COPY dashboard/package.json dashboard/
 RUN pnpm install --frozen-lockfile --filter @librebots/site...
 COPY ui ui
 COPY site site
+COPY roadmap roadmap
 RUN pnpm --filter @librebots/site run build \
     && pnpm --filter @librebots/site deploy --prod /deploy
 
