@@ -16,9 +16,9 @@ const pagePaths = (entries: Entry[]): string[] =>
 
 describe("docsTopic", () => {
   it.each([
-    ["/docs/general/", { tab: "general" }],
-    ["/docs/general/permissions/", { tab: "general" }],
-    ["/de/docs/general/languages/", { tab: "general" }],
+    ["/docs/getting-started/", { tab: "getting-started" }],
+    ["/docs/getting-started/permissions/", { tab: "getting-started" }],
+    ["/de/docs/getting-started/languages/", { tab: "getting-started" }],
     ["/docs/self-hosting/updating/", { tab: "self-hosting" }],
     ["/docs/reference/hub/starboard-v1/entry-service/", { tab: "reference" }],
     ["/docs/starboard/", { tab: "bots", bot: "starboard" }],
@@ -27,7 +27,7 @@ describe("docsTopic", () => {
     expect(docsTopic(path)).toEqual(topic);
   });
 
-  it.each(["/docs/", "/de/docs/", "/starboard", "/docs/starboardx/", "/docs/tickets/", "/roadmap"])(
+  it.each(["/docs/", "/de/docs/", "/starboard", "/docs/starboardx/", "/docs/tickets/", "/docs/general/", "/roadmap"])(
     "gives %s no topic",
     (path) => {
       expect(docsTopic(path)).toBeUndefined();
@@ -45,7 +45,7 @@ describe("docsTabs", () => {
   it("marks the current tab and calls the bot tab Bots outside a bot's docs", () => {
     const tabs = docsTabs("/docs/self-hosting/updating/", undefined);
 
-    expect(tabs.map(({ label }) => label)).toEqual(["General", "Bots", "Self-hosting", "Reference"]);
+    expect(tabs.map(({ label }) => label)).toEqual(["Getting started", "Bots", "Self-hosting", "Reference"]);
     expect(tabs.filter(({ current }) => current).map(({ label }) => label)).toEqual(["Self-hosting"]);
   });
 
@@ -59,7 +59,7 @@ describe("docsTabs", () => {
   });
 
   it("leads to a bot's docs or, while it is planned, to the roadmap, in the page's locale", () => {
-    const bots = docsTabs("/de/docs/general/", "de")[1];
+    const bots = docsTabs("/de/docs/getting-started/", "de")[1];
     const hrefs = bots && "bots" in bots ? Object.fromEntries(bots.bots.map(({ bot, href }) => [bot.slug, href])) : {};
 
     expect(hrefs).toMatchObject({ starboard: "/de/docs/starboard/", tickets: "/de/roadmap", tools: "/de/roadmap" });

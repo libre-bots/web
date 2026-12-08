@@ -1,4 +1,4 @@
-import { GENERAL_PAGES, defineBotDocs } from "./bot-docs";
+import { GETTING_STARTED_PAGES, defineBotDocs } from "./bot-docs";
 
 const MANAGERS = "Members with Manage Server";
 const ON_OR_OFF = "On or off";
@@ -6,7 +6,7 @@ const ON_OR_OFF = "On or off";
 export const STARBOARD_DOCS = defineBotDocs({
   bot: "starboard",
   pages: {
-    ...GENERAL_PAGES,
+    ...GETTING_STARTED_PAGES,
     overview: { title: "Overview", path: "starboard/" },
     board: { title: "Board and channel", path: "starboard/board/" },
     counting: { title: "Counting", path: "starboard/counting/" },

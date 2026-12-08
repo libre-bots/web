@@ -2,10 +2,10 @@ import type { TopicTab } from "@librebots/ui";
 import { BOTS, findBot, type BotSlug } from "@librebots/ui/bots";
 import { sitePaths } from "../../config";
 import { referenceSidebar } from "../reference/pages";
-import { GENERAL_PAGES, botDocsPage, docsSlug, type BotDocs, type DocsPage } from "./bot-docs";
+import { GETTING_STARTED_PAGES, botDocsPage, docsSlug, type BotDocs, type DocsPage } from "./bot-docs";
 import { STARBOARD_DOCS } from "./starboard";
 
-export type DocsTab = "general" | "bots" | "self-hosting" | "reference";
+export type DocsTab = "getting-started" | "bots" | "self-hosting" | "reference";
 
 /** The tab a docs page belongs to and, under Bots, whose docs it is. */
 export interface DocsTopic {
@@ -14,7 +14,7 @@ export interface DocsTopic {
 }
 
 const BOT_DOCS: readonly BotDocs[] = [STARBOARD_DOCS];
-const FOLDER_TABS = ["general", "self-hosting", "reference"] as const satisfies readonly DocsTab[];
+const FOLDER_TABS = ["getting-started", "self-hosting", "reference"] as const satisfies readonly DocsTab[];
 
 /** The topic of the page at `pathname`, from its folder below `/docs/` or `/de/docs/`. */
 export function docsTopic(pathname: string): DocsTopic | undefined {
@@ -31,7 +31,7 @@ export function docsTabs(pathname: string, locale: string | undefined): TopicTab
   const paths = sitePaths(locale);
   const topic = docsTopic(pathname);
   return [
-    { label: "General", href: paths.general, current: topic?.tab === "general" },
+    { label: "Getting started", href: paths.gettingStarted, current: topic?.tab === "getting-started" },
     {
       label: topic?.bot ? findBot(topic.bot).name : "Bots",
       current: topic?.tab === "bots",
@@ -63,10 +63,10 @@ const defaultPaths = sitePaths(undefined);
 /** Each topic's sidebar, as `starlight-sidebar-topics` takes it, with the topic `docsTopic` gives its pages. */
 export const SIDEBAR_TOPICS = [
   {
-    topic: { tab: "general" } satisfies DocsTopic,
-    label: "General",
-    link: defaultPaths.general,
-    items: Object.values(GENERAL_PAGES).map((page) => item(page)),
+    topic: { tab: "getting-started" } satisfies DocsTopic,
+    label: "Getting started",
+    link: defaultPaths.gettingStarted,
+    items: Object.values(GETTING_STARTED_PAGES).map((page) => item(page)),
   },
   ...BOT_DOCS.map((docs) => ({
     topic: { tab: "bots", bot: docs.bot } satisfies DocsTopic,

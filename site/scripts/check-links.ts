@@ -7,7 +7,15 @@ const ORIGIN = `http://localhost:${PORT}`;
 const SITE = "https://librebots.org";
 const STARTS = ["/", "/de/", "/docs/", "/de/docs/", "/roadmap", "/de/roadmap", "/starboard", "/de/starboard"];
 // Docs pages that moved; their old addresses have to keep working.
-const MOVED = ["/docs/getting-started/", "/docs/starboard/getting-started/"].flatMap((path) => [path, `/de${path}`]);
+const MOVED = [
+  "/docs/general/",
+  "/docs/general/add-a-bot/",
+  "/docs/general/permissions/",
+  "/docs/general/info/",
+  "/docs/general/privacy/",
+  "/docs/general/languages/",
+  "/docs/starboard/getting-started/",
+].flatMap((path) => [path, `/de${path}`]);
 // Linked from every page, but their pages are not built yet.
 const NOT_BUILT_YET = new Set(
   ["/privacy", "/tickets", "/moderation", "/welcome", "/giveaways", "/community", "/tools"].flatMap((path) => [

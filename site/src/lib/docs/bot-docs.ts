@@ -47,13 +47,13 @@ export interface BotDocs<Page extends string = string> {
   wishes: readonly BotWish<NoInfer<Page>>[];
 }
 
-export const GENERAL_PAGES = {
-  start: { title: "Getting started", path: "general/" },
-  add: { title: "Add a bot", path: "general/add-a-bot/" },
-  permissions: { title: "Permissions", path: "general/permissions/" },
-  info: { title: "/info", path: "general/info/" },
-  privacy: { title: "/privacy", path: "general/privacy/" },
-  languages: { title: "Languages", path: "general/languages/" },
+export const GETTING_STARTED_PAGES = {
+  start: { title: "Overview", path: "getting-started/" },
+  add: { title: "Add a bot", path: "getting-started/add-a-bot/" },
+  permissions: { title: "Permissions", path: "getting-started/permissions/" },
+  info: { title: "/info", path: "getting-started/info/" },
+  privacy: { title: "/privacy", path: "getting-started/privacy/" },
+  languages: { title: "Languages", path: "getting-started/languages/" },
 } as const satisfies Record<string, DocsPage>;
 
 export function defineBotDocs<const Page extends string>(docs: BotDocs<Page>): BotDocs<Page> {

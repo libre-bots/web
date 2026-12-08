@@ -9,6 +9,16 @@ import { CODE_THEME } from "./src/lib/docs/code-theme";
 import { slashCommands } from "./src/lib/docs/slash-commands";
 import { SIDEBAR_TOPICS } from "./src/lib/docs/topics";
 
+const movedPages = {
+  "/docs/general": "/docs/getting-started/",
+  "/docs/general/add-a-bot": "/docs/getting-started/add-a-bot/",
+  "/docs/general/permissions": "/docs/getting-started/permissions/",
+  "/docs/general/info": "/docs/getting-started/info/",
+  "/docs/general/privacy": "/docs/getting-started/privacy/",
+  "/docs/general/languages": "/docs/getting-started/languages/",
+  "/docs/starboard/getting-started": "/docs/starboard/",
+};
+
 export default defineConfig({
   site: "https://librebots.org",
   adapter: node({ mode: "standalone" }),
@@ -17,12 +27,12 @@ export default defineConfig({
     locales: ["en", "de"],
     routing: { prefixDefaultLocale: false },
   },
-  redirects: {
-    "/docs/getting-started": "/docs/general/",
-    "/de/docs/getting-started": "/de/docs/general/",
-    "/docs/starboard/getting-started": "/docs/starboard/",
-    "/de/docs/starboard/getting-started": "/de/docs/starboard/",
-  },
+  redirects: Object.fromEntries(
+    Object.entries(movedPages).flatMap(([from, to]) => [
+      [from, to],
+      [`/de${from}`, `/de${to}`],
+    ]),
+  ),
   markdown: { processor: satteri({ hastPlugins: [slashCommands] }) },
   integrations: [
     svelte({ compilerOptions: { runes: true } }),

@@ -8,7 +8,7 @@ const props = {
   label: "Docs topics",
   place: "bar" as const,
   tabs: [
-    { label: "General", href: "/docs/general/" },
+    { label: "Getting started", href: "/docs/getting-started/" },
     {
       label: "LibreStarboard",
       current: true,
@@ -22,7 +22,7 @@ describe("TopicTabs", () => {
   it("marks the current tab", () => {
     render(TopicTabs, props);
 
-    expect(screen.getByRole("link", { name: "General" })).toHaveAttribute("aria-current", "false");
+    expect(screen.getByRole("link", { name: "Getting started" })).toHaveAttribute("aria-current", "false");
     expect(screen.getByRole("button", { name: /LibreStarboard/ })).toHaveAttribute("aria-current", "true");
   });
 

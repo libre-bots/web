@@ -20,7 +20,7 @@ export interface Paths {
   home: string;
   roadmap: string;
   docs: string;
-  general: string;
+  gettingStarted: string;
   selfHosting: string;
   kit: string;
   privacy: string;
@@ -37,7 +37,7 @@ export function sitePaths(locale: string | undefined): Paths {
     home: `${prefix}/`,
     roadmap: `${prefix}/roadmap`,
     docs: `${prefix}/docs/`,
-    general: `${prefix}/docs/general/`,
+    gettingStarted: `${prefix}/docs/getting-started/`,
     selfHosting: `${prefix}/docs/self-hosting/`,
     kit: `${prefix}/docs/reference/kit/`,
     privacy: `${prefix}/privacy`,
