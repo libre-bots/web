@@ -1,0 +1,374 @@
+@layer base, starlight, theme, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@librebots/ui/theme.css";
+
+:root {
+  color-scheme: light;
+
+  --lb-reading: #faf8f2;
+  --lb-sheet: #fffdf6;
+  --lb-well: #efede5;
+
+  --sl-font: var(--font-sans);
+  --sl-font-mono: var(--font-mono);
+
+  --sl-color-white: var(--color-ink);
+  --sl-color-gray-1: var(--color-line);
+  --sl-color-gray-2: var(--color-ash);
+  --sl-color-gray-3: var(--color-stone);
+  --sl-color-gray-4: var(--color-pebble);
+  --sl-color-gray-5: var(--color-rule);
+  --sl-color-gray-6: var(--color-shell);
+  --sl-color-gray-7: var(--lb-well);
+  --sl-color-black: var(--lb-reading);
+
+  --sl-color-accent-low: #fac775;
+  --sl-color-accent: var(--color-ink);
+  --sl-color-accent-high: var(--color-ink);
+  --sl-color-text: var(--color-ink);
+  --sl-color-text-accent: var(--color-ink);
+  --sl-color-text-invert: var(--color-paper);
+  --sl-color-bg: var(--lb-reading);
+  --sl-color-bg-nav: var(--color-paper);
+  --sl-color-bg-sidebar: var(--color-paper);
+  --sl-color-bg-inline-code: var(--lb-well);
+  --sl-color-bg-accent: var(--color-ink);
+  --sl-color-hairline-light: var(--color-dust);
+  --sl-color-hairline: var(--color-dust);
+  --sl-color-hairline-shade: var(--color-dust);
+  --sl-color-backdrop-overlay: #1b1b1aa6;
+
+  --sl-color-blue: var(--color-welcome);
+  --sl-color-blue-low: #edf2f7;
+  --sl-color-blue-high: var(--color-ink);
+  --sl-color-purple: var(--color-community);
+  --sl-color-purple-low: #f0eefb;
+  --sl-color-purple-high: var(--color-ink);
+  --sl-color-green: var(--color-tickets);
+  --sl-color-green-low: #e4f5ee;
+  --sl-color-green-high: var(--color-ink);
+  --sl-color-orange: var(--color-moderation);
+  --sl-color-orange-low: #faede6;
+  --sl-color-orange-high: var(--color-ink);
+  --sl-color-red: #d9573b;
+  --sl-color-red-low: #f8e0d8;
+  --sl-color-red-high: var(--color-ink);
+
+  --sl-nav-height: 5.125rem;
+  --sl-sidebar-width: 17rem;
+  --sl-content-width: 44rem;
+  --sl-text-body: 1.0625rem;
+  --sl-text-code: 0.875rem;
+  --sl-line-height: 1.7;
+  --sl-text-h1: clamp(2rem, 3.4vw, 2.875rem);
+  --sl-text-h2: clamp(1.3125rem, 1.9vw, 1.5625rem);
+  --sl-text-h3: 1.1875rem;
+  --sl-text-h4: 1.0625rem;
+}
+
+@layer base {
+  /* The menu bar expects Tailwind's preflight, which the docs leave out for Starlight's own reset. */
+  .page > .header astro-island button {
+    border: 0 solid;
+    background: transparent;
+  }
+
+  .page > .header astro-island :is(ul, p) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+body {
+  background: var(--sl-color-bg);
+  font-family: var(--__sl-font);
+}
+
+.page > .header {
+  padding: 0;
+  border: 0;
+  background: var(--color-paper);
+}
+
+.sl-menu-button {
+  top: calc(38px + (44px - var(--sl-menu-button-size)) / 2);
+  inset-inline: 0.75rem auto;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-control);
+  padding: 0.375rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+.sl-menu-button:has(~ :popover-open) {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+site-search > button[data-open-modal] {
+  flex: none;
+  height: 28px;
+  border: 2px solid var(--color-fog);
+  border-radius: 7px;
+  background: var(--lb-sheet);
+  color: var(--color-stone);
+  font: 400 13px var(--font-mono);
+}
+
+site-search > button[data-open-modal]:hover {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+@media (min-width: 50rem) {
+  site-search > button[data-open-modal] {
+    width: clamp(150px, 17vw, 250px);
+    padding-inline: 8px 3px;
+  }
+}
+
+@media (max-width: 49.99rem) {
+  site-search > button[data-open-modal] {
+    width: 34px;
+    justify-content: center;
+    font-size: 1rem;
+  }
+}
+
+site-search > button[data-open-modal] kbd {
+  border: 1.5px solid #b4b1a6;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 600 10.5px/15px var(--font-mono);
+}
+
+site-search dialog {
+  border: 2px solid var(--color-night);
+  background: var(--color-paper);
+}
+
+@media (min-width: 50rem) {
+  site-search dialog {
+    border-radius: var(--radius-window);
+    box-shadow: var(--shadow-window);
+  }
+}
+
+#starlight__search {
+  --pagefind-ui-background: var(--lb-sheet);
+  --pagefind-ui-border: var(--color-ink);
+  --pagefind-ui-border-width: 2px;
+  --pagefind-ui-border-radius: 8px;
+  --pagefind-ui-tag: var(--color-shell);
+}
+
+starlight-lang-select select {
+  width: 7.5rem;
+  font: 600 12px var(--font-mono);
+}
+
+.sidebar-content {
+  font-size: 0.9375rem;
+}
+
+.sidebar-content .top-level > li > details > summary .group-label > .large {
+  font: 600 11.5px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.sidebar-content a {
+  border-radius: var(--radius-control);
+}
+
+.sidebar-content a:not([aria-current="page"]):hover {
+  background: var(--color-shell);
+}
+
+.sidebar-content a[aria-current="page"] {
+  font-weight: 700;
+}
+
+.sidebar-content a[aria-current="page"][href*="/docs/starboard/"] {
+  box-shadow: inset 4px 0 0 var(--color-starboard);
+}
+
+.sidebar-content .sl-badge {
+  border-radius: 99px;
+  font: 600 10px/16px var(--font-mono);
+}
+
+.sidebar-content .lb-badge-planned {
+  border: 1.5px solid #b4b1a6;
+  background: transparent;
+  color: var(--color-ash);
+}
+
+.sidebar-content .lb-badge-hint {
+  border: 0;
+  background: transparent;
+  color: var(--color-stone);
+  font: 400 11.5px var(--font-mono);
+}
+
+.content-panel + .content-panel {
+  border-top-color: var(--color-dust);
+}
+
+.sl-markdown-content :is(h1, h2) {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+h1#_top {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.sl-markdown-content .sl-heading-wrapper.level-h2 {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1.5px solid var(--color-dust);
+}
+
+.sl-markdown-content h2:not(:where(.not-content *)) {
+  font-weight: 500;
+}
+
+.sl-markdown-content h3:not(:where(.not-content *)) {
+  font-weight: 700;
+}
+
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--color-ink);
+  text-decoration-color: var(--color-fog);
+  text-underline-offset: 3px;
+}
+
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+  text-decoration-color: var(--color-ink);
+}
+
+.sl-markdown-content .lead {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--color-line);
+}
+
+.sl-markdown-content code:not(:where(.not-content *, pre *)) {
+  padding: 1px 5px;
+  border: 1px solid var(--color-dust);
+  border-radius: 5px;
+  font-size: 0.86em;
+}
+
+.sl-markdown-content td:first-child > code {
+  white-space: nowrap;
+}
+
+.sl-markdown-content code.lb-command:not(:where(pre *)) {
+  padding: 2px 7px;
+  border: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lb-command .lb-slash {
+  color: var(--color-starboard);
+}
+
+.sl-markdown-content table:not(:where(.not-content *)) {
+  display: block;
+  overflow-x: auto;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 10px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--lb-sheet);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+  padding: 0.625rem 0.875rem;
+  border-bottom: 1.5px solid var(--color-dust);
+}
+
+.sl-markdown-content tr:last-child > td:not(:where(.not-content *)) {
+  border-bottom: 0;
+}
+
+.sl-markdown-content th:not(:where(.not-content *)) {
+  border-bottom-color: var(--color-ink);
+  background: var(--lb-well);
+  font: 600 11.5px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.starlight-aside {
+  border: 1.5px solid var(--color-ink);
+  border-inline-start: 6px solid var(--sl-color-asides-border);
+  border-radius: 10px;
+  color: var(--color-ink);
+}
+
+.starlight-aside__title {
+  font: 600 11.5px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.starlight-aside__content {
+  font-size: 1rem;
+}
+
+.sl-steps > li::before {
+  border: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font: 600 13px var(--font-mono);
+  line-height: var(--bullet-size);
+}
+
+.sl-steps > li::after {
+  background: var(--color-dust);
+}
+
+starlight-tabs [role="tablist"] {
+  border-bottom-color: var(--color-dust);
+}
+
+starlight-tabs [role="tab"][aria-selected="true"] {
+  border-color: var(--color-ink);
+  font-weight: 700;
+}
+
+.sl-link-card,
+.pagination-links > a {
+  border: 1.5px solid var(--color-ink);
+  border-radius: 10px;
+  background: var(--lb-sheet);
+  box-shadow: none;
+}
+
+.sl-link-card:hover,
+.pagination-links > a:hover {
+  border-color: var(--color-ink);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+.pagination-links > a .link-title {
+  color: var(--color-ink);
+  font-weight: 700;
+}

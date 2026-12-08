@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings"
+    "check": "astro check && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "links": "node scripts/check-links.ts"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.15",
@@ -18,6 +19,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@astrojs/markdown-satteri": "^0.4.10",
     "@librebots/ui": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
     "svelte-check": "^4.7.9",
