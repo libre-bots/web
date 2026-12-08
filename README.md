@@ -5,6 +5,7 @@ The website and the dashboard of Libre Bots, in one pnpm workspace:
 - `site/`: the website at `librebots.org`, built with Astro. It holds the home page, a page per bot and the
   documentation, which Starlight serves under `/docs`. English is at the root and German under `/de/`; a page without
   a German version shows the English one with a notice. Pages are prerendered, except the roadmap, which is rendered on each request; the Node adapter serves both.
+  The docs pages are MDX files in `site/src/content/docs/docs/`; their sidebar is in `site/astro.config.ts`.
 - `dashboard/`: the dashboard, a SvelteKit app served by the Node adapter.
 - `ui/`: the Svelte components and the brand colours both use, as Tailwind theme tokens in `ui/src/theme.css`.
 
@@ -44,6 +45,8 @@ pnpm install
 - `make lint`: Prettier, ESLint, `astro check`, `svelte-check` and actionlint
 - `make test`: the Vitest tests of every package
 - `make build`: builds the site into `site/dist` and the dashboard into `dashboard/build`
+- `make links`: builds, serves the built site and fails on any internal link that does not resolve, apart from
+  the pages not built yet that `site/scripts/check-links.ts` names
 
 Each app has an image, built from the repository root:
 

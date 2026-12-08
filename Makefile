@@ -1,4 +1,4 @@
-.PHONY: lint test build
+.PHONY: lint test build links
 
 lint:
 	pnpm exec prettier --check .
@@ -11,3 +11,6 @@ test:
 
 build:
 	pnpm --recursive run build
+
+links: build
+	pnpm --filter @librebots/site run links
