@@ -5,8 +5,9 @@ export const GITHUB_URL = "https://github.com/libre-bots";
 /** The roadmap's data on `main`, read by the live site so a status change needs no release. */
 export const ROADMAP_URL = "https://raw.githubusercontent.com/libre-bots/web/main/roadmap/roadmap.yaml";
 
-// Placeholders until the community server and the public bot application exist.
-export const DISCORD_URL = "#";
+export const DISCORD_URL = "https://discord.librebots.org/";
+
+// Placeholder until the public bot application exists.
 export const ADD_TO_DISCORD_URL = "#";
 
 export const SERVER_COUNT_PLACEHOLDER = "[N]";
