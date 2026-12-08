@@ -25,6 +25,7 @@ export interface Paths {
   selfHosting: string;
   kit: string;
   privacy: string;
+  terms: string;
   discord: string;
   github: string;
   bots: Record<BotSlug, string>;
@@ -42,6 +43,7 @@ export function sitePaths(locale: string | undefined): Paths {
     selfHosting: `${prefix}/docs/self-hosting/`,
     kit: `${prefix}/docs/reference/kit/`,
     privacy: `${prefix}/privacy`,
+    terms: `${prefix}/terms`,
     discord: DISCORD_URL,
     github: GITHUB_URL,
     bots: {
@@ -67,6 +69,7 @@ export function footerLinks(paths: Paths): FooterLink[] {
     { label: "Discord", href: paths.discord },
     { label: "GitHub", href: paths.github },
     { label: "Privacy", href: paths.privacy },
+    { label: "Terms", href: paths.terms },
   ];
 }
 

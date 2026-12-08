@@ -8,7 +8,20 @@ const HOST = "127.0.0.1";
 const PORT = await freePort();
 const ORIGIN = `http://${HOST}:${PORT}`;
 const SITE = "https://librebots.org";
-const STARTS = ["/", "/de/", "/docs/", "/de/docs/", "/roadmap", "/de/roadmap", "/starboard", "/de/starboard"];
+const STARTS = [
+  "/",
+  "/de/",
+  "/docs/",
+  "/de/docs/",
+  "/roadmap",
+  "/de/roadmap",
+  "/starboard",
+  "/de/starboard",
+  "/privacy",
+  "/de/privacy",
+  "/terms",
+  "/de/terms",
+];
 // Docs pages that moved; their old addresses have to keep working.
 const MOVED = [
   "/docs/general/",
@@ -19,10 +32,7 @@ const MOVED = [
 ].flatMap((path) => [path, `/de${path}`]);
 // Linked from every page, but their pages are not built yet.
 const NOT_BUILT_YET = new Set(
-  ["/privacy", "/tickets", "/moderation", "/welcome", "/giveaways", "/community", "/tools"].flatMap((path) => [
-    path,
-    `/de${path}`,
-  ]),
+  ["/tickets", "/moderation", "/welcome", "/giveaways", "/community", "/tools"].flatMap((path) => [path, `/de${path}`]),
 );
 
 const root = new URL("..", import.meta.url);
