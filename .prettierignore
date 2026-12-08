@@ -1,1 +1,3 @@
 pnpm-lock.yaml
+site/src/lib/reference/kit.json
+site/src/lib/reference/hub.json
