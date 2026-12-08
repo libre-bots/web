@@ -234,7 +234,7 @@
         <span class="flex gap-3.5 font-sans text-[13.5px] font-semibold">
           {#if current && current.slug !== "every"}
             <a class="text-ink underline" href={paths.bots[current.slug]}>{current.short} page</a>
-            <a class="text-ink underline" href="{paths.docs}{current.slug}/">Docs</a>
+            <a class="text-ink underline" href={paths.botDocs[current.slug] ?? paths.docs}>Docs</a>
           {:else}
             <a class="text-ink underline" href={paths.docs}>Docs</a>
           {/if}

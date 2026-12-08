@@ -25,6 +25,7 @@ export interface Paths {
   discord: string;
   github: string;
   bots: Record<BotSlug, string>;
+  botDocs: Partial<Record<BotSlug, string>>;
 }
 
 /** The links of the site, under `/de/` for German pages. */
@@ -35,7 +36,7 @@ export function sitePaths(locale: string | undefined): Paths {
     roadmap: `${prefix}/roadmap`,
     docs: `${prefix}/docs/`,
     selfHosting: `${prefix}/docs/self-hosting/`,
-    kit: `${prefix}/docs/kit/`,
+    kit: `${prefix}/docs/reference/kit/`,
     privacy: `${prefix}/privacy`,
     discord: DISCORD_URL,
     github: GITHUB_URL,
@@ -48,5 +49,6 @@ export function sitePaths(locale: string | undefined): Paths {
       community: `${prefix}/community`,
       tools: `${prefix}/tools`,
     },
+    botDocs: { starboard: `${prefix}/docs/starboard/` },
   };
 }
