@@ -32,7 +32,7 @@ const untranslated = Astro.currentLocale !== lang;
         Diese Seite ist noch nicht übersetzt.
       </p>
     )}
-    <div lang={lang} class="w-full overflow-x-hidden">
+    <div lang={lang} class="w-full overflow-x-clip">
       <slot />
     </div>
     <script>

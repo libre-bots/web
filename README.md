@@ -33,6 +33,20 @@ features:
 To change a status, edit the `status` of that feature and commit to `main`. `make test` checks the file against the
 schema in `site/src/lib/roadmap/schema.ts`; an invalid file on `main` is ignored by the live site, not shown.
 
+## The privacy policy and the terms
+
+The privacy policy at `/privacy` and the terms of service at `/terms` are Markdown files in
+`site/src/content/legal/`, one per document and language: `en/privacy.md` and `en/terms.md`. To change one, edit its
+text and set `updated` in its frontmatter to the day of the change; the page shows that date as "Last updated".
+`make test` checks that every file has a `title`, a `description` and an `updated` date.
+
+A German version goes into `de/privacy.md` or `de/terms.md` with the same frontmatter. Until one exists, `/de/privacy`
+and `/de/terms` show the English text with the "not translated" notice.
+
+The "Access logs" item under "This website" in `en/privacy.md` has a note above its list, which the page does not
+show; change the item if the reverse proxy starts logging IP addresses. The official bots set `PRIVACY_POLICY_URL` to
+`https://librebots.org/privacy`, which `/info` and `/privacy` link to.
+
 ## The API reference
 
 The Reference topic of the docs is generated from code: the kit's pages from the released `librebots-kit` package,

@@ -1,3 +1,4 @@
+import type { FooterLink } from "@librebots/ui";
 import type { BotSlug } from "@librebots/ui/bots";
 
 export const GITHUB_URL = "https://github.com/libre-bots";
@@ -24,6 +25,7 @@ export interface Paths {
   selfHosting: string;
   kit: string;
   privacy: string;
+  terms: string;
   discord: string;
   github: string;
   bots: Record<BotSlug, string>;
@@ -41,6 +43,7 @@ export function sitePaths(locale: string | undefined): Paths {
     selfHosting: `${prefix}/docs/self-hosting/`,
     kit: `${prefix}/docs/reference/kit/`,
     privacy: `${prefix}/privacy`,
+    terms: `${prefix}/terms`,
     discord: DISCORD_URL,
     github: GITHUB_URL,
     bots: {
@@ -54,6 +57,20 @@ export function sitePaths(locale: string | undefined): Paths {
     },
     botDocs: { starboard: `${prefix}/docs/starboard/` },
   };
+}
+
+/** The links in the footer of every page outside the docs. */
+export function footerLinks(paths: Paths): FooterLink[] {
+  return [
+    { label: "Bots", href: `${paths.home}#store` },
+    { label: "Roadmap", href: paths.roadmap },
+    { label: "Docs", href: paths.docs },
+    { label: "Self-hosting guide", href: paths.selfHosting },
+    { label: "Discord", href: paths.discord },
+    { label: "GitHub", href: paths.github },
+    { label: "Privacy", href: paths.privacy },
+    { label: "Terms", href: paths.terms },
+  ];
 }
 
 /** The link under `/de/` on German pages when it points into this site; links elsewhere stay as they are. */

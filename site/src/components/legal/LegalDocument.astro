@@ -1,0 +1,202 @@
+---
+import { BOTS, Footer, MenuBar } from "@librebots/ui";
+import { getEntry, render } from "astro:content";
+import { SERVER_COUNT_PLACEHOLDER, footerLinks, sitePaths } from "../../config";
+import Page from "../../layouts/Page.astro";
+import type { LegalDocument } from "../../lib/legal/schema";
+
+interface Props {
+  document: LegalDocument;
+}
+
+const LABELS = {
+  en: { updated: "Last updated", contents: "Contents", date: "en-GB" },
+  de: { updated: "Zuletzt geändert", contents: "Inhalt", date: "de-DE" },
+} as const;
+
+const APPS: Record<LegalDocument, string> = { privacy: "Privacy", terms: "Terms" };
+
+const { document } = Astro.props;
+const entry =
+  (await getEntry("legal", `${Astro.currentLocale ?? "en"}/${document}`)) ??
+  (await getEntry("legal", `en/${document}`));
+if (!entry) throw new Error(`src/content/legal/en/${document}.md is missing`);
+
+const lang = entry.id.startsWith("de/") ? "de" : "en";
+const labels = LABELS[lang];
+const { title, description, updated } = entry.data;
+const { Content, headings } = await render(entry);
+const sections = headings.filter(({ depth }) => depth === 2);
+const paths = sitePaths(Astro.currentLocale);
+const menuBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
+const menuLinks = [
+  { label: "Roadmap", href: paths.roadmap },
+  { label: "Docs", href: paths.docs },
+  { label: "Discord", href: paths.discord },
+  { label: "GitHub", href: paths.github },
+];
+const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
+const date = new Intl.DateTimeFormat(labels.date, { dateStyle: "long", timeZone: "UTC" }).format(updated);
+---
+
+<Page title={`Libre Bots · ${title}`} {lang} {description}>
+  <MenuBar
+    client:load
+    app={APPS[document]}
+    homeHref={paths.home}
+    bots={menuBots}
+    links={menuLinks}
+    servers={SERVER_COUNT_PLACEHOLDER}
+  />
+  <main class="bg-paper px-[clamp(10px,3vw,32px)] py-[clamp(20px,4vw,56px)] text-ink">
+    <article
+      aria-labelledby="title"
+      class="mx-auto box-content max-w-[1040px] overflow-clip rounded-window border-2 border-ink bg-[#fffdf6] shadow-window"
+    >
+      <div class="flex h-[34px] items-center justify-center border-b-2 border-night bg-ink bg-[repeating-linear-gradient(180deg,#f1efe826_0_2px,transparent_2px_5px)] font-mono text-xs font-semibold text-paper">
+        <span class="rounded-control bg-ink px-2.5 py-[2px]">{document}.md</span>
+      </div>
+      <div class="grid grid-cols-[minmax(0,15rem)_minmax(0,1fr)] phone:grid-cols-[minmax(0,1fr)]">
+        <header class="col-start-2 box-content max-w-[42rem] px-[clamp(20px,5vw,64px)] pt-[clamp(28px,4vw,48px)] phone:col-start-1 phone:pb-6">
+          <h1
+            id="title"
+            class="font-display text-[clamp(2rem,4vw,2.875rem)] leading-[1.05] font-extrabold tracking-[-0.025em]"
+          >
+            {title}
+          </h1>
+          <p class="mt-3 font-mono text-[13px] text-stone">
+            {labels.updated} <time datetime={updated.toISOString().slice(0, 10)}>{date}</time>
+          </p>
+        </header>
+        <nav
+          aria-labelledby="contents"
+          class="col-start-1 row-span-2 row-start-1 border-r-[1.5px] border-dust px-5 py-8 phone:row-span-1 phone:row-start-2 phone:border-y-[1.5px] phone:border-r-0 phone:py-4"
+        >
+          <div class="sticky top-6">
+            <p
+              id="contents"
+              class="mb-3 font-mono text-[11px] font-semibold tracking-[.1em] text-stone uppercase phone:mb-1.5"
+            >
+              {labels.contents}
+            </p>
+            <ol class="grid gap-0.5 text-[14.5px] leading-snug">
+              {sections.map(({ slug, text }) => (
+                <li>
+                  <a
+                    class="block rounded-control px-2 py-1.5 text-ink no-underline hover:bg-linen phone:py-1"
+                    href={`#${slug}`}
+                  >
+                    {text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </nav>
+        <div class="text col-start-2 box-content max-w-[42rem] min-w-0 px-[clamp(20px,5vw,64px)] pb-[clamp(40px,6vw,72px)] phone:col-start-1">
+          <Content />
+        </div>
+      </div>
+    </article>
+  </main>
+  <Footer headline="Free bots, plain words." links={footerLinks(paths)} bots={footerBots} />
+</Page>
+
+<style>
+  .text {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-ink);
+  }
+
+  .text > :global(p:first-child) {
+    margin-top: 1.75rem;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--color-line);
+  }
+
+  .text :global(h2) {
+    scroll-margin-top: 1.5rem;
+    margin-top: 2.75rem;
+    padding-top: 1.25rem;
+    border-top: 1.5px solid var(--color-dust);
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .text :global(h3) {
+    margin-top: 2rem;
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+
+  .text :global(:is(p, ul, ol)) {
+    margin-top: 1rem;
+  }
+
+  .text :global(h2 + :is(p, ul, ol)) {
+    margin-top: 0.75rem;
+  }
+
+  .text :global(ul) {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .text :global(ol) {
+    padding-left: 1.5rem;
+    list-style: decimal;
+  }
+
+  .text :global(li) {
+    padding-left: 0.25rem;
+  }
+
+  .text :global(li + li) {
+    margin-top: 0.5rem;
+  }
+
+  .text :global(li::marker) {
+    color: var(--color-pebble);
+  }
+
+  .text :global(strong) {
+    font-weight: 700;
+  }
+
+  .text :global(a) {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-fog);
+    text-underline-offset: 3px;
+  }
+
+  .text :global(a:hover) {
+    text-decoration-color: var(--color-ink);
+  }
+
+  .text :global(code) {
+    padding: 1px 5px;
+    border: 1px solid var(--color-dust);
+    border-radius: 5px;
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+  }
+
+  .text :global(code.lb-command) {
+    padding: 2px 7px;
+    border: 0;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .text :global(.lb-slash) {
+    color: var(--color-starboard);
+  }
+</style>

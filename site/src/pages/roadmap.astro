@@ -4,7 +4,7 @@ import BoardSection from "../components/roadmap/BoardSection.astro";
 import RoadmapHero from "../components/roadmap/RoadmapHero.svelte";
 import SuggestSection from "../components/roadmap/SuggestSection.astro";
 import { compactBoard, countsByBot } from "../components/roadmap/board";
-import { SERVER_COUNT_PLACEHOLDER, sitePaths } from "../config";
+import { SERVER_COUNT_PLACEHOLDER, footerLinks, sitePaths } from "../config";
 import Page from "../layouts/Page.astro";
 import { loadRoadmap } from "../lib/roadmap/loader";
 
@@ -12,15 +12,6 @@ export const prerender = false;
 
 const roadmap = await loadRoadmap();
 const paths = sitePaths(Astro.currentLocale);
-const footerLinks = [
-  { label: "Bots", href: `${paths.home}#store` },
-  { label: "Roadmap", href: paths.roadmap },
-  { label: "Docs", href: paths.docs },
-  { label: "Self-hosting guide", href: paths.selfHosting },
-  { label: "Discord", href: paths.discord },
-  { label: "GitHub", href: paths.github },
-  { label: "Privacy", href: paths.privacy },
-];
 const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
 ---
 
@@ -30,5 +21,5 @@ const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
     <BoardSection board={compactBoard(roadmap)} total={roadmap.features.length} {paths} />
     <SuggestSection discord={paths.discord} github={paths.github} docs={paths.docs} />
   </main>
-  <Footer headline="Planned means planned. Not “premium, later”." links={footerLinks} bots={footerBots} />
+  <Footer headline="Planned means planned. Not “premium, later”." links={footerLinks(paths)} bots={footerBots} />
 </Page>

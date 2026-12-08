@@ -5,19 +5,10 @@ import Desktop from "../components/home/Desktop.svelte";
 import InstallSection from "../components/home/InstallSection.astro";
 import RestartButton from "../components/home/RestartButton.svelte";
 import StoreSection from "../components/home/StoreSection.astro";
-import { SERVER_COUNT_PLACEHOLDER, sitePaths } from "../config";
+import { SERVER_COUNT_PLACEHOLDER, footerLinks, sitePaths } from "../config";
 import Page from "../layouts/Page.astro";
 
 const paths = sitePaths(Astro.currentLocale);
-const footerLinks = [
-  { label: "Bots", href: `${paths.home}#store` },
-  { label: "Roadmap", href: paths.roadmap },
-  { label: "Docs", href: paths.docs },
-  { label: "Self-hosting guide", href: paths.selfHosting },
-  { label: "Discord", href: paths.discord },
-  { label: "GitHub", href: paths.github },
-  { label: "Privacy", href: paths.privacy },
-];
 const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
 ---
 
@@ -33,7 +24,7 @@ const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
     <InstallSection {paths} />
     <div class="h-[clamp(80px,10vw,150px)]"></div>
   </main>
-  <Footer headline="No premium tier. No catch in the settings." links={footerLinks} bots={footerBots}>
+  <Footer headline="No premium tier. No catch in the settings." links={footerLinks(paths)} bots={footerBots}>
     <RestartButton slot="actions" client:visible />
   </Footer>
 </Page>
