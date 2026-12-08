@@ -8,10 +8,11 @@ interface Props {
 }
 
 const { reference, comment } = Astro.props;
+const locale = Astro.currentLocale;
 ---
 
 {comment?.split("\n\n").map((paragraph) => (
   <p>
-    <Pieces pieces={commentPieces(reference, paragraph)} />
+    <Pieces pieces={commentPieces(reference, paragraph, locale)} />
   </p>
 ))}

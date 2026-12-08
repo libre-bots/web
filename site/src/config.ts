@@ -32,7 +32,7 @@ export interface Paths {
 
 /** The links of the site, under `/de/` for German pages. */
 export function sitePaths(locale: string | undefined): Paths {
-  const prefix = locale === "de" ? "/de" : "";
+  const prefix = localePrefix(locale);
   return {
     home: `${prefix}/`,
     roadmap: `${prefix}/roadmap`,
@@ -54,4 +54,13 @@ export function sitePaths(locale: string | undefined): Paths {
     },
     botDocs: { starboard: `${prefix}/docs/starboard/` },
   };
+}
+
+/** The link under `/de/` on German pages when it points into this site; links elsewhere stay as they are. */
+export function localHref(href: string, locale: string | undefined): string {
+  return href.startsWith("/") ? `${localePrefix(locale)}${href}` : href;
+}
+
+function localePrefix(locale: string | undefined): string {
+  return locale === "de" ? "/de" : "";
 }

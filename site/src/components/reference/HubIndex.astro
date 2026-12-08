@@ -1,5 +1,6 @@
 ---
 import { Code } from "@astrojs/starlight/components";
+import { localHref, sitePaths } from "../../config";
 import { HUB_ROOT, hubPages, hubTarget, pythonStub, type HubReference } from "../../lib/reference/hub";
 import { KIT, kitTarget } from "../../lib/reference/kit";
 import Heading from "./Heading.astro";
@@ -9,9 +10,10 @@ interface Props {
 }
 
 const { reference } = Astro.props;
+const locale = Astro.currentLocale;
 const pages = hubPages(reference);
-const kitHub = kitTarget(KIT, "Hub");
-const kitConnect = kitTarget(KIT, "connect_hub");
+const kitHub = kitTarget(KIT, "Hub", locale);
+const kitConnect = kitTarget(KIT, "connect_hub", locale);
 const example = `import asyncio
 
 from librebots.hub import connect
@@ -26,7 +28,7 @@ async def main() -> None:
 
 asyncio.run(main())`;
 const names = (types: { name: string; fullName: string }[]) =>
-  types.map(({ name, fullName }) => ({ name, href: hubTarget(reference, fullName) }));
+  types.map(({ name, fullName }) => ({ name, href: hubTarget(reference, fullName, locale) }));
 ---
 
 <p class="lead">
@@ -39,9 +41,9 @@ const names = (types: { name: string; fullName: string }[]) =>
 </Heading>
 <p>
   Every call carries the calling bot's token. The hub knows each bot by its name in <code>HUB_BOT_TOKENS</code> and
-  stores only the token's SHA-256 hash (see <a href="/docs/self-hosting/configuration/">Configuration</a>). The services
-  of <code>librebots.starboard.v1</code> answer only the bot named <code>starboard</code>; other bots get{" "}
-  <code>PERMISSION_DENIED</code>.
+  stores only the token's SHA-256 hash (see <a href={`${sitePaths(locale).selfHosting}configuration/`}>Configuration</a>
+  ). The services of <code>librebots.starboard.v1</code> answer only the bot named <code>starboard</code>; other bots
+  get <code>PERMISSION_DENIED</code>.
 </p>
 
 <Heading level={2} id="python-client" label="Python client">
@@ -84,7 +86,7 @@ const names = (types: { name: string; fullName: string }[]) =>
           return (
             <tr>
               <td>
-                <a href={`${HUB_ROOT}${page?.path ?? ""}`}>
+                <a href={localHref(`${HUB_ROOT}${page?.path ?? ""}`, locale)}>
                   <code>{service.name}</code>
                 </a>
                 <div class="lb-ref-stub">
@@ -95,7 +97,7 @@ const names = (types: { name: string; fullName: string }[]) =>
                 {service.methods.map((method, index) => (
                   <>
                     {index > 0 && ", "}
-                    <a href={hubTarget(reference, `${service.fullName}.${method.name}`)}>
+                    <a href={hubTarget(reference, `${service.fullName}.${method.name}`, locale)}>
                       <code>{method.name}</code>
                     </a>
                   </>

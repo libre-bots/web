@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { reference, pkg, type } = Astro.props;
-const href = hubTarget(reference, type);
+const href = hubTarget(reference, type, Astro.currentLocale);
 const name = hubTypeName(type, pkg);
 ---
 

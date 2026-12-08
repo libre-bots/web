@@ -53,14 +53,16 @@ describe("docstrings", () => {
   });
 
   it("renders Markdown and links the inline code it knows", () => {
-    const html = renderMarkdown("Call `load` before `<other>`.", kitResolver(kit, storeModule, store));
-    expect(html).toBe('<p>Call <a href="#Store.load"><code>load</code></a> before <code>&lt;other&gt;</code>.</p>\n');
+    const html = renderMarkdown("Call `load` before `<other>`.", kitResolver(kit, storeModule, "en", store));
+    expect(html).toBe(
+      '<p>Call <a href="/docs/reference/kit/store/#Store.load"><code>load</code></a> before <code>&lt;other&gt;</code>.</p>\n',
+    );
   });
 
   it("links the names in an annotation", () => {
-    expect(linkNames("Callable[[StoreError], None] | None", kitResolver(kit, storeModule))).toEqual([
+    expect(linkNames("Callable[[StoreError], None] | None", kitResolver(kit, storeModule, "en"))).toEqual([
       { text: "Callable[[" },
-      { text: "StoreError", href: "#StoreError" },
+      { text: "StoreError", href: "/docs/reference/kit/store/#StoreError" },
       { text: "], None] | None" },
     ]);
   });
@@ -124,17 +126,22 @@ describe("pages and links", () => {
   });
 
   it("resolves names from the class, the module and the package, but not names two modules share", () => {
-    expect(kitResolver(kit, storeModule, store)("get")).toBe("#Store.get");
-    expect(kitResolver(kit, firstModule)("loader")).toBe("#loader");
-    expect(kitResolver(kit, firstModule)("Store")).toBe("/docs/reference/kit/store/#Store");
-    expect(kitTarget(kit, "example.kit.Store")).toBe("/docs/reference/kit/store/#Store");
-    expect(kitTarget(kit, "Store.load")).toBe("/docs/reference/kit/store/#Store.load");
-    expect(kitTarget(kit, "example.kit.ext.second")).toBe("/docs/reference/kit/ext/second/");
-    expect(kitTarget(kit, "loader")).toBeUndefined();
+    expect(kitResolver(kit, storeModule, "en", store)("get")).toBe("/docs/reference/kit/store/#Store.get");
+    expect(kitResolver(kit, firstModule, "en")("loader")).toBe("/docs/reference/kit/ext/first/#loader");
+    expect(kitResolver(kit, firstModule, "en")("Store")).toBe("/docs/reference/kit/store/#Store");
+    expect(kitTarget(kit, "example.kit.Store", "en")).toBe("/docs/reference/kit/store/#Store");
+    expect(kitTarget(kit, "Store.load", "en")).toBe("/docs/reference/kit/store/#Store.load");
+    expect(kitTarget(kit, "example.kit.ext.second", "en")).toBe("/docs/reference/kit/ext/second/");
+    expect(kitTarget(kit, "loader", "en")).toBeUndefined();
+  });
+
+  it("keeps German pages' links in the German docs", () => {
+    expect(kitResolver(kit, firstModule, "de")("loader")).toBe("/de/docs/reference/kit/ext/first/#loader");
+    expect(kitResolver(kit, firstModule, "de")("Store")).toBe("/de/docs/reference/kit/store/#Store");
   });
 
   it("finds every symbol the hub's reference links to in the committed kit data", () => {
-    expect(kitTarget(KIT, "Hub")).toBeDefined();
-    expect(kitTarget(KIT, "connect_hub")).toBeDefined();
+    expect(kitTarget(KIT, "Hub", "en")).toBeDefined();
+    expect(kitTarget(KIT, "connect_hub", "en")).toBeDefined();
   });
 });

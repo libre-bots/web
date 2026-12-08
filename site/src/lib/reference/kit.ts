@@ -1,3 +1,4 @@
+import { localHref } from "../../config";
 import data from "./kit.json";
 import { sentences } from "./text";
 
@@ -210,24 +211,27 @@ function wrapped(start: string, items: string[] | null, end: string): string {
   return `${start}(\n${items.map((item) => `    ${item},`).join("\n")}\n)${end}`;
 }
 
-/** Finds the page and anchor of a name as a docstring or annotation of the kit writes it. */
+/** Finds the page and anchor, in the locale's docs, of a name as a docstring or annotation in `module` writes it. */
 export function kitResolver(
   reference: KitReference,
   module: KitModule,
+  locale: string | undefined,
   owner?: KitClass,
 ): (name: string) => string | undefined {
+  const page = localHref(`${KIT_ROOT}${kitModulePath(reference, module)}`, locale);
   return (name) => {
     const local = owner?.members.find((member) => member.name === name && member.kind === "function");
-    if (local !== undefined && owner !== undefined) return `#${kitSymbolId(local, owner)}`;
+    if (local !== undefined && owner !== undefined) return `${page}#${kitSymbolId(local, owner)}`;
     const own = module.symbols.find((symbol) => symbol.name === name);
-    if (own !== undefined) return `#${own.name}`;
-    return kitTarget(reference, name.startsWith(`${reference.package}.`) ? name : name.replace(/^kit\./, ""));
+    if (own !== undefined) return `${page}#${own.name}`;
+    return kitTarget(reference, name.startsWith(`${reference.package}.`) ? name : name.replace(/^kit\./, ""), locale);
   };
 }
 
-/** The page and anchor of a kit name: a module, an exported symbol or `Class.method`. */
-export function kitTarget(reference: KitReference, name: string): string | undefined {
-  return kitTargets(reference).get(name);
+/** The page and anchor, in the locale's docs, of a kit name: a module, an exported symbol or `Class.method`. */
+export function kitTarget(reference: KitReference, name: string, locale: string | undefined): string | undefined {
+  const href = kitTargets(reference).get(name);
+  return href === undefined ? undefined : localHref(href, locale);
 }
 
 const targetCache = new WeakMap<KitReference, Map<string, string>>();

@@ -31,7 +31,7 @@ interface Props {
 }
 
 const { reference, module, symbol, owner } = Astro.props;
-const resolve = kitResolver(reference, module, symbol.kind === "class" ? symbol : owner);
+const resolve = kitResolver(reference, module, Astro.currentLocale, symbol.kind === "class" ? symbol : owner);
 const id = kitSymbolId(symbol, owner);
 const constructor = symbol.kind === "class" ? symbol.members.find(isConstructor) : undefined;
 const callable = symbol.kind === "function" ? symbol : constructor;

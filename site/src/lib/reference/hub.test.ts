@@ -76,18 +76,21 @@ describe("pages", () => {
 });
 
 describe("links", () => {
-  it("links types, calls and enum values by full or short name, and well-known types to protobuf.dev", () => {
-    expect(hubTarget(hub, "example.core.v1.Kind")).toBe("/docs/reference/hub/core-v1/item-service/#Kind");
-    expect(hubTarget(hub, "WatchItems")).toBe("/docs/reference/hub/core-v1/item-service/#ItemService.WatchItems");
-    expect(hubTarget(hub, "REASON_MISSING")).toBe("/docs/reference/hub/core-v1/types/#REASON_MISSING");
-    expect(hubTarget(hub, "google.protobuf.FieldMask")).toBe(
+  it("links types, calls and enum values by full or short name in the locale, and well-known types to protobuf.dev", () => {
+    expect(hubTarget(hub, "example.core.v1.Kind", "en")).toBe("/docs/reference/hub/core-v1/item-service/#Kind");
+    expect(hubTarget(hub, "WatchItems", "en")).toBe("/docs/reference/hub/core-v1/item-service/#ItemService.WatchItems");
+    expect(hubTarget(hub, "REASON_MISSING", "en")).toBe("/docs/reference/hub/core-v1/types/#REASON_MISSING");
+    expect(hubTarget(hub, "google.protobuf.FieldMask", "de")).toBe(
       "https://protobuf.dev/reference/protobuf/google.protobuf/#field-mask",
     );
-    expect(hubTarget(hub, "Unknown")).toBeUndefined();
+    expect(hubTarget(hub, "Unknown", "en")).toBeUndefined();
+    expect(hubTarget(hub, "WatchItems", "de")).toBe(
+      "/de/docs/reference/hub/core-v1/item-service/#ItemService.WatchItems",
+    );
   });
 
   it("shows names written as code in a comment as code, linked when known", () => {
-    expect(commentPieces(hub, getItem.comment ?? "")).toEqual([
+    expect(commentPieces(hub, getItem.comment ?? "", "en")).toEqual([
       { text: "NOT_FOUND", code: true },
       { text: " with " },
       { text: "REASON_MISSING", code: true, href: "/docs/reference/hub/core-v1/types/#REASON_MISSING" },

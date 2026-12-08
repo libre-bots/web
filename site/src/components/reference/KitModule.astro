@@ -15,7 +15,9 @@ const { reference, module } = Astro.props;
   <code>import {module.path}</code>
   <a href={kitSourceUrl(reference, { file: module.file, start: null, end: null })}>{module.file}</a>
 </p>
-{module.docstring !== null && <Fragment set:html={renderMarkdown(module.docstring, kitResolver(reference, module))} />}
+{module.docstring !== null && (
+  <Fragment set:html={renderMarkdown(module.docstring, kitResolver(reference, module, Astro.currentLocale))} />
+)}
 {module.symbols.map((symbol) => (
   <KitSymbol reference={reference} module={module} symbol={symbol} />
 ))}

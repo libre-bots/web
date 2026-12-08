@@ -1,3 +1,4 @@
+import { localHref } from "../../config";
 import data from "./hub.json";
 import type { TextPiece } from "./text";
 
@@ -166,8 +167,8 @@ function hubMessage(reference: HubReference, fullName: string): HubMessage {
 
 const targetCache = new WeakMap<HubReference, Map<string, string>>();
 
-/** The link to a message, enum, service, call or enum value, by full name or, when unique, by short name. */
-export function hubTarget(reference: HubReference, name: string): string | undefined {
+/** The link, in the locale's docs, to a message, enum, service, call or enum value, by full or unique short name. */
+export function hubTarget(reference: HubReference, name: string, locale: string | undefined): string | undefined {
   let targets = targetCache.get(reference);
   if (targets === undefined) {
     targets = new Map();
@@ -200,7 +201,8 @@ export function hubTarget(reference: HubReference, name: string): string | undef
       .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
       .toLowerCase()}`;
   }
-  return targets.get(name);
+  const href = targets.get(name);
+  return href === undefined ? undefined : localHref(href, locale);
 }
 
 const IDENTIFIER = /[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*/g;
@@ -211,14 +213,14 @@ const CODE_LIKE = [
 ];
 
 /** Splits a proto comment into text and code: names written as in code are shown as code, linked when known. */
-export function commentPieces(reference: HubReference, comment: string): TextPiece[] {
+export function commentPieces(reference: HubReference, comment: string, locale: string | undefined): TextPiece[] {
   const pieces: TextPiece[] = [];
   let rest = 0;
   for (const match of comment.matchAll(IDENTIFIER)) {
     const word = match[0];
     if (!word.includes(".") && !CODE_LIKE.some((pattern) => pattern.test(word))) continue;
     if (match.index > rest) pieces.push({ text: comment.slice(rest, match.index) });
-    const href = hubTarget(reference, word);
+    const href = hubTarget(reference, word, locale);
     pieces.push(href === undefined ? { text: word, code: true } : { text: word, code: true, href });
     rest = match.index + word.length;
   }
