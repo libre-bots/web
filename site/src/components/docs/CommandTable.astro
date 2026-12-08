@@ -36,7 +36,9 @@ const root = sitePaths(Astro.locals.starlightRoute.locale).docs;
         <td>{command.does}</td>
         <td>{command.who}</td>
         <td>
-          <a href={docsHref(root, botDocsPage(docs, command.page))}>{botDocsPage(docs, command.page).title}</a>
+          <a href={docsHref(root, botDocsPage(docs, command.page), command.section)}>
+            {botDocsPage(docs, command.page).title}
+          </a>
         </td>
       </tr>
     ))}

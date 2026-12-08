@@ -236,6 +236,16 @@ h1#_top {
   border-top: 1.5px solid var(--color-dust);
 }
 
+.sl-markdown-content .sl-steps .sl-heading-wrapper.level-h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.sl-steps > li table {
+  overflow-wrap: normal;
+}
+
 .sl-markdown-content h2:not(:where(.not-content *)) {
   font-weight: 500;
 }

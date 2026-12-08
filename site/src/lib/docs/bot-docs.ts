@@ -18,6 +18,7 @@ export interface BotCommand<Page extends string> {
   does: string;
   who: string;
   page: Page;
+  section?: string;
 }
 
 export interface BotSetting<Page extends string> {
@@ -48,12 +49,8 @@ export interface BotDocs<Page extends string = string> {
 }
 
 export const GETTING_STARTED_PAGES = {
-  start: { title: "Overview", path: "getting-started/" },
-  add: { title: "Add a bot", path: "getting-started/add-a-bot/" },
-  permissions: { title: "Permissions", path: "getting-started/permissions/" },
-  info: { title: "/info", path: "getting-started/info/" },
-  privacy: { title: "/privacy", path: "getting-started/privacy/" },
-  languages: { title: "Languages", path: "getting-started/languages/" },
+  quickstart: { title: "Quickstart", path: "getting-started/" },
+  everyBot: { title: "Every bot", path: "getting-started/every-bot/" },
 } as const satisfies Record<string, DocsPage>;
 
 export function defineBotDocs<const Page extends string>(docs: BotDocs<Page>): BotDocs<Page> {

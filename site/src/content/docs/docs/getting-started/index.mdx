@@ -1,41 +1,42 @@
 ---
-title: Overview
-description: What the Libre Bots are, and how to get one going on your server.
+title: Quickstart
+description: Pick a Libre Bot, add it to your server and set it up.
 ---
 
-import { Aside, LinkCard, Steps } from "@astrojs/starlight/components";
+import { Steps } from "@astrojs/starlight/components";
+import AddToDiscord from "../../../../components/docs/AddToDiscord.astro";
+import BotCards from "../../../../components/docs/BotCards.astro";
+import { DISCORD_URL } from "../../../../config";
 
-<p class="lead">Free, open-source Discord bots, one job each. Here is how to get one going.</p>
-
-LibreStarboard is the first bot and is in development. The other bots are planned; the [roadmap](/roadmap) shows how
-far each one got.
-
-<Aside title="Not open yet">
-  The hosted bots are not open yet. To run your own, follow the [self-hosting guide](/docs/self-hosting/).
-</Aside>
+<p class="lead">Free, open-source Discord bots, one job each. Three steps get one going on your server.</p>
 
 <Steps>
 
-1. [Add the bot](/docs/getting-started/add-a-bot/) to your server.
+1. ## Pick a bot
 
-2. Give it the [permissions](/docs/getting-started/permissions/) it needs in the channels it works in.
+   <BotCards />
 
-3. Set it up with `/settings`. Each bot's overview walks you through it in a few minutes.
+2. ## Add it
+
+   <AddToDiscord />
+
+   | Who                         | Where                       | Needs                                                                          |
+   | --------------------------- | --------------------------- | ------------------------------------------------------------------------------ |
+   | You, to add the bot         | The server                  | **Manage Server**                                                              |
+   | LibreStarboard              | The board channel           | View Channel, Send Messages, Read Message History, Add Reactions, Attach Files |
+   | LibreStarboard              | Channels where people react | View Channel, Read Message History                                             |
+   | Members who use `/settings` | The server                  | **Manage Server**, or a role allowed under Server Settings → Integrations      |
+
+   When a permission is missing, the bot says which one. A bot you run yourself also needs **Message Content Intent**,
+   switched on in the Discord developer portal.
+
+3. ## Set it up
+
+   Members with **Manage Server** set the bot up with `/settings`, as commands or in its settings panel.
+   [LibreStarboard's setup](/docs/starboard/#set-it-up-in-five-minutes) takes five minutes.
 
 </Steps>
 
-<LinkCard
-  title="LibreStarboard"
-  description="Puts the messages your members like most on a board of their own."
-  href="/docs/starboard/"
-/>
+## Help
 
-## Every bot has
-
-| Command     | What it does                                                        |
-| ----------- | ------------------------------------------------------------------- |
-| `/settings` | Changes how the bot works on the server, for members who manage it. |
-| `/info`     | Shows who runs the bot and links to its code and privacy policy.    |
-| `/privacy`  | Shows, exports or deletes what the bot stores about you.            |
-
-Each bot writes in the server's [language](/docs/getting-started/languages/), which `/settings language` changes.
+Stuck? <a href={DISCORD_URL}>Ask on Discord</a>. Search (<kbd>⌘K</kbd> or <kbd>Ctrl K</kbd>) covers every page.

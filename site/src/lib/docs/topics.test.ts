@@ -17,8 +17,8 @@ const pagePaths = (entries: Entry[]): string[] =>
 describe("docsTopic", () => {
   it.each([
     ["/docs/getting-started/", { tab: "getting-started" }],
-    ["/docs/getting-started/permissions/", { tab: "getting-started" }],
-    ["/de/docs/getting-started/languages/", { tab: "getting-started" }],
+    ["/docs/getting-started/every-bot/", { tab: "getting-started" }],
+    ["/de/docs/getting-started/every-bot/", { tab: "getting-started" }],
     ["/docs/self-hosting/updating/", { tab: "self-hosting" }],
     ["/docs/reference/hub/starboard-v1/entry-service/", { tab: "reference" }],
     ["/docs/starboard/", { tab: "bots", bot: "starboard" }],

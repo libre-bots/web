@@ -1,0 +1,49 @@
+---
+title: Every bot
+description: The commands every Libre Bot has, who may use them, and the language a bot writes in.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+<p class="lead">Every Libre Bot has these three commands. Only you see their answers.</p>
+
+## /settings
+
+Changes how the bot works on the server. Members with **Manage Server** use it, in servers only; admins can allow
+other roles or members on the bot's page under **Server Settings → Integrations**. Each bot's docs list its settings,
+such as [LibreStarboard's](/docs/starboard/settings/).
+
+### Language
+
+| What                                                            | Language                     |
+| --------------------------------------------------------------- | ---------------------------- |
+| Messages everyone on the server sees, such as starboard posts   | The server's language        |
+| Answers only you see, such as the settings panel and `/privacy` | Your own language in Discord |
+
+A bot starts with the server's language in Discord, or English if it has no texts in that one. It writes English and
+German. `/settings language` shows the server's language; its `language` option changes it.
+
+## /info
+
+Shows the bot's name and job, its version and on how many servers it is, who runs it and how to reach them, and links
+to its source code, privacy policy and, if set, support. Anyone can use it, in servers and in DMs with the bot.
+
+Anyone can run a Libre Bot, so the operator `/info` names is the one to contact about that bot.
+
+## /privacy
+
+Shows who runs the bot, their privacy policy, and what the bot stores about you, counted by kind. Anyone can use it,
+in servers and in DMs with the bot.
+
+- **Export my data** sends you a file with everything the bot stores about you.
+- **Delete my data** deletes it in every server, after you type your username. It runs in the background and can take
+  a few minutes; for LibreStarboard, that includes the board posts of your messages.
+- **Delete this server's data**, for the server owner only, deletes the server's settings and everything else the bot
+  stores about the server, after the owner types the server's name. The bot's messages stay.
+
+<Aside type="caution" title="No undo">
+  A deletion can't be undone. Export your data first if you want a copy.
+</Aside>
+
+When a bot leaves a server, what it kept about the server is deleted 30 days later. If the bot can't tell whether a
+deletion finished, it says so; run `/privacy` again in a minute to check.

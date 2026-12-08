@@ -1,0 +1,16 @@
+---
+import { Aside } from "@astrojs/starlight/components";
+import { ADD_TO_DISCORD_URL, sitePaths } from "../../config";
+
+const paths = sitePaths(Astro.locals.starlightRoute.locale);
+---
+
+{ADD_TO_DISCORD_URL === "#" ? (
+  <Aside title="Not open yet">
+    The hosted bots are not open yet. To run your own, follow the <a href={paths.selfHosting}>self-hosting guide</a>.
+  </Aside>
+) : (
+  <p>
+    <a href={ADD_TO_DISCORD_URL}>Add to Discord</a>, pick your server and keep the permissions Discord shows.
+  </p>
+)}

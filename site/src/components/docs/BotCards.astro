@@ -1,0 +1,24 @@
+---
+import { BOTS, Mascot } from "@librebots/ui";
+import { sitePaths } from "../../config";
+
+const paths = sitePaths(Astro.locals.starlightRoute.locale);
+---
+
+<ul class="not-content grid list-none grid-cols-[repeat(auto-fill,minmax(min(200px,100%),1fr))] gap-2.5 p-0">
+  {BOTS.map((bot) => (
+    <li>
+      <a
+        class="flex h-full items-center gap-3 rounded-[10px] border-[1.5px] border-ink bg-[#fffdf6] px-3 py-2.5 text-ink no-underline hover:shadow-[4px_4px_0_var(--color-ink)]"
+        href={paths.botDocs[bot.slug] ?? paths.roadmap}
+      >
+        <Mascot logo={bot.logo} colour={bot.colour} width={36} class="flex-none" />
+        <span class="flex min-w-0 flex-col gap-0.5">
+          <b class="text-[15px] leading-tight">{bot.name}</b>
+          <span class="text-[13.5px] leading-[1.35] text-ash">{bot.job}</span>
+          <span class="font-mono text-[11px] font-semibold text-stone">{bot.state}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

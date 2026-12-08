@@ -11,11 +11,15 @@ import { SIDEBAR_TOPICS } from "./src/lib/docs/topics";
 
 const movedPages = {
   "/docs/general": "/docs/getting-started/",
-  "/docs/general/add-a-bot": "/docs/getting-started/add-a-bot/",
-  "/docs/general/permissions": "/docs/getting-started/permissions/",
-  "/docs/general/info": "/docs/getting-started/info/",
-  "/docs/general/privacy": "/docs/getting-started/privacy/",
-  "/docs/general/languages": "/docs/getting-started/languages/",
+  ...Object.fromEntries(
+    ["general", "getting-started"].flatMap((folder) => [
+      [`/docs/${folder}/add-a-bot`, "/docs/getting-started/#add-it"],
+      [`/docs/${folder}/permissions`, "/docs/getting-started/#add-it"],
+      [`/docs/${folder}/info`, "/docs/getting-started/every-bot/#info"],
+      [`/docs/${folder}/privacy`, "/docs/getting-started/every-bot/#privacy"],
+      [`/docs/${folder}/languages`, "/docs/getting-started/every-bot/#language"],
+    ]),
+  ),
   "/docs/starboard/getting-started": "/docs/starboard/",
 };
 

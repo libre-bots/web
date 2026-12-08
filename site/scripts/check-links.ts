@@ -9,11 +9,9 @@ const STARTS = ["/", "/de/", "/docs/", "/de/docs/", "/roadmap", "/de/roadmap", "
 // Docs pages that moved; their old addresses have to keep working.
 const MOVED = [
   "/docs/general/",
-  "/docs/general/add-a-bot/",
-  "/docs/general/permissions/",
-  "/docs/general/info/",
-  "/docs/general/privacy/",
-  "/docs/general/languages/",
+  ...["general", "getting-started"].flatMap((folder) =>
+    ["add-a-bot", "permissions", "info", "privacy", "languages"].map((page) => `/docs/${folder}/${page}/`),
+  ),
   "/docs/starboard/getting-started/",
 ].flatMap((path) => [path, `/de${path}`]);
 // Linked from every page, but their pages are not built yet.

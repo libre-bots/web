@@ -110,14 +110,16 @@ export const STARBOARD_DOCS = defineBotDocs({
       options: [],
       does: "Shows the bot's version, who runs it, and links to its code, support and privacy policy.",
       who: "Everyone",
-      page: "info",
+      page: "everyBot",
+      section: "info",
     },
     {
       name: "/privacy",
       options: [],
       does: "Shows, exports or deletes what the bot stores about you. The server owner can delete the server's data.",
       who: "Everyone",
-      page: "privacy",
+      page: "everyBot",
+      section: "privacy",
     },
   ],
   settings: [
