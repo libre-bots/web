@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { react, removalCount, type Counting } from "../../lib/starboard-counting";
-import { nextQuip, quip } from "./content";
 import {
   CROWD,
   MAX_REQUIRED,
@@ -9,7 +8,9 @@ import {
   lowerRemoval,
   lowerRequired,
   messageOf,
+  nextQuip,
   postCount,
+  quip,
   raiseRemoval,
   raiseRequired,
   startingBoard,
@@ -113,7 +114,7 @@ describe("the star's quips", () => {
   it("names the current counts and skips the greeting after the first poke", () => {
     expect(quip(2, counting({ required: 5 }), "en")).toBe("At 5 stars I post it. At 4 it leaves. Fair is fair.");
     expect(quip(2, counting({ required: 5 }), "de")).toBe(
-      "Beim 5. Stern kommt eine Nachricht aufs Board. Sinkt die Zahl auf 4, fliegt sie wieder runter. Ist nur fair.",
+      "Beim 5. Stern poste ich eine Nachricht, bei 4 fliegt sie wieder raus. Ist nur fair.",
     );
     expect(nextQuip(0)).toBe(1);
     expect(nextQuip(5)).toBe(1);

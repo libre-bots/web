@@ -1,4 +1,4 @@
-import { BOTS_BY_LOCALE, BOT_STATES, ORG, type Locale, type Logo } from "@librebots/ui/bots";
+import { BOTS, BOT_STATES, BOT_TEXT, ORG, type Locale, type Logo } from "@librebots/ui/bots";
 import { ROADMAP_BOTS, STATUSES, type RoadmapBot, type Status } from "../../lib/roadmap/fields";
 import type { Roadmap } from "../../lib/roadmap/schema";
 import { ROADMAP_COPY } from "./copy";
@@ -15,13 +15,13 @@ export interface BoardBot {
 }
 
 const boardBots = (locale: Locale): BoardBot[] => [
-  ...BOTS_BY_LOCALE[locale].map(({ slug, name, short, colour, state, tagline, logo }) => ({
+  ...BOTS.map(({ slug, name, short, colour, state, logo }) => ({
     slug,
     name,
     short,
     colour,
     state: BOT_STATES[locale][state],
-    tagline,
+    tagline: BOT_TEXT[locale][slug].tagline,
     logo,
     page: true,
   })),
@@ -142,7 +142,7 @@ export function prepareBoard(board: BoardGroup[]): Prepared {
   });
   return {
     groups,
-    firstGroup: BOARD_BOTS.en.map((_, bot) => groups.findIndex((group) => group.bot === bot)),
+    firstGroup: ROADMAP_BOTS.map((_, bot) => groups.findIndex((group) => group.bot === bot)),
   };
 }
 

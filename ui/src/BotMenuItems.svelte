@@ -16,10 +16,10 @@
   interface Props {
     bots: MenuBot[];
     ariaCurrent?: "page" | "true";
-    locale?: Locale;
+    locale: Locale;
   }
 
-  let { bots, ariaCurrent = "page", locale = "en" }: Props = $props();
+  let { bots, ariaCurrent = "page", locale }: Props = $props();
 </script>
 
 {#each bots as { bot, href, current, note } (bot.slug)}

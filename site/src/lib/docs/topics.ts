@@ -1,5 +1,5 @@
 import type { TopicTab } from "@librebots/ui";
-import { BOTS_BY_LOCALE, findBot, type BotSlug, type Locale } from "@librebots/ui/bots";
+import { BOTS, findBot, type BotSlug, type Locale } from "@librebots/ui/bots";
 import { siteLocale, sitePaths } from "../../config";
 import { referenceSidebar } from "../reference/pages";
 import {
@@ -43,9 +43,9 @@ export function docsTabs(pathname: string, locale: string | undefined): TopicTab
   return [
     { label: labels.gettingStarted, href: paths.gettingStarted, current: topic?.tab === "getting-started" },
     {
-      label: topic?.bot ? findBot(topic.bot, language).name : labels.bots,
+      label: topic?.bot ? findBot(topic.bot).name : labels.bots,
       current: topic?.tab === "bots",
-      bots: BOTS_BY_LOCALE[language].map((bot) => ({
+      bots: BOTS.map((bot) => ({
         bot,
         href: paths.botDocs[bot.slug] ?? paths.roadmap,
         current: bot.slug === topic?.bot,

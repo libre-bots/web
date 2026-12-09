@@ -7,7 +7,7 @@ import {
   type Emoji,
   type Reactions,
 } from "../../lib/starboard-counting";
-import { STARBOARD_COPY } from "./content";
+import { STARBOARD_COPY } from "./copy";
 
 export type MessageId = "m1" | "m2" | "m3" | "m4";
 export type SimulatorBoard = Board<MessageId>;
@@ -112,4 +112,15 @@ export function statusLines(servers: string, posts: number, stars: number, local
     status.hall,
     status.shooting,
   ].filter(Boolean);
+}
+
+export function quip(index: number, counting: Counting, locale: Locale): string {
+  return (STARBOARD_COPY[locale].hero.quips[index] ?? "")
+    .replace("{R}", String(counting.required))
+    .replace("{X}", String(removalCount(counting)));
+}
+
+/** The quip after `index`; the greeting only comes once. */
+export function nextQuip(index: number): number {
+  return (index % (STARBOARD_COPY.en.hero.quips.length - 1)) + 1;
 }

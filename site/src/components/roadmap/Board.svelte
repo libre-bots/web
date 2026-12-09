@@ -294,7 +294,8 @@
                 </div>
                 <span
                   class={[
-                    "mt-px box-border w-[9ch] rounded-full border-[1.5px] border-ink text-center font-mono text-[10.5px] leading-[18px] font-semibold",
+                    "mt-px box-border rounded-full border-[1.5px] border-ink text-center font-mono text-[10.5px] leading-[18px] font-semibold whitespace-nowrap",
+                    locale === "de" ? "w-[10ch]" : "w-[9ch]",
                     row.status === "planned" && "border-dashed",
                     row.status === "building" && "bg-shell",
                   ]}

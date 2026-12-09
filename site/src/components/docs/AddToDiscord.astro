@@ -4,9 +4,9 @@ import { BOTS, inviteUrl } from "@librebots/ui";
 import { siteLocale, sitePaths } from "../../config";
 import { DOCS_COPY } from "../../lib/docs/copy";
 
-const { locale } = Astro.locals.starlightRoute;
+const locale = siteLocale(Astro.locals.starlightRoute.locale);
 const paths = sitePaths(locale);
-const copy = DOCS_COPY[siteLocale(locale)];
+const copy = DOCS_COPY[locale];
 const invites = BOTS.flatMap((bot) => {
   const href = inviteUrl(bot);
   return href === undefined ? [] : [{ name: bot.name, href }];
@@ -15,8 +15,10 @@ const invites = BOTS.flatMap((bot) => {
 
 {invites.length === 0 ? (
   <Aside title={copy.notOpen.title}>
-    {copy.notOpen.before} <a href={paths.selfHosting}>{copy.notOpen.link}</a>
-    {copy.notOpen.after}
+    <p>
+      {copy.notOpen.before} <a href={paths.selfHosting}>{copy.notOpen.link}</a>
+      {copy.notOpen.after}
+    </p>
   </Aside>
 ) : (
   <>

@@ -1,5 +1,5 @@
 ---
-import { BOTS_BY_LOCALE, Footer } from "@librebots/ui";
+import { BOTS, Footer } from "@librebots/ui";
 import BoardSection from "../components/roadmap/BoardSection.astro";
 import RoadmapHero from "../components/roadmap/RoadmapHero.svelte";
 import SuggestSection from "../components/roadmap/SuggestSection.astro";
@@ -15,7 +15,7 @@ const roadmap = await loadRoadmap();
 const locale = siteLocale(Astro.currentLocale);
 const paths = sitePaths(locale, Astro.url.pathname);
 const copy = ROADMAP_COPY[locale].page;
-const footerBots = BOTS_BY_LOCALE[locale].map((bot) => ({ bot, href: paths.bots[bot.slug] }));
+const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
 ---
 
 <Page title="Libre Bots · Roadmap" lang={locale} description={copy.description}>

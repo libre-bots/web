@@ -1,22 +1,21 @@
 ---
-import { BOTS_BY_LOCALE, BOT_STATES, Mascot, findBot } from "@librebots/ui";
+import { BOTS, BOT_STATES, BOT_TEXT, Mascot, findBot } from "@librebots/ui";
 import { LINK_LABELS, siteLocale, sitePaths } from "../../config";
 import { SELF_HOSTING_PAGES, botDocsPage, docsHref } from "../../lib/docs/bot-docs";
 import { DOCS_COPY } from "../../lib/docs/copy";
 import { STARBOARD_DOCS } from "../../lib/docs/starboard";
 
-const { locale } = Astro.locals.starlightRoute;
-const language = siteLocale(locale);
+const locale = siteLocale(Astro.locals.starlightRoute.locale);
 const paths = sitePaths(locale);
-const copy = DOCS_COPY[language];
-const starboard = findBot("starboard", language);
-const planned = BOTS_BY_LOCALE[language].filter((bot) => bot.state === "planned");
-const starboardDocs = STARBOARD_DOCS[language];
+const copy = DOCS_COPY[locale];
+const starboard = findBot("starboard");
+const planned = BOTS.filter((bot) => bot.state === "planned");
+const starboardDocs = STARBOARD_DOCS[locale];
 const starboardPages = ["overview", ...starboardDocs.guides, "commands", "settings", "troubleshooting"].map((name) => {
   const page = botDocsPage(starboardDocs, name);
   return { label: page.title, href: docsHref(paths.docs, page) };
 });
-const selfHosting = Object.values(SELF_HOSTING_PAGES[language]).map((page) => ({
+const selfHosting = Object.values(SELF_HOSTING_PAGES[locale]).map((page) => ({
   label: page.title,
   href: docsHref(paths.docs, page),
 }));
@@ -73,7 +72,7 @@ const row =
           </h2>
           <span class="flex items-center gap-1.5 rounded-full border-[1.5px] border-ink px-[9px] font-mono text-[11px] leading-5 font-semibold">
             <span aria-hidden="true" class="size-[7px] rounded-full bg-starboard"></span>
-            {BOT_STATES[language][starboard.state]}
+            {BOT_STATES[locale][starboard.state]}
           </span>
         </div>
         <p class="mt-2 text-base leading-normal text-line">{copy.start.starboard}</p>
@@ -101,7 +100,7 @@ const row =
           {copy.start.planned}
         </h2>
         <a class="font-mono text-[13px] font-semibold text-ink" href={paths.roadmap}>
-          {LINK_LABELS[language].roadmap} →
+          {LINK_LABELS[locale].roadmap} →
         </a>
       </div>
       <ul class="mt-3.5 grid list-none p-0 grid-cols-[repeat(auto-fill,minmax(min(150px,100%),1fr))] gap-2.5">
@@ -119,7 +118,7 @@ const row =
                 />
                 <b class="text-[15px]">{bot.name}</b>
               </span>
-              <span class="text-[13.5px] leading-[1.35] text-ash">{bot.job}</span>
+              <span class="text-[13.5px] leading-[1.35] text-ash">{BOT_TEXT[locale][bot.slug].job}</span>
             </a>
           </li>
         ))}

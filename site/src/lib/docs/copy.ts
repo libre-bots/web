@@ -63,7 +63,7 @@ export const DOCS_COPY: Record<Locale, typeof en> = {
     invites:
       "Jeder Bot hat seine eigene Einladung. Wähl deinen Server und lass die Berechtigungen so, wie Discord sie anzeigt.",
     addToDiscord: (bot: string) => `${bot} zu Discord hinzufügen`,
-    commandTable: { command: "Befehl", does: "Was er tut", who: "Wer ihn nutzen darf", page: "Erklärt unter" },
+    commandTable: { command: "Befehl", does: "Was er tut", who: "Wer darf", page: "Erklärt unter" },
     optionTable: { option: "Option", takes: "Erwartet", sets: "Was sie festlegt" },
     settingTable: {
       setting: "Einstellung",

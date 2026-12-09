@@ -1,7 +1,8 @@
 <script lang="ts">
   import {
-    BOTS_BY_LOCALE,
+    BOTS,
     BOT_STATES,
+    BOT_TEXT,
     Dock,
     DockDivider,
     DockItem,
@@ -15,8 +16,8 @@
   } from "@librebots/ui";
   import { tick } from "svelte";
   import { menuLinks, type Paths } from "../../config";
-  import { STARBOARD_COPY, nextQuip, quip } from "./content";
-  import { statusLines } from "./simulator";
+  import { STARBOARD_COPY } from "./copy";
+  import { nextQuip, quip, statusLines } from "./simulator";
   import { simulator } from "./simulator-state.svelte";
 
   interface Props {
@@ -28,8 +29,7 @@
 
   let { paths, servers, links, locale }: Props = $props();
 
-  const starboard = $derived(findBot("starboard", locale));
-  const bots = $derived(BOTS_BY_LOCALE[locale]);
+  const starboard = findBot("starboard");
   const copy = $derived(STARBOARD_COPY[locale].hero);
 
   let hero = $state<"open" | "closing" | "closed" | "reopened">("open");
@@ -40,7 +40,7 @@
   let closeTimer: ReturnType<typeof setTimeout> | undefined;
 
   const menuBots = $derived(
-    bots.map((bot) => ({ bot, href: paths.bots[bot.slug], current: bot.slug === "starboard" })),
+    BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug], current: bot.slug === "starboard" })),
   );
   const status = $derived.by(() => {
     const lines = statusLines(servers, simulator.posts.length, simulator.stars, locale);
@@ -134,7 +134,7 @@
             Libre<br />Starboard
           </h1>
           <p class="mt-[18px] max-w-[26em] text-[clamp(18px,1.5vw,21px)] leading-[1.4] font-semibold">
-            {starboard.tagline}
+            {BOT_TEXT[locale].starboard.tagline}
           </p>
           <div class="mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-2.5 font-semibold">
             {#if links.addToDiscord}
@@ -183,7 +183,7 @@
   {/if}
 
   <Dock>
-    {#each bots as bot, i (bot.slug)}
+    {#each BOTS as bot, i (bot.slug)}
       {#if bot.slug === starboard.slug}
         <DockItem label={copy.here(bot.name)} tip={copy.hereTip(bot.short)} current running onclick={reopen}>
           <Mascot logo={bot.logo} colour={bot.colour} width={54} blink blinkDelay={blinkDelay(i)} track class="block" />

@@ -1,5 +1,5 @@
 ---
-title: Datenschutzerklärung
+title: "Datenschutz\u00ADerklärung"
 description: Was die offiziellen Libre Bots und diese Website über dich speichern, warum, wie lange und wie du es einsehen oder löschen kannst.
 updated: "08-12-2026"
 ---
@@ -9,8 +9,8 @@ lange wir es aufbewahren und wie du es einsehen oder löschen lassen kannst.
 
 ## Wer verantwortlich ist
 
-Verantwortlich für die hier beschriebenen Daten ist Libre Bots, das Open-Source-Projekt, das die offiziellen Bots
-entwickelt und betreibt. Damit sind wir Verantwortlicher im Sinne der DSGVO.
+Verantwortlicher im Sinne der DSGVO für die hier beschriebenen Daten ist Libre Bots, das Open-Source-Projekt, das die
+offiziellen Bots entwickelt und betreibt.
 
 Schreib uns an [privacy@librebots.org](mailto:privacy@librebots.org), wenn du Fragen zu deinen Daten oder zu dieser
 Datenschutzerklärung hast. An dieselbe Adresse kannst du Probleme mit einem Bot melden, auch Sicherheitslücken. Du
@@ -25,7 +25,7 @@ personenbezogenen Daten.
 
 Der Code ist Open Source, also kann jeder eine eigene Kopie eines Bots betreiben. Für eine Kopie, die jemand anderes
 betreibt, ist diese Person verantwortlich, nicht wir. `/info` und `/datenschutz` in dieser Kopie zeigen, wer sie
-betreibt, wie man sie erreicht und wo ihre Datenschutzerklärung steht.
+betreibt, wie du diese Person erreichst und wo ihre Datenschutzerklärung steht.
 
 ## Was jeder Bot speichert
 
@@ -36,7 +36,7 @@ Jeder offizielle Bot speichert Folgendes im Hub:
 - **Zu dir, während eine Löschung läuft:** Wenn du einen Bot bittest, deine Daten zu löschen, speichert er deine
   Nutzer-ID und den Zeitpunkt der Anfrage, bis die Löschung abgeschlossen ist. So läuft sie weiter, auch wenn der Bot
   neu startet.
-- **Tageszahlen:** Einmal am Tag die Zahl der Server und Mitglieder für jeden Bot und für alle zusammen. Diese
+- **Tageszahlen:** einmal am Tag die Zahl der Server und Mitglieder für jeden Bot und für alle zusammen. Diese
   Einträge enthalten keine IDs und sagen nichts über einen einzelnen Server oder eine einzelne Person aus.
 
 Wenn etwas schiefgeht, schreiben die Bots und der Hub eine Fehlermeldung in ihre Logs. Eine solche Meldung kann die ID
@@ -49,7 +49,7 @@ LibreStarboard kopiert Nachrichten, die genug Reaktionen bekommen, in einen Boar
 - **Zu jeder Nachricht, die aufs Board kommt:** die IDs der Nachricht, ihres Kanals und ihres Autors, die Zahl der
   Reaktionen dafür und dagegen und die IDs ihres Posts auf dem Board.
 - **Zu jedem Server:** die Starboard-Einstellungen, etwa den Board-Kanal, die Emojis, die zählen, und wie Posts
-  aussehen, und die Entscheidungen von Moderatoren zu einzelnen Nachrichten, etwa sie einzufrieren oder vom Board zu
+  aussehen; dazu die Entscheidungen von Moderatoren zu einzelnen Nachrichten, etwa sie einzufrieren oder vom Board zu
   nehmen.
 - **Posts, die noch gelöscht werden müssen:** die Kanal- und Nachrichten-IDs von Board-Posts, die der Bot noch löschen
   muss, zum Beispiel nachdem jemand seine Daten gelöscht hat.
@@ -63,10 +63,9 @@ löscht der Bot auch die Posts deiner Nachrichten.
 Discord schickt den Bots Ereignisse, und manche davon enthalten personenbezogene Daten. Die Bots nutzen, was sie im
 Moment brauchen, und speichern den Rest nicht.
 
-- **Nachrichteninhalt:** Um einen Post zu bauen, liest LibreStarboard die Nachricht, die aufs Board kommt: ihren
-  Text, ihren Autor, Bilder, Dateien und die Nachricht, auf die sie antwortet. Hat ein Server das erneute Hochladen
-  von Anhängen eingeschaltet, lädt der Bot die Dateien herunter und in den Post hoch. Dabei hält er sie nur im
-  Arbeitsspeicher.
+- **Nachrichteninhalt:** Um einen Post zu bauen, liest LibreStarboard die Nachricht mit Sternen: ihren Text, ihren
+  Autor, Bilder, Dateien und die Nachricht, auf die sie antwortet. Hat ein Server das erneute Hochladen von Anhängen
+  eingeschaltet, lädt der Bot die Dateien herunter und in den Post hoch. Dabei hält er sie nur im Arbeitsspeicher.
 - **Reaktionen:** Um die Reaktionen auf eine Nachricht zu zählen, liest LibreStarboard, wer reagiert hat, damit jede
   Person nur einmal zählt. Es speichert nur die Summen.
 - **Serverdetails:** Solange ein Bot läuft, hält er im Arbeitsspeicher, was Discord ihm über einen Server mitteilt,
@@ -76,15 +75,15 @@ Moment brauchen, und speichern den Rest nicht.
 
 Nach der DSGVO dürfen wir personenbezogene Daten nur auf einer Rechtsgrundlage verarbeiten. Wir stützen uns auf zwei.
 
-- **Um den Dienst bereitzustellen (Art. 6 Abs. 1 lit. b DSGVO).** Wenn ein Server einen Bot hinzufügt und seine
+- **Bereitstellung des Dienstes (Art. 6 Abs. 1 lit. b DSGVO).** Wenn ein Server einen Bot hinzufügt und seine
   Mitglieder ihn nutzen, speichern wir, was der Bot für seine Aufgabe braucht: die Einstellungen des Servers, welche
   Nachrichten auf seinem Board sind, und eine Löschanfrage, bis sie ausgeführt ist.
-- **Berechtigte Interessen (Art. 6 Abs. 1 lit. f DSGVO).** Manche Personen haben den Bot nie selbst gewählt, etwa
-  wer eine Nachricht geschrieben hat, die aufs Board kommt. Bei ihnen stützen wir uns auf das Interesse des Servers
-  und unser eigenes, das Board zu betreiben, das der Server eingerichtet hat. Auf berechtigte Interessen stützen wir
-  uns auch, um Fehlerlogs zu führen, damit wir Fehler beheben können, um Server und Mitglieder zu zählen, damit wir
-  wissen, wie die Bots genutzt werden, und um diese Website an deinen Browser auszuliefern. Wir nutzen dafür nicht
-  mehr Daten als nötig und nichts davon für Werbung oder Profiling.
+- **Berechtigte Interessen (Art. 6 Abs. 1 lit. f DSGVO).** Manche Personen haben den Bot nie selbst gewählt, etwa der
+  Autor einer Nachricht mit Sternen. Bei ihnen stützen wir uns auf das Interesse des Servers und unser eigenes, das
+  Board zu betreiben, das der Server eingerichtet hat. Auf unsere berechtigten Interessen stützen wir uns auch, um
+  Fehlerlogs zu führen, damit wir Fehler beheben können, um Server und Mitglieder zu zählen, damit wir wissen, wie die
+  Bots genutzt werden, und um diese Website an deinen Browser auszuliefern. Wir nutzen dafür nicht mehr Daten als
+  nötig und nichts davon für Werbung oder Profiling.
 
 Verarbeitungen, die auf berechtigten Interessen beruhen, kannst du jederzeit widersprechen (Art. 21 DSGVO); siehe
 [Deine Rechte](#deine-rechte).
@@ -93,7 +92,7 @@ Verarbeitungen, die auf berechtigten Interessen beruhen, kannst du jederzeit wid
 
 Die Bots, der Hub mit seiner Datenbank und diese Website laufen auf unserem eigenen Server in Deutschland. Die
 Datenbank ist verschlüsselt gespeichert. Wir nutzen keinen Cloud-Anbieter und keinen anderen Dienst, der Daten in
-unserem Auftrag verarbeitet (Auftragsverarbeiter).
+unserem Auftrag verarbeitet.
 
 ## Wer deine Daten erhält
 
@@ -120,8 +119,7 @@ unter die [Datenschutzrichtlinie von Discord](https://discord.com/privacy).
 
 Nach der DSGVO hast du das Recht auf:
 
-- Auskunft über die Daten, die wir über dich speichern (Art. 15), und eine Kopie davon (Datenübertragbarkeit,
-  Art. 20),
+- Auskunft über die Daten, die wir über dich speichern, und eine Kopie davon (Art. 15 und 20),
 - Berichtigung falscher Daten (Art. 16),
 - Löschung deiner Daten (Art. 17),
 - Einschränkung ihrer Verarbeitung (Art. 18),
@@ -143,16 +141,16 @@ Eine Löschung lässt sich nicht rückgängig machen. Exportiere deine Daten als
 Für alles, was `/datenschutz` nicht abdeckt, schreib an [privacy@librebots.org](mailto:privacy@librebots.org). Wir
 können dich bitten, über dein Discord-Konto zu bestätigen, dass es deine Daten sind.
 
-Du hast außerdem das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO), insbesondere
-in dem EU-Staat, in dem du lebst oder arbeitest oder in dem deiner Ansicht nach gegen das Recht verstoßen wurde.
+Du hast außerdem das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO), insbesondere in
+dem EU-Staat, in dem du lebst oder arbeitest oder in dem deiner Ansicht nach gegen das Datenschutzrecht verstoßen wurde.
 
 ## Diese Website
 
 [//]: # "Zugriffslogs: diesen Punkt ändern, wenn der Reverse Proxy anfängt, IP-Adressen zu protokollieren."
 
-- **Keine Cookies,** keine Analyse und kein Tracking.
-- **Keine Anfragen an andere Seiten:** Schriften, Bilder und Skripte kommen alle von unserem eigenen Server. Links zu
-  Discord und GitHub führen dich auf diese Seiten, die eigene Datenschutzerklärungen haben.
+- **Keine Cookies,** keine Webanalyse und kein Tracking.
+- **Keine Anfragen an andere Websites:** Schriften, Bilder und Skripte kommen alle von unserem eigenen Server. Links
+  zu Discord und GitHub führen dich auf diese Websites, die eigene Datenschutzerklärungen haben.
 - **Die Seitenleiste der Dokumentation** merkt sich im Session Storage deines Browsers, welche Gruppen du aufgeklappt
   hast. Das verlässt deinen Browser nie und ist weg, wenn du den Tab schließt.
 - **Deine IP-Adresse:** Dein Browser sendet sie mit jeder Anfrage, und unser Server braucht sie, um dir die Seite

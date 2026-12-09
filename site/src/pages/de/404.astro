@@ -1,0 +1,34 @@
+---
+import { BOTS, Footer, MenuBar } from "@librebots/ui";
+import { HOME_COPY } from "../../components/home/copy";
+import { SERVER_COUNT_PLACEHOLDER, footerLinks, menuLinks, sitePaths } from "../../config";
+import Page from "../../layouts/Page.astro";
+
+// @astrojs/node serves only dist/client/404.html for prerendered error pages.
+export const prerender = false;
+
+const paths = sitePaths("de");
+const bots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
+---
+
+<Page title="Libre Bots · 404" lang="de">
+  <MenuBar
+    client:load
+    app="404"
+    homeHref={paths.home}
+    {bots}
+    links={menuLinks(paths, "de")}
+    servers={SERVER_COUNT_PLACEHOLDER}
+    locale="de"
+  />
+  <main class="bg-paper px-[clamp(20px,5vw,64px)] py-[clamp(48px,10vw,120px)] text-center text-ink">
+    <h1 class="font-display text-[clamp(3rem,8vw,5rem)] leading-none font-extrabold tracking-[-0.025em]">404</h1>
+    <p class="mt-4 text-lg">Seite nicht gefunden. Prüf die Adresse oder fang auf der Startseite an.</p>
+    <p class="mt-6 font-semibold">
+      <a href={paths.home} class="rounded-full bg-ink px-4 py-[7px] text-paper no-underline">
+        Zur Startseite
+      </a>
+    </p>
+  </main>
+  <Footer headline={HOME_COPY.de.page.footer} links={footerLinks(paths, "de")} {bots} locale="de" />
+</Page>

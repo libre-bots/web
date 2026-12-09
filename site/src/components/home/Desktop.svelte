@@ -1,6 +1,6 @@
 <script lang="ts">
   import {
-    BOTS_BY_LOCALE,
+    BOTS,
     BOT_STATES,
     Dock,
     DockDivider,
@@ -48,7 +48,7 @@
   }
 
   const FLAT = "8px 8px 0 #1b1b1a";
-  const RAINBOW = BOTS_BY_LOCALE.en.map((bot, i) => `${(i + 1) * 5}px ${(i + 1) * 5}px 0 ${bot.colour}`).join(",");
+  const RAINBOW = BOTS.map((bot, i) => `${(i + 1) * 5}px ${(i + 1) * 5}px 0 ${bot.colour}`).join(",");
 
   let desk = $state<HTMLElement>();
   let drag: {
@@ -65,9 +65,8 @@
   const phone = new MediaQuery("max-width: 760px");
 
   const copy = $derived(HOME_COPY[locale].desktop);
-  const bots = $derived(BOTS_BY_LOCALE[locale]);
   const states = $derived(BOT_STATES[locale]);
-  const channelOwner = $derived(findBot(channelBot(desktop.channel), locale));
+  const channelOwner = $derived(findBot(channelBot(desktop.channel)));
   const chatStatus = $derived.by(() => {
     if (channelOwner.slug !== "starboard") return `${channelOwner.name} · ${states.planned}`;
     const lines = statusLines(desktop.board, locale);
@@ -82,7 +81,7 @@
   const minimised = $derived(WINDOW_ORDER.filter((id) => desktop.windows[id]?.open && desktop.windows[id]?.minimised));
   const wallpaper = $derived(WALLPAPERS[desktop.wallpaper] ?? WALLPAPERS[0]);
 
-  const menuBots = $derived(bots.map((bot) => ({ bot, href: paths.bots[bot.slug] })));
+  const menuBots = $derived(BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] })));
   const deskLinks = $derived([
     { name: "store", href: "#store" },
     { name: "roadmap", href: paths.roadmap },
@@ -151,7 +150,7 @@
           shadow: FLAT,
         };
       default: {
-        const bot = findBot(id, locale);
+        const bot = findBot(id);
         return {
           label: bot.name,
           title: `~/bots/${bot.slug}`,
@@ -336,7 +335,7 @@
   </a>
 
   <Dock>
-    {#each bots as bot, i (bot.slug)}
+    {#each BOTS as bot, i (bot.slug)}
       <DockItem
         label={copy.openBot(bot.name)}
         tip="{bot.short} · {states[bot.state]}"
@@ -351,7 +350,7 @@
       <AppIcon icon={BIN_ICON} size={54} eyes="#232321" class="block" />
     </DockItem>
     {#each minimised as id (id)}
-      {@const bot = bots.find(({ slug }) => slug === id)}
+      {@const bot = BOTS.find(({ slug }) => slug === id)}
       {@const title = bot?.short ?? chromeOf(id).title}
       <button
         type="button"
@@ -401,7 +400,7 @@
         <g class="wake"><path d={ORG.logo.eyes} fill="#1b1b1a" /></g>
       </svg>
       <div class="flex w-[224px] gap-[5px]">
-        {#each bots as bot, i (bot.slug)}
+        {#each BOTS as bot, i (bot.slug)}
           <span class="h-1.5 flex-1 overflow-hidden rounded-[3px] bg-line">
             <span
               class="segment block h-full"

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { BOTS, BOT_STATES, Mascot, blinkDelay, findBot, type BotSlug, type Locale } from "@librebots/ui";
+  import { BOTS, BOT_STATES, BOT_TEXT, Mascot, blinkDelay, findBot, type BotSlug, type Locale } from "@librebots/ui";
   import type { Paths } from "../../config";
   import { BOT_CHANNEL, BOT_CONTENT, CHANNEL_NAMES } from "./content";
   import { HOME_COPY } from "./copy";
@@ -7,7 +7,7 @@
 
   let { slug, paths, locale }: { slug: BotSlug; paths: Paths; locale: Locale } = $props();
 
-  const bot = $derived(findBot(slug, locale));
+  const bot = $derived(findBot(slug));
   const content = $derived(BOT_CONTENT[locale][slug]);
   const channel = $derived(BOT_CHANNEL[slug]);
   const copy = $derived(HOME_COPY[locale].bot);
@@ -19,12 +19,12 @@
     colour={bot.colour}
     width={68}
     blink
-    blinkDelay={blinkDelay(BOTS.findIndex((other) => other.slug === slug))}
+    blinkDelay={blinkDelay(BOTS.indexOf(bot))}
     class="flex-none"
   />
   <div class="min-w-0">
     <h2 class="font-display text-[clamp(16px,1.35vw,20px)] leading-[1.1] font-extrabold wrap-anywhere">{bot.name}</h2>
-    <p class="mt-1.5 text-[14.5px] leading-[1.4]">{bot.tagline}</p>
+    <p class="mt-1.5 text-[14.5px] leading-[1.4]">{BOT_TEXT[locale][slug].tagline}</p>
   </div>
 </div>
 <ul class="mx-[18px] mt-1 grid gap-[5px] text-sm leading-[1.35]">

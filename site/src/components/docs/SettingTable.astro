@@ -13,9 +13,9 @@ interface Props {
 }
 
 const { page, intro = false } = Astro.props;
-const { locale } = Astro.locals.starlightRoute;
-const docs = Astro.props.docs[siteLocale(locale)];
-const copy = DOCS_COPY[siteLocale(locale)].settingTable;
+const locale = siteLocale(Astro.locals.starlightRoute.locale);
+const docs = Astro.props.docs[locale];
+const copy = DOCS_COPY[locale].settingTable;
 const settings = docs.settings.filter((setting) => setting.page === page);
 const command = settings[0]?.command;
 if (command === undefined) throw new Error(`${docs.bot} has no settings on ${page}`);
@@ -28,32 +28,34 @@ const root = sitePaths(locale).docs;
     <DocsText text={copy.changedWith(command)} /> {copy.explainedIn} <a href={docsHref(root, guide)}>{guide.title}</a>.
   </p>
 )}
-<table>
-  <thead>
-    <tr>
-      <th>{copy.setting}</th>
-      <th>{copy.values}</th>
-      <th>{copy.default}</th>
-      <th>{copy.changes}</th>
-    </tr>
-  </thead>
-  <tbody>
-    {settings.map((setting) => (
+<div class="overflow-x-auto">
+  <table>
+    <thead>
       <tr>
-        <td>
-          <b>{setting.name}</b>
-          {setting.option && (
-            <span class="lb-options">
-              <code>{setting.option}</code>
-            </span>
-          )}
-        </td>
-        <td>{setting.values}</td>
-        <td>{setting.default ?? "–"}</td>
-        <td>
-          <DocsText text={setting.changes} />
-        </td>
+        <th>{copy.setting}</th>
+        <th>{copy.values}</th>
+        <th>{copy.default}</th>
+        <th>{copy.changes}</th>
       </tr>
-    ))}
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      {settings.map((setting) => (
+        <tr>
+          <td>
+            <b>{setting.name}</b>
+            {setting.option && (
+              <span class="lb-options">
+                <code>{setting.option}</code>
+              </span>
+            )}
+          </td>
+          <td>{setting.values}</td>
+          <td>{setting.default ?? "–"}</td>
+          <td>
+            <DocsText text={setting.changes} />
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

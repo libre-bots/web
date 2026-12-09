@@ -17,7 +17,7 @@
   const copy = $derived(HOME_COPY[locale].store);
   const query = $derived(normalise(search));
   const listed = $derived(storeBots(tab, query, locale));
-  const product = $derived(pickedBot(listed, picked, locale));
+  const product = $derived(pickedBot(listed, picked));
   const content = $derived(BOT_CONTENT[locale][product.slug]);
   const channel = $derived(BOT_CHANNEL[product.slug]);
   const found = $derived(alsoDoes(product, query, locale));
@@ -89,7 +89,7 @@
                 colour={bot.colour}
                 width={36}
                 blink
-                blinkDelay={blinkDelay(BOTS.findIndex((other) => other.slug === bot.slug))}
+                blinkDelay={blinkDelay(BOTS.indexOf(bot))}
                 class="flex-none transition-transform duration-[250ms] ease-[cubic-bezier(.3,1.7,.5,1)] group-hover:-translate-y-1 group-hover:-rotate-5"
               />
               <span class="flex min-w-0 flex-col">

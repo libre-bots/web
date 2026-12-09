@@ -1,5 +1,5 @@
 ---
-import { BOTS_BY_LOCALE, Footer, MenuBar, type Locale } from "@librebots/ui";
+import { BOTS, Footer, MenuBar, type Locale } from "@librebots/ui";
 import { getEntry, render } from "astro:content";
 import { SERVER_COUNT_PLACEHOLDER, footerLinks, menuLinks, siteLocale, sitePaths } from "../../config";
 import Page from "../../layouts/Page.astro";
@@ -14,10 +14,12 @@ const LABELS = {
   de: { updated: "Zuletzt geändert", contents: "Inhalt", date: "de-DE" },
 } as const;
 
-const CHROME = {
-  en: { apps: { privacy: "Privacy", terms: "Terms" }, footer: "Free bots, plain words." },
-  de: { apps: { privacy: "Datenschutz", terms: "Nutzungsbedingungen" }, footer: "Freie Bots, klare Worte." },
-} as const satisfies Record<Locale, { apps: Record<LegalDocument, string>; footer: string }>;
+const APPS: Record<Locale, Record<LegalDocument, string>> = {
+  en: { privacy: "Privacy", terms: "Terms" },
+  de: { privacy: "Datenschutz", terms: "Bedingungen" },
+};
+
+const FOOTER: Record<Locale, string> = { en: "Free bots, plain words.", de: "Freie Bots, klare Worte." };
 
 const { document } = Astro.props;
 const locale = siteLocale(Astro.currentLocale);
@@ -29,16 +31,15 @@ const labels = LABELS[lang];
 const { title, description, updated } = entry.data;
 const { Content, headings } = await render(entry);
 const sections = headings.filter(({ depth }) => depth === 2);
-const chrome = CHROME[locale];
 const paths = sitePaths(locale, Astro.url.pathname);
-const bots = BOTS_BY_LOCALE[locale].map((bot) => ({ bot, href: paths.bots[bot.slug] }));
+const bots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
 const date = new Intl.DateTimeFormat(labels.date, { dateStyle: "long", timeZone: "UTC" }).format(updated);
 ---
 
-<Page title={`Libre Bots · ${title}`} {lang} {description}>
+<Page title={`Libre Bots · ${title.replaceAll("\u00AD", "")}`} {lang} {description}>
   <MenuBar
     client:load
-    app={chrome.apps[document]}
+    app={APPS[locale][document]}
     homeHref={paths.home}
     {bots}
     links={menuLinks(paths, locale)}
@@ -58,7 +59,7 @@ const date = new Intl.DateTimeFormat(labels.date, { dateStyle: "long", timeZone:
         <header class="col-start-2 box-content max-w-[42rem] px-[clamp(20px,5vw,64px)] pt-[clamp(28px,4vw,48px)] phone:col-start-1 phone:pb-6">
           <h1
             id="title"
-            class="font-display text-[clamp(2rem,4vw,2.875rem)] leading-[1.05] font-extrabold tracking-[-0.025em]"
+            class="font-display text-[clamp(2rem,4vw,2.875rem)] leading-[1.05] font-extrabold tracking-[-0.025em] wrap-break-word [&:lang(de)]:hyphens-auto"
           >
             {title}
           </h1>
@@ -97,7 +98,7 @@ const date = new Intl.DateTimeFormat(labels.date, { dateStyle: "long", timeZone:
       </div>
     </article>
   </main>
-  <Footer headline={chrome.footer} links={footerLinks(paths, locale)} {bots} {locale} />
+  <Footer headline={FOOTER[locale]} links={footerLinks(paths, locale)} {bots} {locale} />
 </Page>
 
 <style>

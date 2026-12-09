@@ -24,11 +24,11 @@
     label: string;
     tabs: TopicTab[];
     place: "bar" | "menu";
-    locale?: Locale;
+    locale: Locale;
     class?: string;
   }
 
-  let { label, tabs, place, locale = "en", class: className }: Props = $props();
+  let { label, tabs, place, locale, class: className }: Props = $props();
 
   let open = $state<number | null>(null);
   let root = $state<HTMLElement>();

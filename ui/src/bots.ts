@@ -28,9 +28,6 @@ export interface Bot {
   short: string;
   colour: string;
   state: BotState;
-  /** What the bot does, in a few words. */
-  job: string;
-  tagline: string;
   logo: Logo;
   /** The ID of the official application; without one the bot can't be added yet. */
   clientId?: string;
@@ -48,7 +45,7 @@ export const ORG = {
   },
 } as const satisfies { name: string; colour: string; logo: Logo };
 
-const BOT_ENTRIES: readonly Omit<Bot, "job" | "tagline">[] = [
+export const BOTS: readonly Bot[] = [
   {
     slug: "starboard",
     name: "LibreStarboard",
@@ -136,7 +133,14 @@ const BOT_ENTRIES: readonly Omit<Bot, "job" | "tagline">[] = [
   },
 ];
 
-const BOT_TEXT: Record<Locale, Record<BotSlug, Pick<Bot, "job" | "tagline">>> = {
+interface BotText {
+  /** What the bot does, in a few words. */
+  job: string;
+  tagline: string;
+}
+
+/** Each bot's job and tagline, by locale. */
+export const BOT_TEXT: Record<Locale, Record<BotSlug, BotText>> = {
   en: {
     starboard: {
       job: "Best messages on a board",
@@ -178,11 +182,11 @@ const BOT_TEXT: Record<Locale, Record<BotSlug, Pick<Bot, "job" | "tagline">>> = 
     },
     moderation: {
       job: "Fälle, AutoMod, Anti-Raid, Logs",
-      tagline: "Schützt den Server von Hand und automatisch und schreibt auf, was er getan hat.",
+      tagline: "Schützt den Server, von Hand und automatisch, und schreibt auf, was er getan hat.",
     },
     welcome: {
       job: "Begrüßung, Beitrittsrollen, Verifizierung",
-      tagline: "Sagt Hallo, prüft, ob ein Mensch kommt, verteilt Rollen und weiß, wer eingeladen hat.",
+      tagline: "Sagt Hallo, prüft, ob es Menschen sind, verteilt Rollen und weiß, wer wen eingeladen hat.",
     },
     giveaways: {
       job: "Faire Gewinnspiele",
@@ -194,18 +198,10 @@ const BOT_TEXT: Record<Locale, Record<BotSlug, Pick<Bot, "job" | "tagline">>> = 
     },
     tools: {
       job: "Rollenmenüs, Feeds, Werkzeuge",
-      tagline: "Rollenmenüs, Feeds, ein Nachrichten-Baukasten, Sprachkanäle und jede kleine Aufgabe dazwischen.",
+      tagline: "Rollenmenüs, Feeds, ein Nachrichten-Baukasten, Sprachkanäle und was sonst noch anfällt.",
     },
   },
 };
-
-/** The bots with their job and tagline in each locale, in the same order. */
-export const BOTS_BY_LOCALE: Record<Locale, readonly Bot[]> = {
-  en: BOT_ENTRIES.map((bot) => ({ ...bot, ...BOT_TEXT.en[bot.slug] })),
-  de: BOT_ENTRIES.map((bot) => ({ ...bot, ...BOT_TEXT.de[bot.slug] })),
-};
-
-export const BOTS = BOTS_BY_LOCALE.en;
 
 /** A bot's state as the pages write it. */
 export const BOT_STATES: Record<Locale, Record<BotState, string>> = {
@@ -213,8 +209,8 @@ export const BOT_STATES: Record<Locale, Record<BotState, string>> = {
   de: { "in development": "in Entwicklung", planned: "geplant" },
 };
 
-export function findBot(slug: BotSlug, locale: Locale = "en"): Bot {
-  const bot = BOTS_BY_LOCALE[locale].find((candidate) => candidate.slug === slug);
+export function findBot(slug: BotSlug): Bot {
+  const bot = BOTS.find((candidate) => candidate.slug === slug);
   if (!bot) throw new Error(`No bot with the slug ${slug}`);
   return bot;
 }

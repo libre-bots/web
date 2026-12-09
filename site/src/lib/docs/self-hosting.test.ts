@@ -2,22 +2,33 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
+const CODE_BLOCK = /^( *)```(\S+)([^\n]*)\n(.*?)^\1```$/gms;
+
+function readDocsPage(path: string): string {
+  return readFileSync(new URL(`../../content/docs/${path}`, import.meta.url), "utf8");
+}
+
 const PAGES = {
-  en: "../../content/docs/docs/self-hosting/index.mdx",
-  de: "../../content/docs/de/docs/self-hosting/index.mdx",
+  en: readDocsPage("docs/self-hosting/index.mdx"),
+  de: readDocsPage("de/docs/self-hosting/index.mdx"),
 };
 
-describe.each(Object.entries(PAGES))("the self-hosting compose file (%s)", (_, path) => {
-  const page = readFileSync(new URL(path, import.meta.url), "utf8");
+describe("the self-hosting guide", () => {
+  it.each(["index.mdx", "several-machines.mdx"])("%s has the same code blocks in both languages", (file) => {
+    const blocks = (page: string) => [...page.matchAll(CODE_BLOCK)].map(([raw]) => raw);
+    expect(blocks(readDocsPage(`de/docs/self-hosting/${file}`))).toEqual(
+      blocks(readDocsPage(`docs/self-hosting/${file}`)),
+    );
+  });
+});
 
-  const blocks = [...page.matchAll(/^( *)```(\S+)([^\n]*)\n(.*?)^\1```$/gms)].map(
-    ([raw, indent = "", lang = "", meta = "", body = ""]) => ({
-      raw,
-      lang,
-      meta,
-      body: body.replace(new RegExp(`^${indent}`, "gm"), ""),
-    }),
-  );
+describe.each(Object.entries(PAGES))("the self-hosting compose file (%s)", (_, page) => {
+  const blocks = [...page.matchAll(CODE_BLOCK)].map(([raw, indent = "", lang = "", meta = "", body = ""]) => ({
+    raw,
+    lang,
+    meta,
+    body: body.replace(new RegExp(`^${indent}`, "gm"), ""),
+  }));
 
   const composeBlock = blocks.find(({ lang, meta }) => lang === "yaml" && meta.includes('title="compose.yaml"'));
   const composeText = composeBlock?.body ?? "";

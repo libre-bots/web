@@ -14,7 +14,7 @@
     toggleEmoji,
     type SimulatorMessage,
   } from "./simulator";
-  import { STARBOARD_COPY } from "./content";
+  import { STARBOARD_COPY } from "./copy";
   import { simulator } from "./simulator-state.svelte";
 
   let { locale }: { locale: Locale } = $props();

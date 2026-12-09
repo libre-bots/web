@@ -1,7 +1,7 @@
 export type Locale = "en" | "de";
 
 /** Every locale, with its name in its own language. */
-export const LANGUAGES: Record<Locale, string> = { en: "English", de: "Deutsch" };
+export const LANGUAGE_NAMES: Record<Locale, string> = { en: "English", de: "Deutsch" };
 
 const en = {
   menuBar: {

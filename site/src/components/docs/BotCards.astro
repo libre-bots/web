@@ -1,14 +1,13 @@
 ---
-import { BOTS_BY_LOCALE, BOT_STATES, Mascot } from "@librebots/ui";
+import { BOTS, BOT_STATES, BOT_TEXT, Mascot } from "@librebots/ui";
 import { siteLocale, sitePaths } from "../../config";
 
-const { locale } = Astro.locals.starlightRoute;
+const locale = siteLocale(Astro.locals.starlightRoute.locale);
 const paths = sitePaths(locale);
-const language = siteLocale(locale);
 ---
 
 <ul class="not-content grid list-none grid-cols-[repeat(auto-fill,minmax(min(200px,100%),1fr))] gap-2.5 p-0">
-  {BOTS_BY_LOCALE[language].map((bot) => (
+  {BOTS.map((bot) => (
     <li>
       <a
         class="flex h-full items-center gap-3 rounded-[10px] border-[1.5px] border-ink bg-[#fffdf6] px-3 py-2.5 text-ink no-underline hover:shadow-[4px_4px_0_var(--color-ink)]"
@@ -17,8 +16,8 @@ const language = siteLocale(locale);
         <Mascot logo={bot.logo} colour={bot.colour} width={36} class="flex-none" />
         <span class="flex min-w-0 flex-col gap-0.5">
           <b class="text-[15px] leading-tight">{bot.name}</b>
-          <span class="text-[13.5px] leading-[1.35] text-ash">{bot.job}</span>
-          <span class="font-mono text-[11px] font-semibold text-stone">{BOT_STATES[language][bot.state]}</span>
+          <span class="text-[13.5px] leading-[1.35] text-ash">{BOT_TEXT[locale][bot.slug].job}</span>
+          <span class="font-mono text-[11px] font-semibold text-stone">{BOT_STATES[locale][bot.state]}</span>
         </span>
       </a>
     </li>

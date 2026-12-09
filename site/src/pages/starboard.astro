@@ -1,6 +1,6 @@
 ---
-import { BOTS_BY_LOCALE, Footer, findBot, inviteUrl } from "@librebots/ui";
-import { STARBOARD_COPY } from "../components/starboard/content";
+import { BOTS, BOT_TEXT, Footer, findBot, inviteUrl } from "@librebots/ui";
+import { STARBOARD_COPY } from "../components/starboard/copy";
 import DetailsSection from "../components/starboard/DetailsSection.astro";
 import DocsSection from "../components/starboard/DocsSection.astro";
 import FeaturesSection from "../components/starboard/FeaturesSection.astro";
@@ -11,21 +11,17 @@ import { SERVER_COUNT_PLACEHOLDER, botRepository, footerLinks, siteLocale, siteP
 import Page from "../layouts/Page.astro";
 
 const locale = siteLocale(Astro.currentLocale);
-const starboard = findBot("starboard", locale);
+const starboard = findBot("starboard");
 const paths = sitePaths(locale, Astro.url.pathname);
 const links = {
   addToDiscord: inviteUrl(starboard),
   docs: paths.botDocs.starboard ?? paths.docs,
   github: botRepository(starboard.slug),
 };
-const footerBots = BOTS_BY_LOCALE[locale].map((bot) => ({
-  bot,
-  href: paths.bots[bot.slug],
-  current: bot.slug === starboard.slug,
-}));
+const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug], current: bot.slug === starboard.slug }));
 ---
 
-<Page title={`Libre Bots · ${starboard.name}`} lang={locale} description={starboard.tagline}>
+<Page title={`Libre Bots · ${starboard.name}`} lang={locale} description={BOT_TEXT[locale].starboard.tagline}>
   <HeroDesk client:load {paths} servers={SERVER_COUNT_PLACEHOLDER} {links} {locale} />
   <main class="bg-paper bg-[radial-gradient(#dad7cc_1.2px,transparent_1.6px)] bg-size-[22px_22px] px-[clamp(14px,3vw,32px)] text-ink">
     <TrySection {locale} />

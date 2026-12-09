@@ -23,7 +23,7 @@
   const copy = $derived(HOME_COPY[locale].server);
   const demo = $derived(HOME_COPY[locale].demo);
   const channels = $derived(CHANNEL_NAMES[locale]);
-  const owner = $derived(findBot(channelBot(desktop.channel), locale));
+  const owner = $derived(findBot(channelBot(desktop.channel)));
   const script = $derived(owner.slug === "starboard" ? [] : SCENES[locale][owner.slug]);
   const scene = $derived(script.slice(0, desktop.still ? script.length : Math.min(desktop.sceneStep, script.length)));
   const typing = $derived(script.length > 0 && !desktop.still && desktop.sceneStep > script.length);

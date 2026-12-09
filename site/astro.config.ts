@@ -39,7 +39,7 @@ export default defineConfig({
   integrations: [
     svelte({ compilerOptions: { runes: true } }),
     starlight({
-      // Starlight builds Astro's `i18n` from these; with Astro's own, German Markdown got English anchor labels.
+      // Starlight builds Astro's `i18n` from these; with Astro's own, German Markdown gets English anchor labels.
       locales: { root: { label: "English", lang: "en" }, de: { label: "Deutsch", lang: "de" } },
       favicon: "/favicon.svg",
       head: [

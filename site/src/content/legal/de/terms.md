@@ -1,5 +1,5 @@
 ---
-title: Nutzungsbedingungen
+title: "Nutzungs\u00ADbedingungen"
 description: Die Bedingungen für die offiziellen Libre Bots und diese Website. Kostenlose Bots, von Freiwilligen betrieben.
 updated: "08-12-2026"
 ---
@@ -16,15 +16,14 @@ zu bezahlen.
 ## Zustimmung zu diesen Bedingungen
 
 Wenn du einen offiziellen Bot zu einem Server hinzufügst, ihn nutzt oder diese Website nutzt, akzeptierst du diese
-Bedingungen. Außerdem musst du die [Nutzungsbedingungen](https://discord.com/terms) und die
-[Community-Richtlinien](https://discord.com/guidelines) von Discord einhalten, die für alles gelten, was auf Discord
-passiert.
+Bedingungen. Außerdem musst du [Discords Nutzungsbedingungen](https://discord.com/terms) und
+[Community-Richtlinien](https://discord.com/guidelines) einhalten, die für alles gelten, was auf Discord passiert.
 
 Wie wir mit deinen Daten umgehen, steht in der [Datenschutzerklärung](/de/privacy).
 
 ## Faire Nutzung der Bots
 
-Missbrauch die Bots nicht. Vor allem darfst du nicht:
+Missbrauche die Bots nicht. Vor allem darfst du nicht:
 
 - sie nutzen, um gegen die Regeln von Discord oder gegen Gesetze zu verstoßen oder um jemanden zu belästigen,
 - versuchen, sie kaputtzumachen, ihre Grenzen zu umgehen oder an Daten zu kommen, die nicht deine sind,
@@ -44,9 +43,9 @@ LibreStarboard auf ein Board kopiert. Für den Inhalt selbst bleibt verantwortli
 ## Verfügbarkeit
 
 Wir betreiben die Bots in unserer Freizeit, auf unserem eigenen Server. Wir geben uns Mühe, dass sie funktionieren,
-können aber nicht versprechen, dass sie immer erreichbar oder fehlerfrei sind. Wir können einen Bot ändern,
-Funktionen hinzufügen oder entfernen oder ihn nicht mehr betreiben. Tun wir das, löschen wir seine Daten, wie es in
-der Datenschutzerklärung steht.
+können aber nicht versprechen, dass sie immer erreichbar oder fehlerfrei sind. Wir können einen Bot ändern, Funktionen
+hinzufügen oder entfernen oder ihn nicht mehr betreiben. Betreiben wir einen Bot nicht mehr, löschen wir seine Daten,
+wie es in der Datenschutzerklärung steht.
 
 ## Der Code
 
@@ -58,11 +57,11 @@ unter der Lizenz eine eigene Kopie betreiben; für die gelten diese Bedingungen 
 
 Der Dienst ist kostenlos, deshalb haften wir nur, soweit das deutsche Recht es verlangt:
 
-- Wir haften unbeschränkt für Schäden, die wir vorsätzlich oder grob fahrlässig verursachen, für Verletzungen von
-  Leben, Körper oder Gesundheit und nach dem Produkthaftungsgesetz.
+- Wir haften unbeschränkt für Schäden, die wir vorsätzlich oder grob fahrlässig verursachen, für Schäden aus der
+  Verletzung von Leben, Körper oder Gesundheit und nach dem Produkthaftungsgesetz.
 - Im Übrigen haften wir nicht für Schäden durch leichte Fahrlässigkeit.
 
-Nichts in diesen Bedingungen beschränkt unsere Haftung, wo das deutsche Recht das nicht zulässt.
+Nichts in diesen Bedingungen beschränkt unsere Haftung, soweit das deutsche Recht das nicht zulässt.
 
 ## Änderungen an diesen Bedingungen
 
@@ -72,8 +71,8 @@ neuen Bedingungen.
 
 ## Anwendbares Recht
 
-Es gilt deutsches Recht. Nutzt du den Dienst als Verbraucher, verlierst du dadurch nicht den Schutz des Rechts des
-Landes, in dem du lebst.
+Es gilt deutsches Recht. Nutzt du den Dienst als Verbraucher, behältst du trotzdem den Schutz des Rechts des Landes,
+in dem du lebst.
 
 ## Kontakt
 

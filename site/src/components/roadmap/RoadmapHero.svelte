@@ -1,6 +1,6 @@
 <script lang="ts">
   import {
-    BOTS_BY_LOCALE,
+    BOTS,
     BOT_STATES,
     Dock,
     DockDivider,
@@ -37,9 +37,8 @@
 
   const copy = $derived(ROADMAP_COPY[locale].hero);
   const statuses = $derived(ROADMAP_COPY[locale].statuses);
-  const bots = $derived(BOTS_BY_LOCALE[locale]);
   const boardBots = $derived(BOARD_BOTS[locale]);
-  const menuBots = $derived(bots.map((bot) => ({ bot, href: paths.bots[bot.slug] })));
+  const menuBots = $derived(BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] })));
   const all = $derived(
     counts.reduce(
       (sum, count) => ({
@@ -242,7 +241,7 @@
   {/if}
 
   <Dock>
-    {#each bots as bot, i (bot.slug)}
+    {#each BOTS as bot, i (bot.slug)}
       <DockItem
         label={copy.botPage(bot.name)}
         tip="{bot.short} · {BOT_STATES[locale][bot.state]}"

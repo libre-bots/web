@@ -12,11 +12,11 @@ interface Props {
 }
 
 const { command } = Astro.props;
-const language = siteLocale(Astro.locals.starlightRoute.locale);
-const docs = Astro.props.docs[language];
-const copy = DOCS_COPY[language].optionTable;
+const locale = siteLocale(Astro.locals.starlightRoute.locale);
+const docs = Astro.props.docs[locale];
+const copy = DOCS_COPY[locale].optionTable;
 const found = docs.commands.find(({ name }) => name === command);
-if (found === undefined) throw new Error(`${docs.bot} has no command ${command} in ${language}`);
+if (found === undefined) throw new Error(`${docs.bot} has no command ${command} in ${locale}`);
 ---
 
 <table>

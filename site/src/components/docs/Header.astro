@@ -1,27 +1,26 @@
 ---
 import LanguageSelect from "@astrojs/starlight/components/LanguageSelect.astro";
 import Search from "@astrojs/starlight/components/Search.astro";
-import { BOTS_BY_LOCALE, MenuBar, TopicTabs } from "@librebots/ui";
+import { BOTS, MenuBar, TopicTabs } from "@librebots/ui";
 import "@librebots/ui/fonts";
 import { LINK_LABELS, SERVER_COUNT_PLACEHOLDER, menuLinks, siteLocale, sitePaths } from "../../config";
 import { DOCS_COPY } from "../../lib/docs/copy";
 import { docsTabs } from "../../lib/docs/topics";
 
-const { locale } = Astro.locals.starlightRoute;
+const locale = siteLocale(Astro.locals.starlightRoute.locale);
 const { pathname } = Astro.url;
-const language = siteLocale(locale);
 const paths = sitePaths(locale);
-const bots = BOTS_BY_LOCALE[language].map((bot) => ({ bot, href: paths.bots[bot.slug] }));
+const bots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
 ---
 
 <MenuBar
   client:load
-  app={LINK_LABELS[language].docs}
+  app={LINK_LABELS[locale].docs}
   homeHref={paths.home}
   {bots}
-  links={menuLinks(paths, language, "docs")}
+  links={menuLinks(paths, locale, "docs")}
   servers={SERVER_COUNT_PLACEHOLDER}
-  locale={language}
+  {locale}
 />
 <div class="bar">
   <a class="home" href={paths.docs} aria-current={pathname === paths.docs ? "page" : undefined}>
@@ -29,10 +28,10 @@ const bots = BOTS_BY_LOCALE[language].map((bot) => ({ bot, href: paths.bots[bot.
   </a>
   <TopicTabs
     client:load
-    label={DOCS_COPY[language].topics.label}
+    label={DOCS_COPY[locale].topics.label}
     place="bar"
     tabs={docsTabs(pathname, locale)}
-    locale={language}
+    {locale}
     class="tabs"
   />
   <Search />

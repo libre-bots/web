@@ -1,6 +1,6 @@
 ---
 import type { Locale } from "@librebots/ui";
-import { STARBOARD_COPY } from "./content";
+import { STARBOARD_COPY } from "./copy";
 
 interface Props {
   addToDiscord: string | undefined;
@@ -12,7 +12,7 @@ interface Props {
 const { addToDiscord, selfHosting, github, locale } = Astro.props;
 const copy = STARBOARD_COPY[locale].get;
 const heading = "font-display text-xl leading-[1.15] font-extrabold";
-const code = "font-mono text-sm font-semibold";
+const code = "font-mono text-sm font-semibold whitespace-nowrap";
 ---
 
 <section id="get" aria-labelledby="get-heading" class="mx-auto max-w-[1240px] py-[clamp(64px,7vw,104px)]">

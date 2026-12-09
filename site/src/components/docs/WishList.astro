@@ -8,9 +8,9 @@ interface Props {
   docs: Record<Locale, BotDocs>;
 }
 
-const { locale } = Astro.locals.starlightRoute;
-const docs = Astro.props.docs[siteLocale(locale)];
-const wish = DOCS_COPY[siteLocale(locale)].wish;
+const locale = siteLocale(Astro.locals.starlightRoute.locale);
+const docs = Astro.props.docs[locale];
+const wish = DOCS_COPY[locale].wish;
 const root = sitePaths(locale).docs;
 ---
 

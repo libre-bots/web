@@ -1,15 +1,16 @@
-import { BOTS_BY_LOCALE } from "@librebots/ui/bots";
+import { BOTS, BOT_TEXT } from "@librebots/ui/bots";
 import { describe, expect, it } from "vitest";
 import { BOT_CONTENT, CHANNEL_NAMES, SCENES, TERMINAL } from "./components/home/content";
 import { HOME_COPY } from "./components/home/copy";
 import { DAY } from "./components/home/day";
 import { ROADMAP_COPY } from "./components/roadmap/copy";
-import { STARBOARD_COPY } from "./components/starboard/content";
+import { STARBOARD_COPY } from "./components/starboard/copy";
 import { LINK_LABELS } from "./config";
 import { DOCS_COPY } from "./lib/docs/copy";
 import { STARBOARD_DOCS } from "./lib/docs/starboard";
 
 const TABLES = {
+  BOT_TEXT,
   LINK_LABELS,
   HOME_COPY,
   BOT_CONTENT,
@@ -56,7 +57,7 @@ describe("the German tables", () => {
   });
 
   it("keep the numbers in the store previews", () => {
-    for (const { slug } of BOTS_BY_LOCALE.en) {
+    for (const { slug } of BOTS) {
       const numbers = (rows: (typeof BOT_CONTENT.en)[typeof slug]["rows"]) =>
         rows.map((row) => [row.kind, "count" in row ? row.count : null, "percent" in row ? row.percent : null]);
       expect(numbers(BOT_CONTENT.de[slug].rows)).toEqual(numbers(BOT_CONTENT.en[slug].rows));

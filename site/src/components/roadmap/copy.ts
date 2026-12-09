@@ -108,10 +108,10 @@ export const ROADMAP_COPY: Record<Locale, typeof en> = {
       allTagline: "Jede Zeile der Liste, von jedem Bot.",
       pickBot: "Bot wählen",
       search: "Alle Funktionen durchsuchen",
-      placeholder: "Alle Funktionen durchsuchen: captcha, rss, polls…",
+      placeholder: "Auf Englisch suchen: captcha, rss, polls…",
       status: "Status",
       segments: { all: "Alle", done: "Fertig", building: "In Arbeit", planned: "Geplant" },
-      botPage: (short: string) => `Seite von ${short}`,
+      botPage: (short: string) => `${short}-Seite`,
       docs: "Doku",
       showAll: "Bei allen Bots zeigen",
       suggest: "Auf Discord vorschlagen",
@@ -121,11 +121,12 @@ export const ROADMAP_COPY: Record<Locale, typeof en> = {
         `${plural(count, "weitere Gruppe", "weitere Gruppen")} zeigen · noch ${left}`,
       moreFeatures: (count: number, left: number) =>
         `${plural(count, "weitere Funktion", "weitere Funktionen")} zeigen · noch ${left}`,
-      nothing: (query: string) => `Nichts auf der Liste passt zu „${query}“. Noch nicht jedenfalls.`,
+      nothing: (query: string) =>
+        `Nichts auf der Liste passt zu „${query}“. Die Liste ist auf Englisch: Versuch’s mit dem englischen Wort.`,
       notThisBot: "Nicht die Aufgabe dieses Bots. Die Zahlen oben zeigen, welcher sie übernimmt.",
       nothingInState: "In diesem Status gibt es noch nichts.",
       found: (hits: number, bot: string | undefined, query: string) =>
-        `${hits} Treffer${bot ? ` bei ${bot}` : ""}${query ? ` für „${query}“` : ""}`,
+        `${bot ? `${bot}: ` : ""}${hits} Treffer${query ? ` für „${query}“` : ""}`,
       listed: (groups: number, features: number) =>
         `${plural(groups, "Gruppe", "Gruppen")} · ${plural(features, "Funktion", "Funktionen")}`,
     },

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { BOTS_BY_LOCALE, Mascot, ORG, type Locale } from "@librebots/ui";
+  import { BOTS, Mascot, ORG, type Locale } from "@librebots/ui";
   import type { Paths } from "../../config";
   import { TERMINAL } from "./content";
   import { HOME_COPY } from "./copy";
@@ -115,7 +115,7 @@
         {:else if step === 1}
           <h3 class="font-display text-xl leading-[1.2] font-extrabold">{copy.licence}</h3>
           <div class="mt-3 rounded-menu border-2 border-ink bg-linen p-3.5 font-mono text-[13px] leading-[1.65]">
-            <b>MIT License</b><br />{copy.licenceText}
+            <b>{copy.licenceName}</b><br />{copy.licenceText}
           </div>
           <p class="mt-3 text-[15px] leading-normal text-ash">
             {copy.licenceNote}
@@ -129,7 +129,7 @@
             <li class="flex items-center gap-2.5">
               <span aria-hidden="true" class={[TICK, "bg-ink"]}>✓</span>{copy.database}
             </li>
-            {#each BOTS_BY_LOCALE[locale] as bot (bot.slug)}
+            {#each BOTS as bot (bot.slug)}
               {@const ready = bot.state === "in development"}
               <li class={["flex items-center gap-2.5", ready ? "text-ink" : "text-stone"]}>
                 <span aria-hidden="true" class={[TICK, "border-2 border-ink", ready ? "bg-ink" : ""]}>

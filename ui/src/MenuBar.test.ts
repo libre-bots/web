@@ -13,6 +13,7 @@ const props = {
     { label: "Roadmap", href: "/roadmap" },
     { label: "GitHub", href: "https://github.com/libre-bots" },
   ],
+  locale: "en" as const,
 };
 
 describe("MenuBar", () => {

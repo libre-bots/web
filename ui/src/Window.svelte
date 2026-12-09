@@ -21,7 +21,7 @@
     onclose: (event: MouseEvent) => void;
     onpointerdown?: (event: PointerEvent) => void;
     ongrab?: (event: PointerEvent) => void;
-    locale?: Locale;
+    locale: Locale;
     statusEnd?: Snippet;
     children: Snippet;
   }
@@ -44,7 +44,7 @@
     onclose,
     onpointerdown,
     ongrab,
-    locale = "en",
+    locale,
     statusEnd,
     children,
   }: Props = $props();

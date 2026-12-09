@@ -4,10 +4,12 @@ The website and the dashboard of Libre Bots, in one pnpm workspace:
 
 - `site/`: the website at `librebots.org`, built with Astro. It holds the home page, a page per bot and the
   documentation, which Starlight serves under `/docs`. English is at the root and German under `/de/`; a page without
-  a German version shows the English one with a notice. Pages are prerendered, except the roadmap, which is rendered on each request; the Node adapter serves both.
-  The docs pages are MDX files in `site/src/content/docs/docs/`, split into topics (Getting started, one per bot, Self-hosting,
-  Reference) in `site/src/lib/docs/topics.ts`, which gives each topic its sidebar and the docs bar its tabs. A bot's pages, commands and settings are listed once in its module in
-  `site/src/lib/docs/`, such as `starboard.ts`, which its sidebar, its reference tables and their links read.
+  a German version shows the English one with a notice. Pages are prerendered, except the roadmap and the German 404 page, which are rendered on each request; the Node adapter serves both.
+  The docs pages are MDX files in `site/src/content/docs/docs/`, the German ones at the same paths under
+  `site/src/content/docs/de/docs/`, split into topics (Getting started, one per bot, Self-hosting, Reference) in
+  `site/src/lib/docs/topics.ts`, which gives each topic its sidebar and the docs bar its tabs. A bot's pages, commands
+  and settings are listed once per language in its module in `site/src/lib/docs/`, such as `starboard.ts`, which its
+  sidebar, its reference tables and their links read.
 - `dashboard/`: the dashboard, a SvelteKit app served by the Node adapter.
 - `ui/`: the Svelte components and the brand colours both use, as Tailwind theme tokens in `ui/src/theme.css`.
 
@@ -36,16 +38,16 @@ schema in `site/src/lib/roadmap/schema.ts`; an invalid file on `main` is ignored
 ## The privacy policy and the terms
 
 The privacy policy at `/privacy` and the terms of service at `/terms` are Markdown files in
-`site/src/content/legal/`, one per document and language: `en/privacy.md` and `en/terms.md`. To change one, edit its
-text and set `updated` in its frontmatter to the day of the change; the page shows that date as "Last updated".
-`make test` checks that every file has a `title`, a `description` and an `updated` date.
+`site/src/content/legal/`, one per document and language: `en/privacy.md`, `en/terms.md`, `de/privacy.md` and
+`de/terms.md`. To change a document, edit it in both languages and set `updated` in both frontmatters to the day of the
+change; the page shows that date as "Last updated".
+`make test` checks that every file has a `title`, a `description` and an `updated` date, and that each German file is no older than its English one and has as many `##` sections.
 
-A German version goes into `de/privacy.md` or `de/terms.md` with the same frontmatter. Until one exists, `/de/privacy`
-and `/de/terms` show the English text with the "not translated" notice.
+If a German file is missing, `/de/privacy` or `/de/terms` shows the English text with the "not translated" notice.
 
-The "Access logs" item under "This website" in `en/privacy.md` has a note above its list, which the page does not
-show; change the item if the reverse proxy starts logging IP addresses. The official bots set `PRIVACY_POLICY_URL` to
-`https://librebots.org/privacy`, which `/info` and `/privacy` link to.
+The "Access logs" item under "This website" in `en/privacy.md`, „Zugriffslogs“ in `de/privacy.md`, has a note above
+its list, which the page does not show; change it in both files if the reverse proxy starts logging IP addresses. The
+official bots set `PRIVACY_POLICY_URL` to `https://librebots.org/privacy`, which `/info` and `/privacy` link to.
 
 ## The API reference
 

@@ -65,7 +65,7 @@ export function languageLinks(pathname: string): Record<Locale, string> {
   return { en: english, de: english === "/" ? "/de/" : `/de${english}` };
 }
 
-/** The site's locale for Astro's `currentLocale`: German under `/de/`, English everywhere else. */
+/** The site's locale for an Astro or Starlight locale code: German for `de`, English otherwise. */
 export function siteLocale(locale: string | undefined): Locale {
   return locale === "de" ? "de" : "en";
 }

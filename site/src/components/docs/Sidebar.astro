@@ -5,17 +5,16 @@ import { siteLocale } from "../../config";
 import { DOCS_COPY } from "../../lib/docs/copy";
 import { docsTabs } from "../../lib/docs/topics";
 
-const { locale } = Astro.locals.starlightRoute;
-const language = siteLocale(locale);
+const locale = siteLocale(Astro.locals.starlightRoute.locale);
 ---
 
 <div class="topics">
   <TopicTabs
     client:media="(max-width: 49.99rem)"
-    label={DOCS_COPY[language].topics.label}
+    label={DOCS_COPY[locale].topics.label}
     place="menu"
     tabs={docsTabs(Astro.url.pathname, locale)}
-    locale={language}
+    {locale}
   />
 </div>
 <Default>

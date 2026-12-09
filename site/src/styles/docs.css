@@ -318,6 +318,10 @@ h1#_top {
   border-bottom: 1.5px solid var(--color-dust);
 }
 
+.sl-markdown-content td:lang(de) {
+  hyphens: auto;
+}
+
 .sl-markdown-content tr:last-child > td:not(:where(.not-content *)) {
   border-bottom: 0;
 }

@@ -9,7 +9,7 @@
 <script lang="ts">
   import BotMenuItems, { type MenuBot } from "./BotMenuItems.svelte";
   import { ORG } from "./bots";
-  import { LANGUAGES, UI_COPY, type Locale } from "./copy";
+  import { LANGUAGE_NAMES, UI_COPY, type Locale } from "./copy";
   import Mascot from "./Mascot.svelte";
 
   interface Props {
@@ -19,7 +19,7 @@
     bots: MenuBot[];
     links: MenuLink[];
     servers?: string;
-    locale?: Locale;
+    locale: Locale;
     /** This page in every language; without it the bar shows no language switch. */
     languages?: Record<Locale, string> | undefined;
     class?: string;
@@ -32,7 +32,7 @@
     bots,
     links,
     servers = "[N]",
-    locale = "en",
+    locale,
     languages,
     class: className,
   }: Props = $props();
@@ -136,7 +136,7 @@
   <span class="flex-1"></span>
   {#if languages}
     <nav aria-label={copy.language} class="flex flex-none items-center font-semibold phone:hidden">
-      {#each Object.entries(LANGUAGES) as [code, name], i (code)}
+      {#each Object.entries(LANGUAGE_NAMES) as [code, name], i (code)}
         {#if i > 0}<span aria-hidden="true" class="text-stone">·</span>{/if}
         <a
           class={[
@@ -202,7 +202,7 @@
       {#if languages}
         <span aria-hidden="true" class="mx-2 my-1 block h-[2px] bg-dust"></span>
         <p class="px-2 pt-1.5 pb-1 font-mono text-[11px] font-semibold text-stone">{copy.language}</p>
-        {#each Object.entries(LANGUAGES) as [code, name] (code)}
+        {#each Object.entries(LANGUAGE_NAMES) as [code, name] (code)}
           <a
             class={[
               "block rounded-control p-2 no-underline hover:aria-[current=false]:bg-sand",

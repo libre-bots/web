@@ -369,7 +369,7 @@ export const BOT_CONTENT: Record<Locale, Record<BotSlug, BotContent>> = {
           text: "die katze kann jetzt den kühlschrank öffnen",
         },
         { kind: "post", count: 3, channel: "memes", who: "zoe", text: "wenn der build beim ersten versuch durchläuft" },
-        { kind: "line", text: "status: Hält Ausschau nach Sternschnuppen", tag: "live" },
+        { kind: "line", text: "status: Schaut nach Sternschnuppen", tag: "live" },
       ],
     },
     tickets: {
@@ -432,7 +432,7 @@ export const BOT_CONTENT: Record<Locale, Record<BotSlug, BotContent>> = {
         "Raid-Modus und Limits, die einen Nuke stoppen",
       ],
       features: [
-        "Bannen, kicken, Timeout, verwarnen, auch befristet",
+        "Bann, Kick, Timeout, Verwarnung, auch befristet",
         "Gestufte Verwarnungen",
         "Private Notizen",
         "Meldungen von Mitgliedern mit Prüf-Buttons",
@@ -487,7 +487,7 @@ export const BOT_CONTENT: Record<Locale, Record<BotSlug, BotContent>> = {
         "Einladungszahlen: normal, gegangen, fake, Bonus",
         "Bestenlisten für Einladungen",
         "Einladungen mit Bezeichnung und Rolle",
-        "Alle bannen, die über eine Einladung kamen",
+        "Alle bannen, die über eine bestimmte Einladung kamen",
       ],
       rows: [
         {
@@ -533,7 +533,7 @@ export const BOT_CONTENT: Record<Locale, Record<BotSlug, BotContent>> = {
         {
           kind: "card",
           title: "Gewinnspiel: die Server-Tasse",
-          text: "Braucht die Rolle „Mitglied“.",
+          text: "Nur mit der Rolle „Mitglied“.",
           buttons: ["Mitmachen", "Raus"],
         },
         { kind: "line", text: "nicht abgeholter Preis geht zurück in den Topf", tag: "neu gelost" },
@@ -595,7 +595,7 @@ export const BOT_CONTENT: Record<Locale, Record<BotSlug, BotContent>> = {
       ],
       features: [
         "Embeds und Komponenten",
-        "Automatisch veröffentlichen, Threads erstellen und löschen",
+        "Automatisch veröffentlichen, Threads erstellen und Nachrichten löschen",
         "Buttons, die antworten oder ein Formular öffnen",
         "Eigene Befehle und Auto-Antworten",
         "Übersetzen übers Kontextmenü",
@@ -729,7 +729,7 @@ export const SCENES: Record<Locale, Record<Exclude<BotSlug, "starboard">, SceneL
     giveaways: [
       bot(
         "Gewinnspiel: die Server-Tasse",
-        "Braucht die Rolle „Mitglied“. Booster bekommen ein Extra-Los.",
+        "Nur mit der Rolle „Mitglied“. Booster bekommen ein Extra-Los.",
         "Mitmachen",
       ),
       note("mira, jun und kai machen mit · die Zahl steigt live"),
@@ -753,7 +753,7 @@ export const SCENES: Record<Locale, Record<Exclude<BotSlug, "starboard">, SceneL
     ],
     tools: [
       bot("Wähl deine Rollen", "Such dir aus, worüber du Bescheid bekommen willst.", "Künstler|Gamer|News-Pings"),
-      note("ada hat Gamer und News-Pings gewählt"),
+      note("ada hat „Gamer“ und „News-Pings“ gewählt"),
       bot("Neues Video", "Neu hochgeladen auf dem Kanal, dem dein Server folgt.", "Ansehen"),
       bot("github · Pull Request gemergt", "Der Thread dazu ist aktualisiert, samt Release Notes."),
       user("kai", "raus damit"),
@@ -930,14 +930,14 @@ export const TERMINAL: Record<Locale, readonly TerminalLine[]> = {
     ["starboard", "#ef9f27", "hikari und das Kit geladen"],
     ["starboard", "#ef9f27", "hat dem Hub Hallo gesagt"],
     ["starboard", "#ef9f27", "mit Discord verbunden"],
-    ["starboard", "#ef9f27", "status: Schaut, ob die Sterne günstig stehen"],
-    ["tickets", "#5dcaa5", "geplant, kommt dazu, sobald er fertig ist"],
+    ["starboard", "#ef9f27", "status: Schaut, wie die Sterne stehen"],
+    ["tickets", "#5dcaa5", "geplant, folgt, wenn fertig"],
     ["moderation", "#f0997b", "geplant"],
     ["welcome", "#85b7eb", "geplant"],
     ["giveaways", "#ed93b1", "geplant"],
     ["community", "#afa9ec", "geplant"],
     ["tools", "#ceda84", "geplant"],
-    ["$", "#f1efe8", "als Nächstes: füg den Bot deinem Server hinzu"],
+    ["$", "#f1efe8", "als Nächstes: Bot hinzufügen"],
   ]),
 };
 

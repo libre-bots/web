@@ -133,7 +133,7 @@ export function notificationsAt(minutes: number, locale: Locale): Notification[]
     .map(({ time, bot, text }, age) => ({
       time,
       clock: clockAt(time),
-      bot: findBot(bot, locale),
+      bot: findBot(bot),
       text,
       opacity: FADE[age] ?? 0,
     }));

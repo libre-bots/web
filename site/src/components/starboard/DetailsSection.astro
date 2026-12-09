@@ -1,6 +1,6 @@
 ---
 import type { Locale } from "@librebots/ui";
-import { STARBOARD_COPY } from "./content";
+import { STARBOARD_COPY } from "./copy";
 
 interface Props {
   locale: Locale;
@@ -22,18 +22,14 @@ const code = "font-mono text-sm font-semibold";
     <div>
       <h3 class={label}>{copy.commands}</h3>
       <p class="text-[15.5px] leading-[1.55]">
-        <code class={code}>{copy.settings}</code>
-        {copy.settingsText} <code class={code}>{copy.info}</code>
-        {copy.and}
-        <code class={code}>{copy.privacyCommand}</code>
-        {copy.infoText}
+        <code class={code}>{copy.settings}</code> {copy.settingsText} <code class={code}>{copy.info}</code> {copy.and}{" "}
+        <code class={code}>{copy.privacyCommand}</code> {copy.infoText}
       </p>
     </div>
     <div>
       <h3 class={label}>{copy.privacy}</h3>
       <p class="text-[15.5px] leading-[1.55]">
-        {copy.privacyText} <code class={code}>{copy.privacyCommand}</code>
-        {copy.privacyEnd}
+        {copy.privacyText} <code class={code}>{copy.privacyCommand}</code> {copy.privacyEnd}
       </p>
     </div>
   </div>

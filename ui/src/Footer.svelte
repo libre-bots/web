@@ -23,11 +23,11 @@
     text?: string;
     links: FooterLink[];
     bots: FooterBot[];
-    locale?: Locale;
+    locale: Locale;
     actions?: Snippet;
   }
 
-  let { headline, text, links, bots, locale = "en", actions }: Props = $props();
+  let { headline, text, links, bots, locale, actions }: Props = $props();
 
   const copy = $derived(UI_COPY[locale].footer);
 </script>

@@ -9,42 +9,44 @@ interface Props {
   docs: Record<Locale, BotDocs>;
 }
 
-const { locale } = Astro.locals.starlightRoute;
-const docs = Astro.props.docs[siteLocale(locale)];
-const copy = DOCS_COPY[siteLocale(locale)].commandTable;
+const locale = siteLocale(Astro.locals.starlightRoute.locale);
+const docs = Astro.props.docs[locale];
+const copy = DOCS_COPY[locale].commandTable;
 const root = sitePaths(locale).docs;
 ---
 
-<table>
-  <thead>
-    <tr>
-      <th>{copy.command}</th>
-      <th>{copy.does}</th>
-      <th>{copy.who}</th>
-      <th>{copy.page}</th>
-    </tr>
-  </thead>
-  <tbody>
-    {docs.commands.map((command) => (
+<div class="overflow-x-auto">
+  <table>
+    <thead>
       <tr>
-        <td>
-          <DocsText text={`\`${command.name}\``} />
-          {command.options.length > 0 && (
-            <span class="lb-options">
-              {command.options.map((option) => (
-                <code>{option.name}</code>
-              ))}
-            </span>
-          )}
-        </td>
-        <td>{command.does}</td>
-        <td>{command.who}</td>
-        <td>
-          <a href={docsHref(root, botDocsPage(docs, command.page), command.section)}>
-            {botDocsPage(docs, command.page).title}
-          </a>
-        </td>
+        <th>{copy.command}</th>
+        <th>{copy.does}</th>
+        <th>{copy.who}</th>
+        <th>{copy.page}</th>
       </tr>
-    ))}
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      {docs.commands.map((command) => (
+        <tr>
+          <td>
+            <DocsText text={`\`${command.name}\``} />
+            {command.options.length > 0 && (
+              <span class="lb-options">
+                {command.options.map((option) => (
+                  <code>{option.name}</code>
+                ))}
+              </span>
+            )}
+          </td>
+          <td>{command.does}</td>
+          <td>{command.who}</td>
+          <td>
+            <a href={docsHref(root, botDocsPage(docs, command.page), command.section)}>
+              {botDocsPage(docs, command.page).title}
+            </a>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

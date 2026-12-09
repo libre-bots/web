@@ -19,8 +19,8 @@ describe("the App Store", () => {
 
   it("keeps the picked bot while it is listed and falls back to the first one", () => {
     const listed = storeBots("plan", "", "en");
-    expect(pickedBot(listed, "tools", "en").slug).toBe("tools");
-    expect(pickedBot(listed, "starboard", "en").slug).toBe("tickets");
+    expect(pickedBot(listed, "tools").slug).toBe("tools");
+    expect(pickedBot(listed, "starboard").slug).toBe("tickets");
   });
 
   it("says how many features matched a search, or what else did", () => {
@@ -40,7 +40,7 @@ describe("the App Store", () => {
   it("searches the German texts on German pages", () => {
     expect(slugs("all", "Umfragen", "de")).toEqual(["community"]);
     expect(slugs("all", "polls", "de")).toEqual([]);
-    expect(sidebarNote(findBot("welcome", "de"), "", "de")).toBe("geplant");
-    expect(sidebarNote(findBot("welcome", "de"), "captcha", "de")).toBe("2 Funktionen passen");
+    expect(sidebarNote(findBot("welcome"), "", "de")).toBe("geplant");
+    expect(sidebarNote(findBot("welcome"), "captcha", "de")).toBe("2 Funktionen passen");
   });
 });

@@ -21,6 +21,7 @@ function renderWindow(extra: { pop?: boolean; statusEnd?: typeof body; locale?: 
     onminimise,
     onclose,
     children: body,
+    locale: "en",
     ...extra,
   });
   return { onminimise, onclose };
