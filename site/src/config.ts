@@ -1,5 +1,5 @@
-import type { FooterLink } from "@librebots/ui";
-import type { BotSlug } from "@librebots/ui/bots";
+import type { FooterLink, MenuLink } from "@librebots/ui";
+import type { BotSlug, Locale } from "@librebots/ui/bots";
 
 export const GITHUB_URL = "https://github.com/libre-bots";
 
@@ -56,17 +56,60 @@ export function sitePaths(locale: string | undefined): Paths {
   };
 }
 
-/** The links in the footer of every page outside the docs. */
-export function footerLinks(paths: Paths): FooterLink[] {
+/** The site's locale for Astro's `currentLocale`: German under `/de/`, English everywhere else. */
+export function siteLocale(locale: string | undefined): Locale {
+  return locale === "de" ? "de" : "en";
+}
+
+const linkLabels = {
+  bots: "Bots",
+  roadmap: "Roadmap",
+  docs: "Docs",
+  selfHosting: "Self-hosting guide",
+  discord: "Discord",
+  github: "GitHub",
+  privacy: "Privacy",
+  terms: "Terms",
+};
+
+/** The names of the site's links, by locale. */
+export const LINK_LABELS: Record<Locale, typeof linkLabels> = {
+  en: linkLabels,
+  de: {
+    bots: "Bots",
+    roadmap: "Roadmap",
+    docs: "Doku",
+    selfHosting: "Selbst hosten",
+    discord: "Discord",
+    github: "GitHub",
+    privacy: "Datenschutz",
+    terms: "Nutzungsbedingungen",
+  },
+};
+
+/** The links in the menu bar; `current` marks the one the page belongs to. */
+export function menuLinks(paths: Paths, locale: Locale, current?: "roadmap" | "docs"): MenuLink[] {
+  const labels = LINK_LABELS[locale];
   return [
-    { label: "Bots", href: `${paths.home}#store` },
-    { label: "Roadmap", href: paths.roadmap },
-    { label: "Docs", href: paths.docs },
-    { label: "Self-hosting guide", href: paths.selfHosting },
-    { label: "Discord", href: paths.discord },
-    { label: "GitHub", href: paths.github },
-    { label: "Privacy", href: paths.privacy },
-    { label: "Terms", href: paths.terms },
+    { label: labels.roadmap, href: paths.roadmap, current: current === "roadmap" },
+    { label: labels.docs, href: paths.docs, current: current === "docs" },
+    { label: labels.discord, href: paths.discord },
+    { label: labels.github, href: paths.github },
+  ];
+}
+
+/** The links in the footer of every page outside the docs. */
+export function footerLinks(paths: Paths, locale: Locale): FooterLink[] {
+  const labels = LINK_LABELS[locale];
+  return [
+    { label: labels.bots, href: `${paths.home}#store` },
+    { label: labels.roadmap, href: paths.roadmap },
+    { label: labels.docs, href: paths.docs },
+    { label: labels.selfHosting, href: paths.selfHosting },
+    { label: labels.discord, href: paths.discord },
+    { label: labels.github, href: paths.github },
+    { label: labels.privacy, href: paths.privacy },
+    { label: labels.terms, href: paths.terms },
   ];
 }
 

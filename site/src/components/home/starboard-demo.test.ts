@@ -60,12 +60,12 @@ describe("the Starboard demo", () => {
   });
 
   it("mentions the board in the bot's status once something is on it", () => {
-    expect(statusLines(freshBoard())).toEqual([
+    expect(statusLines(freshBoard(), "en")).toEqual([
       "Watching the stars align",
       "Competing in the hall of fame",
       "Watching for shooting stars",
     ]);
-    expect(statusLines(react(freshBoard(), "m2", "star"))).toContain("Watching 1 starred message");
-    expect(statusLines(react(freshBoard(), "m2", "star"))).toContain("Playing with 3 stars");
+    expect(statusLines(react(freshBoard(), "m2", "star"), "en")).toContain("Watching 1 starred message");
+    expect(statusLines(react(freshBoard(), "m2", "star"), "en")).toContain("Playing with 3 stars");
   });
 });

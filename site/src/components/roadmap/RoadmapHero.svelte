@@ -1,18 +1,32 @@
 <script lang="ts">
-  import { BOTS, Dock, DockDivider, DockItem, Mascot, MenuBar, ORG, Window, blinkDelay } from "@librebots/ui";
+  import {
+    BOTS_BY_LOCALE,
+    BOT_STATES,
+    Dock,
+    DockDivider,
+    DockItem,
+    Mascot,
+    MenuBar,
+    ORG,
+    Window,
+    blinkDelay,
+    type Locale,
+  } from "@librebots/ui";
   import { tick } from "svelte";
-  import type { Paths } from "../../config";
+  import { menuLinks, type Paths } from "../../config";
   import Bar from "./Bar.svelte";
   import { BOARD_BOTS, total, updateLines, type Tally } from "./board";
+  import { ROADMAP_COPY } from "./copy";
   import { boardView } from "./view-state.svelte";
 
   interface Props {
     paths: Paths;
     servers: string;
     counts: Tally[];
+    locale: Locale;
   }
 
-  let { paths, servers, counts }: Props = $props();
+  let { paths, servers, counts, locale }: Props = $props();
 
   let hero = $state<"open" | "closing" | "closed" | "reopened">("open");
   let update = $state<"start" | "checking" | number>("start");
@@ -21,13 +35,11 @@
   let closeTimer: ReturnType<typeof setTimeout> | undefined;
   let checkTimer: ReturnType<typeof setTimeout> | undefined;
 
-  const menuBots = $derived(BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] })));
-  const menuLinks = $derived([
-    { label: "Roadmap", href: paths.roadmap, current: true },
-    { label: "Docs", href: paths.docs },
-    { label: "Discord", href: paths.discord },
-    { label: "GitHub", href: paths.github },
-  ]);
+  const copy = $derived(ROADMAP_COPY[locale].hero);
+  const statuses = $derived(ROADMAP_COPY[locale].statuses);
+  const bots = $derived(BOTS_BY_LOCALE[locale]);
+  const boardBots = $derived(BOARD_BOTS[locale]);
+  const menuBots = $derived(bots.map((bot) => ({ bot, href: paths.bots[bot.slug] })));
   const all = $derived(
     counts.reduce(
       (sum, count) => ({
@@ -38,13 +50,13 @@
       { planned: 0, building: 0, done: 0 },
     ),
   );
-  const lines = $derived(updateLines(counts));
-  const accent = $derived(BOARD_BOTS[boardView.bot]?.colour ?? "#a8a59a");
+  const lines = $derived(updateLines(counts, locale));
+  const accent = $derived(boardBots[boardView.bot]?.colour ?? "#a8a59a");
   const status = $derived(
     update === "start"
-      ? `${all.done} done · ${all.building} building · ${all.planned} planned`
+      ? copy.summary(all.done, all.building, all.planned)
       : update === "checking"
-        ? "checking…"
+        ? copy.checking
         : lines[update % lines.length],
   );
 
@@ -91,7 +103,14 @@
 <div
   class="relative flex flex-col min-h-[clamp(660px,88vh,700px)] overflow-hidden bg-ink bg-[radial-gradient(#4a4a45_1.2px,transparent_1.6px)] bg-size-[22px_22px] text-paper phone:pb-6"
 >
-  <MenuBar app="Roadmap" homeHref={paths.home} bots={menuBots} links={menuLinks} {servers} />
+  <MenuBar
+    app={copy.app}
+    homeHref={paths.home}
+    bots={menuBots}
+    links={menuLinks(paths, locale, "roadmap")}
+    {servers}
+    {locale}
+  />
 
   {#if hero === "closed"}
     <div
@@ -107,14 +126,14 @@
         <span
           class="rounded-[5px] px-2 py-[2px] group-hover:bg-paper group-hover:text-ink group-focus-visible:bg-paper group-focus-visible:text-ink"
         >
-          Open Software Update
+          {copy.open}
         </span>
       </button>
     </div>
   {:else}
     <Window
-      label="Software Update"
-      title="Software Update"
+      label={copy.window}
+      title={copy.window}
       icon={ORG.logo}
       accent="#d9d6cc"
       status="status: {status}"
@@ -122,6 +141,7 @@
       shadow="10px 10px 0 {accent}"
       closing={hero === "closing"}
       pop={hero === "reopened"}
+      {locale}
       class="relative z-[5] mt-4 mr-[clamp(22px,2.8vw,40px)] mb-[116px] ml-[clamp(12px,2.2vw,32px)] flex flex-1 origin-bottom flex-col phone:mt-4 phone:mr-3.5 phone:mb-[26px] phone:ml-3"
       onminimise={hide}
       onclose={hide}
@@ -132,11 +152,11 @@
           class="flex-none cursor-pointer rounded-control border-[1.5px] border-stone px-2 py-px text-ink"
           onclick={check}
         >
-          Check for updates
+          {copy.check}
         </button>
       {/snippet}
       <div aria-hidden="true" class="flex h-[5px] flex-none">
-        {#each BOARD_BOTS as bot (bot.slug)}
+        {#each boardBots as bot (bot.slug)}
           <span class="flex-1" style:background={bot.colour}></span>
         {/each}
       </div>
@@ -144,12 +164,12 @@
         class="grid flex-1 grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(20px,3vw,48px)] px-[clamp(18px,3vw,44px)] py-[clamp(18px,2.2vw,30px)] phone:grid-cols-[minmax(0,1fr)]"
       >
         <div class="min-w-0">
-          <p class="font-mono text-[13px] text-stone">Settings › Software Update</p>
+          <p class="font-mono text-[13px] text-stone">{copy.kicker}</p>
           <h1 class="mt-2.5 font-display text-[clamp(40px,4.8vw,72px)] leading-[.9] font-extrabold tracking-[-.025em]">
-            Roadmap
+            {copy.heading}
           </h1>
           <p class="mt-[18px] max-w-[22em] text-[clamp(18px,1.45vw,21px)] leading-[1.4] font-semibold">
-            Every feature on the list, and how far each one got.
+            {ROADMAP_COPY[locale].page.description}
           </p>
           <div class="mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-2.5 font-semibold">
             <a
@@ -157,33 +177,33 @@
               style:box-shadow="4px 4px 0 {accent}"
               href="#board"
             >
-              Browse the board
+              {copy.browse}
             </a>
             <a class="rounded-menu border-2 border-ink px-4 py-2.5 text-ink no-underline" href="#suggest">
-              Suggest on Discord
+              {copy.suggest}
             </a>
-            <a class="text-ink underline" href={paths.docs}>Docs</a>
+            <a class="text-ink underline" href={paths.docs}>{copy.docs}</a>
           </div>
         </div>
         <div class="min-w-0">
           <div
             class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-2.5 pb-2 font-mono text-[11.5px] text-ash"
           >
-            <span>{total(all)} features</span>
+            <span>{copy.features(total(all))}</span>
             <span aria-hidden="true" class="flex gap-3.5">
-              {@render legend("done", "bg-ink")}
+              {@render legend(statuses.done, "bg-ink")}
               {@render legend(
-                "building",
+                statuses.building,
                 "stripes bg-paper bg-[repeating-linear-gradient(-45deg,#2c2c2a_0_3px,transparent_3px_6px)]",
               )}
               {@render legend(
-                "planned",
+                statuses.planned,
                 "bg-shell bg-[radial-gradient(#2c2c2a88_1px,transparent_1.5px)] bg-size-[5px_5px]",
               )}
             </span>
           </div>
           <ul class="grid gap-px">
-            {#each BOARD_BOTS as bot, i (bot.slug)}
+            {#each boardBots as bot, i (bot.slug)}
               {@const count = counts[i] ?? { planned: 0, building: 0, done: 0 }}
               <li>
                 <a
@@ -192,7 +212,7 @@
                     boardView.bot === i && "bg-shell",
                   ]}
                   href="#board"
-                  aria-label="{bot.name}: {count.done} done, {count.building} building, {count.planned} planned. Show on the board."
+                  aria-label={copy.row(bot.name, count.done, count.building, count.planned)}
                   onclick={() => boardView.pick(i)}
                 >
                   <Mascot
@@ -221,13 +241,17 @@
   {/if}
 
   <Dock>
-    {#each BOTS as bot, i (bot.slug)}
-      <DockItem label="{bot.name} page" tip="{bot.short} · {bot.state}" href={paths.bots[bot.slug]}>
+    {#each bots as bot, i (bot.slug)}
+      <DockItem
+        label={copy.botPage(bot.name)}
+        tip="{bot.short} · {BOT_STATES[locale][bot.state]}"
+        href={paths.bots[bot.slug]}
+      >
         <Mascot logo={bot.logo} colour={bot.colour} width={54} blink blinkDelay={blinkDelay(i)} track class="block" />
       </DockItem>
     {/each}
     <DockDivider />
-    <DockItem label="{ORG.name} home" tip="{ORG.name} · home" href={paths.home}>
+    <DockItem label={copy.home(ORG.name)} tip={copy.homeTip(ORG.name)} href={paths.home}>
       <Mascot
         logo={ORG.logo}
         colour={ORG.colour}

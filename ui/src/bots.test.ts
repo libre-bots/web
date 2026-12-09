@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BOTS, ORG, findBot, inviteUrl } from "./bots";
+import { BOTS, BOTS_BY_LOCALE, BOT_STATES, ORG, findBot, inviteUrl } from "./bots";
 
 describe("the bot registry", () => {
   it("lists the seven bots once each, Starboard first", () => {
@@ -38,6 +38,21 @@ describe("the bot registry", () => {
 
   it("finds a bot by its slug", () => {
     expect(findBot("welcome").name).toBe("LibreWelcome");
+  });
+
+  it("gives the German bots their own job and tagline and keeps everything else", () => {
+    BOTS_BY_LOCALE.de.forEach((german, i) => {
+      const english = BOTS[i];
+      expect({ ...english, job: german.job, tagline: german.tagline }).toEqual(german);
+      expect(german.job).not.toBe(english?.job);
+      expect(german.tagline).not.toBe(english?.tagline);
+    });
+    expect(findBot("starboard", "de").job).toBe("Die besten Nachrichten auf einem Board");
+  });
+
+  it("names every state in both languages", () => {
+    expect(BOT_STATES.en["in development"]).toBe("in development");
+    expect(BOT_STATES.de).toEqual({ "in development": "in Entwicklung", planned: "geplant" });
   });
 
   it("has no invite link for a bot without an official application", () => {

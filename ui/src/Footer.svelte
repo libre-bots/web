@@ -15,6 +15,7 @@
 
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import { UI_COPY, type Locale } from "./copy";
   import Mascot from "./Mascot.svelte";
 
   interface Props {
@@ -22,10 +23,13 @@
     text?: string;
     links: FooterLink[];
     bots: FooterBot[];
+    locale?: Locale;
     actions?: Snippet;
   }
 
-  let { headline, text, links, bots, actions }: Props = $props();
+  let { headline, text, links, bots, locale = "en", actions }: Props = $props();
+
+  const copy = $derived(UI_COPY[locale].footer);
 </script>
 
 <footer class="bg-ink px-[clamp(14px,3vw,32px)] pt-[clamp(36px,5vw,64px)] pb-7 text-paper">
@@ -38,7 +42,7 @@
         {/if}
       </div>
       <div class="flex flex-col items-start gap-3.5">
-        <nav aria-label="Footer" class="flex flex-wrap gap-x-[22px] gap-y-2.5 font-mono text-sm font-semibold">
+        <nav aria-label={copy.links} class="flex flex-wrap gap-x-[22px] gap-y-2.5 font-mono text-sm font-semibold">
           {#each links as { label, href } (label)}
             <a class="text-paper underline" {href}>{label}</a>
           {/each}
@@ -46,7 +50,7 @@
         {@render actions?.()}
       </div>
     </div>
-    <nav aria-label="The bots" class="mt-9 flex flex-wrap gap-x-[26px] gap-y-3.5 border-t-2 border-line pt-6">
+    <nav aria-label={copy.bots} class="mt-9 flex flex-wrap gap-x-[26px] gap-y-3.5 border-t-2 border-line pt-6">
       {#each bots as { bot, href, current } (bot.slug)}
         <a
           {href}

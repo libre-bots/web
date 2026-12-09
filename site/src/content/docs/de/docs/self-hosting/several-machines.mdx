@@ -1,0 +1,30 @@
+---
+title: Mehrere Rechner
+description: Betreib Hub und Bots auf verschiedenen Rechnern und teil einen Bot in Shards auf.
+---
+
+<p class="lead">Betreib Hub und Bots auf verschiedenen Rechnern und teil einen Bot in Shards auf.</p>
+
+## Den Hub sicher erreichen
+
+Jeder Aufruf an den Hub enthält den Token des Bots. Laufen Hub und Bots auf verschiedenen Rechnern, schütze diesen
+Verkehr auf eine von zwei Arten:
+
+- **TLS.** Gib dem Hub `HUB_TLS_CERT_FILE` und `HUB_TLS_KEY_FILE` und setz `HUB_TLS=true` für die Bots. Stammt das
+  Zertifikat von deiner eigenen CA, nenn sie in `HUB_CA_FILE` der Bots.
+- **Ein verschlüsseltes Overlay-Netzwerk.** Beide Rechner müssen zum selben Docker Swarm gehören. Container, die mit
+  Docker Compose gestartet werden, können dem Netzwerk nur beitreten, wenn es mit `--attachable` angelegt ist:
+
+  ```sh
+  docker network create --driver overlay --opt encrypted --attachable <name>
+  ```
+
+## Ein Hub pro Datenbank
+
+Betreib einen Hub-Prozess pro Datenbank. Bots erfahren von geänderten Einstellungen über den Hub-Prozess, mit dem sie
+verbunden sind, und ein zweiter Prozess würde sie nicht weitergeben.
+
+## Shards
+
+Ein Bot kann seine Shards auf mehrere Prozesse verteilen. Gib jedem Prozess `SHARD_IDS`, die Shards, die er ausführt,
+und `SHARD_COUNT`, die Zahl aller Shards. Sind beide nicht gesetzt, führt ein Prozess alle aus.

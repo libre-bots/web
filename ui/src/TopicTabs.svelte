@@ -18,15 +18,17 @@
 
 <script lang="ts">
   import BotMenuItems from "./BotMenuItems.svelte";
+  import type { Locale } from "./copy";
 
   interface Props {
     label: string;
     tabs: TopicTab[];
     place: "bar" | "menu";
+    locale?: Locale;
     class?: string;
   }
 
-  let { label, tabs, place, class: className }: Props = $props();
+  let { label, tabs, place, locale = "en", class: className }: Props = $props();
 
   let open = $state<number | null>(null);
   let root = $state<HTMLElement>();
@@ -74,7 +76,7 @@
       position,
     ]}
   >
-    <BotMenuItems {bots} ariaCurrent="true" />
+    <BotMenuItems {bots} ariaCurrent="true" {locale} />
   </ul>
 {/snippet}
 

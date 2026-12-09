@@ -1,7 +1,7 @@
 ---
-import { BOTS, Footer, MenuBar } from "@librebots/ui";
+import { BOTS_BY_LOCALE, Footer, MenuBar, type Locale } from "@librebots/ui";
 import { getEntry, render } from "astro:content";
-import { SERVER_COUNT_PLACEHOLDER, footerLinks, sitePaths } from "../../config";
+import { SERVER_COUNT_PLACEHOLDER, footerLinks, menuLinks, siteLocale, sitePaths } from "../../config";
 import Page from "../../layouts/Page.astro";
 import type { LegalDocument } from "../../lib/legal/schema";
 
@@ -14,12 +14,14 @@ const LABELS = {
   de: { updated: "Zuletzt geändert", contents: "Inhalt", date: "de-DE" },
 } as const;
 
-const APPS: Record<LegalDocument, string> = { privacy: "Privacy", terms: "Terms" };
+const CHROME = {
+  en: { apps: { privacy: "Privacy", terms: "Terms" }, footer: "Free bots, plain words." },
+  de: { apps: { privacy: "Datenschutz", terms: "Nutzungsbedingungen" }, footer: "Freie Bots, klare Worte." },
+} as const satisfies Record<Locale, { apps: Record<LegalDocument, string>; footer: string }>;
 
 const { document } = Astro.props;
-const entry =
-  (await getEntry("legal", `${Astro.currentLocale ?? "en"}/${document}`)) ??
-  (await getEntry("legal", `en/${document}`));
+const locale = siteLocale(Astro.currentLocale);
+const entry = (await getEntry("legal", `${locale}/${document}`)) ?? (await getEntry("legal", `en/${document}`));
 if (!entry) throw new Error(`src/content/legal/en/${document}.md is missing`);
 
 const lang = entry.id.startsWith("de/") ? "de" : "en";
@@ -27,26 +29,21 @@ const labels = LABELS[lang];
 const { title, description, updated } = entry.data;
 const { Content, headings } = await render(entry);
 const sections = headings.filter(({ depth }) => depth === 2);
-const paths = sitePaths(Astro.currentLocale);
-const menuBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
-const menuLinks = [
-  { label: "Roadmap", href: paths.roadmap },
-  { label: "Docs", href: paths.docs },
-  { label: "Discord", href: paths.discord },
-  { label: "GitHub", href: paths.github },
-];
-const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
+const chrome = CHROME[locale];
+const paths = sitePaths(locale);
+const bots = BOTS_BY_LOCALE[locale].map((bot) => ({ bot, href: paths.bots[bot.slug] }));
 const date = new Intl.DateTimeFormat(labels.date, { dateStyle: "long", timeZone: "UTC" }).format(updated);
 ---
 
 <Page title={`Libre Bots · ${title}`} {lang} {description}>
   <MenuBar
     client:load
-    app={APPS[document]}
+    app={chrome.apps[document]}
     homeHref={paths.home}
-    bots={menuBots}
-    links={menuLinks}
+    {bots}
+    links={menuLinks(paths, locale)}
     servers={SERVER_COUNT_PLACEHOLDER}
+    {locale}
   />
   <main class="bg-paper px-[clamp(10px,3vw,32px)] py-[clamp(20px,4vw,56px)] text-ink">
     <article
@@ -99,7 +96,7 @@ const date = new Intl.DateTimeFormat(labels.date, { dateStyle: "long", timeZone:
       </div>
     </article>
   </main>
-  <Footer headline="Free bots, plain words." links={footerLinks(paths)} bots={footerBots} />
+  <Footer headline={chrome.footer} links={footerLinks(paths, locale)} {bots} {locale} />
 </Page>
 
 <style>

@@ -1,11 +1,14 @@
 ---
-import { COMING_NEXT, DOES_NOW } from "./content";
+import type { Locale } from "@librebots/ui";
+import { STARBOARD_COPY } from "./content";
 
 interface Props {
   roadmap: string;
+  locale: Locale;
 }
 
-const { roadmap } = Astro.props;
+const { roadmap, locale } = Astro.props;
+const copy = STARBOARD_COPY[locale].features;
 const heading =
   "mt-2 mb-[18px] font-display text-[clamp(28px,3.2vw,44px)] leading-none font-extrabold tracking-[-.02em]";
 const row = "flex gap-2.5 border-t-[1.5px] border-dust py-2";
@@ -18,12 +21,12 @@ const box = "mt-[5px] box-content h-2.5 w-2.5 flex-none rounded-[3px] border-2 b
   class="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-[clamp(24px,3vw,40px)] pt-[clamp(64px,7vw,104px)] phone:grid-cols-[minmax(0,1fr)]"
 >
   <div>
-    <p class="font-mono text-[13px] text-stone">~/bots/starboard/features</p>
+    <p class="font-mono text-[13px] text-stone">{copy.kicker}</p>
     <h2 id="features-heading" class={heading}>
-      Does now
+      {copy.doesNow}
     </h2>
     <ul class="text-[15.5px] leading-[1.4]">
-      {DOES_NOW.map((feature) => (
+      {copy.doesNowList.map((feature) => (
         <li class={row}>
           <span aria-hidden="true" class:list={[box, "bg-starboard"]} />
           {feature}
@@ -32,10 +35,10 @@ const box = "mt-[5px] box-content h-2.5 w-2.5 flex-none rounded-[3px] border-2 b
     </ul>
   </div>
   <div>
-    <p class="font-mono text-[13px] text-stone">on the roadmap, free like the rest</p>
-    <h2 class={heading}>Coming next</h2>
+    <p class="font-mono text-[13px] text-stone">{copy.comingKicker}</p>
+    <h2 class={heading}>{copy.comingNext}</h2>
     <ul class="text-[15.5px] leading-[1.4]">
-      {COMING_NEXT.map(({ text, building }) => (
+      {copy.comingNextList.map(({ text, building }) => (
         <li class={row}>
           <span
             aria-hidden="true"
@@ -49,7 +52,7 @@ const box = "mt-[5px] box-content h-2.5 w-2.5 flex-none rounded-[3px] border-2 b
           <span class="flex-1">{text}</span>
           {building && (
             <span class="flex-none self-start rounded-full border-[1.5px] border-ink bg-shell px-[7px] font-mono text-[10.5px] leading-[17px] font-semibold">
-              being built
+              {copy.building}
             </span>
           )}
         </li>
@@ -57,7 +60,7 @@ const box = "mt-[5px] box-content h-2.5 w-2.5 flex-none rounded-[3px] border-2 b
     </ul>
     <p class="mt-3 font-semibold">
       <a class="text-ink underline" href={roadmap}>
-        Full list on the roadmap
+        {copy.fullList}
       </a>
     </p>
   </div>

@@ -1,11 +1,16 @@
 ---
+import type { Locale } from "@librebots/ui";
+import { STARBOARD_COPY } from "./content";
+
 interface Props {
   addToDiscord: string | undefined;
   selfHosting: string;
   github: string;
+  locale: Locale;
 }
 
-const { addToDiscord, selfHosting, github } = Astro.props;
+const { addToDiscord, selfHosting, github, locale } = Astro.props;
+const copy = STARBOARD_COPY[locale].get;
 const heading = "font-display text-xl leading-[1.15] font-extrabold";
 const code = "font-mono text-sm font-semibold";
 ---
@@ -18,15 +23,15 @@ const code = "font-mono text-sm font-semibold";
     >
       <span class="flex-1 text-center">
         <span id="get-heading" class="rounded-control bg-ink px-3 py-[3px]">
-          Get LibreStarboard
+          {copy.title}
         </span>
       </span>
     </div>
     <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] phone:grid-cols-[minmax(0,1fr)]">
       <div class="border-r-2 border-dust p-[clamp(18px,2.4vw,28px)] phone:border-r-0 phone:border-b-2">
-        <h3 class={heading}>Hosted by us</h3>
+        <h3 class={heading}>{copy.hosted}</h3>
         <p class="mt-2 mb-3.5 text-[15.5px] leading-normal">
-          Add it, then <code class={code}>/settings board</code>. Nothing to run.
+          {copy.hostedBefore} <code class={code}>{copy.hostedCommand}</code>. {copy.hostedAfter}
         </p>
         <p class="flex flex-wrap items-center gap-x-3.5 gap-y-2.5">
           {addToDiscord ? (
@@ -34,22 +39,22 @@ const code = "font-mono text-sm font-semibold";
               class="rounded-menu border-2 border-ink bg-starboard px-4 py-[9px] font-bold text-ink no-underline shadow-[4px_4px_0_#2c2c2a] transition-transform duration-[250ms] ease-[cubic-bezier(.3,1.7,.5,1)] hover:-translate-y-[3px]"
               href={addToDiscord}
             >
-              Add to Discord
+              {copy.addToDiscord}
             </a>
           ) : (
-            <span class="font-mono text-xs text-ash">not open yet</span>
+            <span class="font-mono text-xs text-ash">{copy.notOpen}</span>
           )}
         </p>
       </div>
       <div class="min-w-0 p-[clamp(18px,2.4vw,28px)]">
-        <h3 class={heading}>On your own server</h3>
-        <p class="mt-2 mb-3 text-[15.5px] leading-normal">MIT. Runs next to the hub and its database.</p>
+        <h3 class={heading}>{copy.self}</h3>
+        <p class="mt-2 mb-3 text-[15.5px] leading-normal">{copy.selfText}</p>
         <p class="overflow-x-auto rounded-lg bg-coal px-3 py-2 font-mono text-[13px] whitespace-nowrap text-sand">
           <span class="text-starboard">$</span> docker compose up
         </p>
         <p class="mt-3 flex flex-wrap gap-x-[18px] gap-y-1.5 font-semibold">
           <a class="text-ink underline" href={selfHosting}>
-            Self-hosting guide
+            {copy.guide}
           </a>
           <a class="text-ink underline" href={github}>
             {github.replace(/^https:\/\//, "")}

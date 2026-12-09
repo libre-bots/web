@@ -1,25 +1,28 @@
 ---
-import { BOTS, Footer } from "@librebots/ui";
+import { BOTS_BY_LOCALE, Footer } from "@librebots/ui";
 import BoardSection from "../components/roadmap/BoardSection.astro";
 import RoadmapHero from "../components/roadmap/RoadmapHero.svelte";
 import SuggestSection from "../components/roadmap/SuggestSection.astro";
 import { compactBoard, countsByBot } from "../components/roadmap/board";
-import { SERVER_COUNT_PLACEHOLDER, footerLinks, sitePaths } from "../config";
+import { ROADMAP_COPY } from "../components/roadmap/copy";
+import { SERVER_COUNT_PLACEHOLDER, footerLinks, siteLocale, sitePaths } from "../config";
 import Page from "../layouts/Page.astro";
 import { loadRoadmap } from "../lib/roadmap/loader";
 
 export const prerender = false;
 
 const roadmap = await loadRoadmap();
-const paths = sitePaths(Astro.currentLocale);
-const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
+const locale = siteLocale(Astro.currentLocale);
+const paths = sitePaths(locale);
+const copy = ROADMAP_COPY[locale].page;
+const footerBots = BOTS_BY_LOCALE[locale].map((bot) => ({ bot, href: paths.bots[bot.slug] }));
 ---
 
-<Page title="Libre Bots · Roadmap" lang="en" description="Every feature on the list, and how far each one got.">
-  <RoadmapHero client:load {paths} servers={SERVER_COUNT_PLACEHOLDER} counts={countsByBot(roadmap)} />
+<Page title="Libre Bots · Roadmap" lang={locale} description={copy.description}>
+  <RoadmapHero client:load {paths} servers={SERVER_COUNT_PLACEHOLDER} counts={countsByBot(roadmap)} {locale} />
   <main class="bg-paper bg-[radial-gradient(#dad7cc_1.2px,transparent_1.6px)] bg-size-[22px_22px] px-[clamp(14px,3vw,32px)] text-ink">
-    <BoardSection board={compactBoard(roadmap)} total={roadmap.features.length} {paths} />
-    <SuggestSection discord={paths.discord} github={paths.github} docs={paths.docs} />
+    <BoardSection board={compactBoard(roadmap)} total={roadmap.features.length} {paths} {locale} />
+    <SuggestSection discord={paths.discord} github={paths.github} docs={paths.docs} {locale} />
   </main>
-  <Footer headline="Planned means planned. Not “premium, later”." links={footerLinks(paths)} bots={footerBots} />
+  <Footer headline={copy.footer} links={footerLinks(paths, locale)} bots={footerBots} {locale} />
 </Page>

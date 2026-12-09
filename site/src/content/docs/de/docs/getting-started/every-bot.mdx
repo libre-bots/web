@@ -1,0 +1,53 @@
+---
+title: Jeder Bot
+description: Die Befehle, die jeder Libre Bot hat, wer sie nutzen darf und in welcher Sprache ein Bot schreibt.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+<p class="lead">Jeder Libre Bot hat diese drei Befehle. Ihre Antworten siehst nur du.</p>
+
+## /einstellungen
+
+Ändert, wie der Bot auf dem Server arbeitet. Nutzen können ihn Mitglieder mit **Server verwalten**, und zwar nur
+auf Servern. Admins können unter **Servereinstellungen → Integrationen** auf der Seite des Bots weitere Rollen oder
+Mitglieder zulassen. Die Doku jedes Bots listet seine Einstellungen auf, etwa
+[die von LibreStarboard](/de/docs/starboard/settings/).
+
+### Sprache {#language}
+
+| Was                                                                          | Sprache                         |
+| ---------------------------------------------------------------------------- | ------------------------------- |
+| Nachrichten, die alle auf dem Server sehen, etwa Starboard-Posts             | Die Sprache des Servers         |
+| Antworten, die nur du siehst, etwa das Einstellungs-Panel und `/datenschutz` | Deine eigene Sprache in Discord |
+
+Ein Bot startet mit der Sprache, die der Server in Discord hat, oder mit Englisch, wenn er in dieser Sprache keine
+Texte hat. Er schreibt Englisch und Deutsch. `/einstellungen sprache` zeigt die Sprache des Servers, seine Option
+`sprache` ändert sie.
+
+## /info
+
+Zeigt Name und Aufgabe des Bots, seine Version und auf wie vielen Servern er ist, wer ihn betreibt und wie du den
+Betreiber erreichst. Dazu kommen Links zu Quellcode, Datenschutzerklärung und, falls eingerichtet, Support. Jeder kann
+ihn nutzen, auf Servern und in Direktnachrichten mit dem Bot.
+
+Jeder kann einen Libre Bot betreiben. Bei Fragen zu einem Bot wendest du dich also an den Betreiber, den `/info` nennt.
+
+## /datenschutz {#privacy}
+
+Zeigt, wer den Bot betreibt, dessen Datenschutzerklärung und was der Bot über dich speichert, gezählt nach Art. Jeder
+kann ihn nutzen, auf Servern und in Direktnachrichten mit dem Bot.
+
+- **Meine Daten exportieren** schickt dir eine Datei mit allem, was der Bot über dich speichert.
+- **Meine Daten löschen** löscht das auf jedem Server, nachdem du deinen Nutzernamen eingegeben hast. Das läuft im
+  Hintergrund und kann ein paar Minuten dauern. Bei LibreStarboard gehören die Board-Posts deiner Nachrichten dazu.
+- **Daten dieses Servers löschen** gibt es nur für den Eigentümer des Servers. Es löscht die Einstellungen des Servers
+  und alles andere, was der Bot über ihn speichert, nachdem der Eigentümer den Servernamen eingegeben hat. Die
+  Nachrichten des Bots bleiben.
+
+<Aside type="caution" title="Kein Zurück">
+  Eine Löschung lässt sich nicht rückgängig machen. Exportiere deine Daten vorher, wenn du eine Kopie willst.
+</Aside>
+
+Verlässt ein Bot einen Server, wird 30 Tage später gelöscht, was er über den Server gespeichert hat. Weiß der Bot nicht,
+ob eine Löschung fertig ist, sagt er das. Prüf es dann in einer Minute noch einmal mit `/datenschutz`.

@@ -65,6 +65,13 @@ describe("docsTabs", () => {
     expect(hrefs).toMatchObject({ starboard: "/de/docs/starboard/", tickets: "/de/roadmap", tools: "/de/roadmap" });
   });
 
+  it("writes the tabs in German on German pages", () => {
+    const labels = (path: string) => docsTabs(path, "de").map(({ label }) => label);
+
+    expect(labels("/de/docs/self-hosting/")).toEqual(["Erste Schritte", "Bots", "Selbst hosten", "Referenz"]);
+    expect(labels("/de/docs/starboard/")[1]).toBe("LibreStarboard");
+  });
+
   it("marks no tab on the docs start page", () => {
     expect(docsTabs("/docs/", undefined).some(({ current }) => current)).toBe(false);
   });

@@ -2,26 +2,31 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
-const page = readFileSync(new URL("../../content/docs/docs/self-hosting/index.mdx", import.meta.url), "utf8");
-
-const blocks = [...page.matchAll(/^( *)```(\S+)([^\n]*)\n(.*?)^\1```$/gms)].map(
-  ([raw, indent = "", lang = "", meta = "", body = ""]) => ({
-    raw,
-    lang,
-    meta,
-    body: body.replace(new RegExp(`^${indent}`, "gm"), ""),
-  }),
-);
-
-const composeBlock = blocks.find(({ lang, meta }) => lang === "yaml" && meta.includes('title="compose.yaml"'));
-const composeText = composeBlock?.body ?? "";
-const compose = parse(composeText) as {
-  services: Record<string, { environment?: unknown; depends_on?: Record<string, { condition: string }> }>;
-  secrets: Record<string, { file: string }>;
+const PAGES = {
+  en: "../../content/docs/docs/self-hosting/index.mdx",
+  de: "../../content/docs/de/docs/self-hosting/index.mdx",
 };
-const prose = page.replace(composeBlock?.raw ?? "", "");
 
-describe("the self-hosting compose file", () => {
+describe.each(Object.entries(PAGES))("the self-hosting compose file (%s)", (_, path) => {
+  const page = readFileSync(new URL(path, import.meta.url), "utf8");
+
+  const blocks = [...page.matchAll(/^( *)```(\S+)([^\n]*)\n(.*?)^\1```$/gms)].map(
+    ([raw, indent = "", lang = "", meta = "", body = ""]) => ({
+      raw,
+      lang,
+      meta,
+      body: body.replace(new RegExp(`^${indent}`, "gm"), ""),
+    }),
+  );
+
+  const composeBlock = blocks.find(({ lang, meta }) => lang === "yaml" && meta.includes('title="compose.yaml"'));
+  const composeText = composeBlock?.body ?? "";
+  const compose = parse(composeText) as {
+    services: Record<string, { environment?: unknown; depends_on?: Record<string, { condition: string }> }>;
+    secrets: Record<string, { file: string }>;
+  };
+  const prose = page.replace(composeBlock?.raw ?? "", "");
+
   it("is on the page", () => {
     expect(composeBlock).toBeDefined();
   });

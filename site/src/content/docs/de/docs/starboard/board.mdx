@@ -1,0 +1,47 @@
+---
+title: Board und Kanal
+description: Wähle den Board-Kanal von LibreStarboard, schalte das Board an oder aus oder setz es zurück.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import OptionTable from "../../../../../components/docs/OptionTable.astro";
+import SettingTable from "../../../../../components/docs/SettingTable.astro";
+import { STARBOARD_DOCS } from "../../../../../lib/docs/starboard";
+
+<p class="lead">Wohin die Nachrichten mit Sternen kommen und ob das Board an ist.</p>
+
+## So funktioniert es
+
+Das Board ist ein Text- oder Ankündigungskanal. Solange es an ist, zählt der Bot Reaktionen und postet dort die
+Nachrichten, die die Zahl erreichen. Ist es aus, wird nichts gezählt, und die Posts auf dem Board bleiben.
+
+- Bevor das Board angeht, prüft der Bot seine Berechtigungen im Kanal und nennt alle, die fehlen. Ohne Kanal bleibt das
+  Board aus.
+- Nachrichten aus altersbeschränkten Kanälen kommen nur auf ein altersbeschränktes Board.
+- Wird der Board-Kanal gelöscht, geht das Board aus und verliert seinen Kanal, bis du einen neuen wählst.
+
+## Ändern
+
+```text title="Discord · Nachrichtenfeld"
+/einstellungen board kanal: #starboard aktiv: True
+```
+
+<OptionTable docs={STARBOARD_DOCS} command="/einstellungen board" />
+
+Ohne Optionen öffnet `/einstellungen board` die Seite **Board** im Panel: den Kanal, ein Menü für einen anderen und einen
+Schalter für das Board. Fehlen dem Bot Berechtigungen im Kanal, listet die Seite sie auf.
+
+<SettingTable docs={STARBOARD_DOCS} page="board" />
+
+## Ausschalten oder neu anfangen {#switch-off-or-start-over}
+
+Willst du das Board pausieren, schalte es mit `/einstellungen board aktiv: False` oder dem Schalter auf der Seite **Board**
+aus. Deine Einstellungen bleiben.
+
+Willst du neu anfangen, schaltet `/einstellungen zurücksetzen` das Starboard aus und löscht seine Einstellungen: den
+Board-Kanal, die Emojis und wie viele Reaktionen eine Nachricht braucht. Zur Bestätigung gibst du den Namen des Servers
+ein.
+
+<Aside type="caution" title="Kein Zurück">
+  Das Zurücksetzen lässt sich nicht rückgängig machen. Posts, die schon auf dem Board sind, bleiben.
+</Aside>

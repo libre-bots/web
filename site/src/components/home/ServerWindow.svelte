@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { Mascot, findBot } from "@librebots/ui";
+  import { Mascot, findBot, type Locale } from "@librebots/ui";
   import { tick } from "svelte";
   import Chips from "./Chips.svelte";
-  import { AVATARS, CHANNELS, SCENES, channelBot } from "./content";
+  import { AVATARS, CHANNELS, CHANNEL_NAMES, SCENES, channelBot } from "./content";
+  import { HOME_COPY } from "./copy";
   import { desktop } from "./desktop-state.svelte";
   import Gif from "./Gif.svelte";
   import {
@@ -16,14 +17,23 @@
     type MessageId,
   } from "./starboard-demo";
 
+  let { locale }: { locale: Locale } = $props();
+
   const starboard = findBot("starboard");
-  const owner = $derived(findBot(channelBot(desktop.channel)));
-  const script = $derived(owner.slug === "starboard" ? [] : SCENES[owner.slug]);
+  const copy = $derived(HOME_COPY[locale].server);
+  const demo = $derived(HOME_COPY[locale].demo);
+  const channels = $derived(CHANNEL_NAMES[locale]);
+  const owner = $derived(findBot(channelBot(desktop.channel), locale));
+  const script = $derived(owner.slug === "starboard" ? [] : SCENES[locale][owner.slug]);
   const scene = $derived(script.slice(0, desktop.still ? script.length : Math.min(desktop.sceneStep, script.length)));
   const typing = $derived(script.length > 0 && !desktop.still && desktop.sceneStep > script.length);
   const posts = $derived(boardPosts(desktop.board));
 
   let feed = $state<HTMLElement>();
+
+  function nameOf(who: string) {
+    return who === VISITOR ? demo.you : who;
+  }
 
   async function jumpToMessage(id: MessageId) {
     desktop.pickChannel("general");
@@ -61,17 +71,17 @@
 
 <div class="grid grid-cols-[142px_minmax(0,1fr)] bg-coal phone:grid-cols-[minmax(0,1fr)]">
   <nav
-    aria-label="Channels"
+    aria-label={copy.channels}
     class="flex flex-col gap-px border-r-[1.5px] border-line bg-soot px-1.5 py-2 phone:flex-row phone:flex-wrap phone:border-r-0 phone:border-b-[1.5px]"
   >
-    <span class="px-2 pt-[2px] pb-1.5 font-mono text-[11px] font-semibold text-fog">your-server</span>
+    <span class="px-2 pt-[2px] pb-1.5 font-mono text-[11px] font-semibold text-fog">{copy.name}</span>
     {#each CHANNELS as [channel, bot] (channel)}
       {@const on = channel === desktop.channel}
       {@const unread = !on && desktop.unread.includes(channel)}
       <button
         type="button"
         aria-pressed={on}
-        aria-label={unread ? `# ${channel}, new messages` : undefined}
+        aria-label={unread ? copy.unread(channels[channel]) : undefined}
         class={[
           "relative flex cursor-pointer items-center gap-[7px] rounded-control px-2 py-1 text-left font-mono text-[12.5px] font-semibold whitespace-nowrap",
           on ? "bg-line text-paper" : unread ? "text-paper" : "text-fog",
@@ -84,7 +94,7 @@
         {/if}
         <span aria-hidden="true" class="h-[7px] w-[7px] flex-none rounded-[2px]" style:background={findBot(bot).colour}
         ></span>
-        # {channel}
+        # {channels[channel]}
       </button>
     {/each}
   </nav>
@@ -92,12 +102,12 @@
     <div
       class="flex items-center gap-2 border-b-[1.5px] border-line px-3 py-[7px] font-mono text-[13px] font-semibold text-paper"
     >
-      <span># {desktop.channel}</span>
+      <span># {channels[desktop.channel]}</span>
       <span
         class="rounded-full px-[7px] font-mono text-[10.5px] leading-[18px] font-semibold whitespace-nowrap text-ink"
         style:background={owner.colour}
       >
-        {owner.slug === "starboard" ? "in development · try it" : "planned · preview"}
+        {owner.slug === "starboard" ? copy.tryIt : copy.preview}
       </span>
       <span class="flex-1"></span>
       <span class="text-[11px] font-normal whitespace-nowrap text-fog phone:hidden">{owner.name}</span>
@@ -113,19 +123,19 @@
             {@const stars = shownCount(desktop.board, message, "star")}
             {@const minuses = shownCount(desktop.board, message, "minus")}
             <div class="flex gap-2.5 px-3 py-1.5" data-message={message.id}>
-              {@render avatar(message.who, message.avatar)}
+              {@render avatar(nameOf(message.who), message.avatar)}
               <div class="min-w-0 flex-1">
                 <div class="flex items-baseline gap-2">
-                  <b class="text-sm text-paper">{message.who}</b>
+                  <b class="text-sm text-paper">{nameOf(message.who)}</b>
                   <span class="font-mono text-[11px] text-fog">{message.time}</span>
                 </div>
-                <p class="mt-px text-sm leading-[1.4] text-sand">{message.text}</p>
+                <p class="mt-px text-sm leading-[1.4] text-sand">{demo.messages[message.id]}</p>
                 {#if message.gif}<Gif />{/if}
                 <div class="mt-[5px] flex gap-1.5">
                   <button
                     type="button"
                     aria-pressed={reacted.star}
-                    aria-label="Star reaction, {stars}"
+                    aria-label={copy.star(stars)}
                     class="flex cursor-pointer items-center gap-[5px] rounded-lg border-[1.5px] px-[9px] py-px font-mono text-xs font-semibold text-paper hover:border-sand!"
                     style:border-color={reacted.star ? "#ef9f27" : "#4a4945"}
                     style:background={reacted.star ? "#4a3a1e" : "#2c2c2a"}
@@ -136,7 +146,7 @@
                   <button
                     type="button"
                     aria-pressed={reacted.minus}
-                    aria-label="Minus reaction, {minuses}"
+                    aria-label={copy.minus(minuses)}
                     class="flex cursor-pointer items-center gap-[5px] rounded-lg border-[1.5px] px-[9px] py-px font-mono text-xs font-semibold text-paper hover:border-sand!"
                     style:border-color={reacted.minus ? "#f0997b" : "#4a4945"}
                     style:background={reacted.minus ? "#4a2f27" : "#2c2c2a"}
@@ -150,7 +160,7 @@
                 </div>
                 {#if message.who === VISITOR && desktop.ownReactionNote}
                   <p class="mt-[5px] font-mono text-[11.5px] leading-normal text-starboard">
-                    Your own reactions show up, but LibreStarboard doesn't count them, unless a server allows it.
+                    {copy.ownReactions}
                   </p>
                 {/if}
               </div>
@@ -161,7 +171,7 @@
         <div class="px-3 pt-2.5 pb-1">
           {#if !posts.length}
             <p class="mt-10 text-center font-mono text-[13px] leading-[1.6] text-fog">
-              Nothing on the board yet.<br />Get a message in #general to {COUNTING.required} stars and it lands here.
+              {copy.emptyBoard}<br />{copy.emptyBoardHint(channels.general, COUNTING.required)}
             </p>
           {/if}
           {#each posts as message (message.id)}
@@ -171,16 +181,18 @@
                 {@render appBadge(starboard.name, starboard.colour)}
                 <div class="mt-[5px] rounded-control border-l-4 border-l-starboard bg-ink px-[11px] py-2">
                   <div class="flex items-center gap-1.5 font-mono text-xs font-semibold text-paper">
-                    {@render star(15)}{countedStars(desktop.board, message)} · #general · {message.who}
+                    {@render star(15)}{countedStars(desktop.board, message)} · #{channels.general} · {nameOf(
+                      message.who,
+                    )}
                   </div>
-                  <p class="mt-[5px] text-sm leading-[1.4] text-sand">{message.text}</p>
+                  <p class="mt-[5px] text-sm leading-[1.4] text-sand">{demo.messages[message.id]}</p>
                   {#if message.gif}<Gif />{/if}
                   <button
                     type="button"
                     class="mt-1.5 cursor-pointer font-sans text-[12.5px] font-semibold text-welcome underline"
                     onclick={() => jumpToMessage(message.id)}
                   >
-                    Jump to message
+                    {copy.jump}
                   </button>
                 </div>
               </div>
@@ -230,9 +242,7 @@
       {/if}
     </div>
     <p class="border-t-[1.5px] border-line px-3 py-1.5 font-mono text-[11px] leading-normal text-fog">
-      {owner.slug === "starboard"
-        ? "on the board at 3, off at 2 · minus emojis count against · bots and authors don't count"
-        : `a scripted preview of ${owner.name} at work. It loops.`}
+      {owner.slug === "starboard" ? copy.starboardFoot : copy.previewFoot(owner.name)}
     </p>
   </div>
 </div>

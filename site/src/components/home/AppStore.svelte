@@ -1,27 +1,30 @@
 <script lang="ts">
-  import { BOTS, Mascot, blinkDelay, findBot, type BotSlug } from "@librebots/ui";
+  import { BOTS, BOT_STATES, Mascot, blinkDelay, findBot, type BotSlug, type Locale } from "@librebots/ui";
   import type { Paths } from "../../config";
   import Chips from "./Chips.svelte";
-  import { BOT_CONTENT } from "./content";
+  import { BOT_CHANNEL, BOT_CONTENT, CHANNEL_NAMES } from "./content";
+  import { HOME_COPY } from "./copy";
   import { desktop } from "./desktop-state.svelte";
   import { STORE_TABS, alsoDoes, matches, normalise, pickedBot, sidebarNote, storeBots, type StoreTab } from "./store";
 
-  let { paths }: { paths: Paths } = $props();
+  let { paths, locale }: { paths: Paths; locale: Locale } = $props();
 
   let search = $state("");
   let tab = $state<StoreTab>("all");
   let picked = $state<BotSlug>("starboard");
 
   const starboard = findBot("starboard");
+  const copy = $derived(HOME_COPY[locale].store);
   const query = $derived(normalise(search));
-  const listed = $derived(storeBots(tab, query));
-  const product = $derived(pickedBot(listed, picked));
-  const content = $derived(BOT_CONTENT[product.slug]);
-  const found = $derived(alsoDoes(product, query));
+  const listed = $derived(storeBots(tab, query, locale));
+  const product = $derived(pickedBot(listed, picked, locale));
+  const content = $derived(BOT_CONTENT[locale][product.slug]);
+  const channel = $derived(BOT_CHANNEL[product.slug]);
+  const found = $derived(alsoDoes(product, query, locale));
 
   function seeItAtWork() {
     scrollTo(0, 0);
-    desktop.showChannel(content.channel);
+    desktop.showChannel(channel);
   }
 </script>
 
@@ -30,7 +33,7 @@
     class="flex h-[38px] items-center bg-ink px-3 font-mono text-xs font-semibold text-paper"
     style:background-image="repeating-linear-gradient(180deg,#f1efe824 0 2px,transparent 2px 5px)"
   >
-    <span class="flex-1 text-center"><span class="rounded-control bg-ink px-3 py-[3px]">App Store</span></span>
+    <span class="flex-1 text-center"><span class="rounded-control bg-ink px-3 py-[3px]">{copy.title}</span></span>
   </div>
   <div aria-hidden="true" class="flex h-[5px]">
     {#each BOTS as bot (bot.slug)}<span class="flex-1" style:background={bot.colour}></span>{/each}
@@ -43,18 +46,18 @@
         <span aria-hidden="true">/</span>
         <input
           type="search"
-          aria-label="Search every feature"
-          placeholder="captcha, polls, rss…"
+          aria-label={copy.search}
+          placeholder={copy.placeholder}
           class="min-w-0 flex-1 bg-transparent text-ink outline-offset-4"
           bind:value={search}
         />
       </label>
       <div
         role="group"
-        aria-label="Filter"
+        aria-label={copy.filter}
         class="flex rounded-menu border-2 border-ink bg-paper p-[3px] font-sans text-[12.5px] font-semibold"
       >
-        {#each STORE_TABS as { tab: value, label } (value)}
+        {#each STORE_TABS as value (value)}
           <button
             type="button"
             aria-pressed={tab === value}
@@ -64,7 +67,7 @@
             ]}
             onclick={() => (tab = value)}
           >
-            {label}
+            {copy.tabs[value]}
           </button>
         {/each}
       </div>
@@ -86,13 +89,13 @@
                 colour={bot.colour}
                 width={36}
                 blink
-                blinkDelay={blinkDelay(BOTS.indexOf(bot))}
+                blinkDelay={blinkDelay(BOTS.findIndex((other) => other.slug === bot.slug))}
                 class="flex-none transition-transform duration-[250ms] ease-[cubic-bezier(.3,1.7,.5,1)] group-hover:-translate-y-1 group-hover:-rotate-5"
               />
               <span class="flex min-w-0 flex-col">
                 <b class="text-[15px]">{bot.short}</b>
                 <span class={["font-mono text-[11px]", on ? "text-sand" : "text-stone"]}>
-                  {sidebarNote(bot, query)}
+                  {sidebarNote(bot, query, locale)}
                 </span>
               </span>
             </button>
@@ -101,12 +104,13 @@
       </ul>
       {#if !listed.length}
         <p class="p-1 font-mono text-[13px] leading-normal">
-          None of them does that. Try polls, captcha or transcripts.
+          {copy.none}
         </p>
       {/if}
       <p class="mt-auto rounded-menu border-2 border-dashed border-ink px-3 py-2.5 text-sm leading-[1.4]">
-        <b>Build your own.</b> The Python kit under these bots is yours too.
-        <a class="font-semibold text-ink underline" href={paths.kit}>Kit docs</a>
+        <b>{copy.build}</b>
+        {copy.buildText}
+        <a class="font-semibold text-ink underline" href={paths.kit}>{copy.kitDocs}</a>
       </p>
     </div>
     <div class="bg-paper p-[clamp(16px,2.4vw,28px)]">
@@ -127,17 +131,17 @@
                   aria-hidden="true"
                   class="h-2 w-2 rounded-full shadow-[0_0_0_1.5px_#2c2c2a]"
                   style:background={product.state === "in development" ? product.colour : "#f1efe8"}
-                ></span>{product.state}
+                ></span>{BOT_STATES[locale][product.state]}
               </p>
             </div>
           </div>
           <p class="mt-4 text-base leading-normal">{content.para}</p>
           <p class="mt-4 flex flex-wrap items-center gap-x-[18px] gap-y-2.5 text-sm font-semibold">
             <a class="rounded-full bg-ink px-4 py-[7px] text-paper no-underline" href={paths.bots[product.slug]}>
-              Open page
+              {copy.open}
             </a>
             <button type="button" class="cursor-pointer text-ink underline" onclick={seeItAtWork}>
-              See it at work
+              {copy.see}
             </button>
           </p>
         </div>
@@ -145,7 +149,7 @@
           class="overflow-hidden rounded-xl border-2 border-night bg-coal font-mono text-xs leading-[1.4] text-sand"
           style:box-shadow="7px 7px 0 {product.colour}"
         >
-          <div class="border-b-[1.5px] border-line px-[11px] py-1.5 text-fog"># {content.channel}</div>
+          <div class="border-b-[1.5px] border-line px-[11px] py-1.5 text-fog"># {CHANNEL_NAMES[locale][channel]}</div>
           <div class="flex flex-col gap-2 px-[11px] py-2.5">
             {#each content.rows as row, i (i)}
               {#if row.kind === "post"}
@@ -205,7 +209,7 @@
       <h4
         class="mt-[clamp(20px,2.6vw,30px)] mb-2.5 font-mono text-xs font-semibold tracking-[.12em] text-ash uppercase"
       >
-        Key features
+        {copy.keyFeatures}
       </h4>
       <ul
         class="grid grid-cols-[repeat(auto-fill,minmax(min(240px,100%),1fr))] gap-x-5 gap-y-1.5 text-[15px] leading-[1.35]"
@@ -228,12 +232,12 @@
           class="mt-3 rounded-control px-[9px] py-[5px] font-mono text-[12.5px] leading-normal"
           style:background="{product.colour}55"
         >
-          also does: {found}. The rest is on its page.
+          {copy.also(found)}
         </p>
       {/if}
     </div>
   </div>
   <div class="border-t-2 border-rule px-4 py-1.5 font-mono text-[11.5px] text-ash">
-    every bot has /info and /privacy · English and Deutsch · no premium tier
+    {copy.foot}
   </div>
 </div>

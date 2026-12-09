@@ -1,0 +1,45 @@
+---
+title: Schnellstart
+description: Such dir einen Libre Bot aus, füg ihn deinem Server hinzu und richte ihn ein.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import AddToDiscord from "../../../../../components/docs/AddToDiscord.astro";
+import BotCards from "../../../../../components/docs/BotCards.astro";
+import { DISCORD_URL } from "../../../../../config";
+
+<p class="lead">
+  Kostenlose Open-Source-Bots für Discord, jeder mit einer Aufgabe. In drei Schritten läuft einer auf deinem Server.
+</p>
+
+<Steps>
+
+1. ## Bot aussuchen
+
+   <BotCards />
+
+2. ## Hinzufügen {#add-it}
+
+   <AddToDiscord />
+
+   | Wer                                     | Wo                             | Braucht                                                                                                  |
+   | --------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------- |
+   | Du, um den Bot hinzuzufügen             | Server                         | **Server verwalten**                                                                                     |
+   | LibreStarboard                          | Board-Kanal                    | Kanäle ansehen, Nachrichten senden, Nachrichtenverlauf anzeigen, Reaktionen hinzufügen, Dateien anhängen |
+   | LibreStarboard                          | Kanäle, in denen reagiert wird | Kanäle ansehen, Nachrichtenverlauf anzeigen                                                              |
+   | Mitglieder, die `/einstellungen` nutzen | Server                         | **Server verwalten** oder eine Rolle, die unter Servereinstellungen → Integrationen erlaubt ist          |
+
+   Fehlt eine Berechtigung, sagt der Bot, welche. Betreibst du einen Bot selbst, braucht er außerdem den **Message Content
+   Intent**, den du im Discord-Entwicklerportal einschaltest.
+
+3. ## Einrichten
+
+   Mitglieder mit **Server verwalten** richten den Bot mit `/einstellungen` ein, per Befehl oder im Einstellungs-Panel.
+   [LibreStarboard einzurichten](/de/docs/starboard/#set-it-up-in-five-minutes) dauert fünf Minuten.
+
+</Steps>
+
+## Hilfe
+
+Du kommst nicht weiter? <a href={DISCORD_URL}>Frag auf Discord</a>. Die Suche (<kbd>⌘K</kbd> oder <kbd>Strg K</kbd>)
+findet alles auf jeder Seite.

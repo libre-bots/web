@@ -1,0 +1,34 @@
+---
+title: Bearbeitungen und Löschungen
+description: Wie Posts von LibreStarboard Bearbeitungen und Löschungen folgen und welche Reaktionen der Bot an sie hängt.
+---
+
+import SettingTable from "../../../../../components/docs/SettingTable.astro";
+import { STARBOARD_DOCS } from "../../../../../lib/docs/starboard";
+
+<p class="lead">Wie Posts ihren Nachrichten folgen und wie der Bot auf sie reagiert.</p>
+
+## So funktioniert es
+
+- **Bearbeitungen übernehmen**: Bearbeitet jemand eine Nachricht mit Sternen, baut der Bot ihren Post passend neu.
+- **Löschungen übernehmen**: Löscht jemand eine Nachricht mit Sternen, löscht der Bot auch ihren Post.
+- Löscht jemand einen Post auf dem Board von Hand, entscheidet **Wenn ein Post gelöscht wird**, was folgt:
+
+| Auswahl    | Was passiert                                                          |
+| ---------- | --------------------------------------------------------------------- |
+| Nichts     | Die nächste Reaktion kann die Nachricht wieder posten.                |
+| Neu posten | Der Bot postet die Nachricht sofort wieder.                           |
+| Einfrieren | Die Nachricht zählt nicht mehr und bleibt vom Board fern.             |
+| Papierkorb | Die Nachricht zählt nicht mehr und gilt als von Moderatoren entfernt. |
+
+## Reaktionen auf neue Posts
+
+Postet der Bot eine Nachricht, reagiert er auf den Post mit dem ersten Plus-Emoji. So können Mitglieder mit einem Klick
+ihre eigene Reaktion dazusetzen. **Meine Reaktionen auf Posts** ändert das auf keine oder auf das erste Plus- und das erste Minus-Emoji.
+
+## Ändern
+
+`/einstellungen verhalten` öffnet die Seite **Verhalten** im Panel. Der Befehl hat keine Optionen: Mit den Schaltern
+stellst du Bearbeitungen und Löschungen ein, in den Menüs die beiden anderen Einstellungen.
+
+<SettingTable docs={STARBOARD_DOCS} page="edits" />

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Mascot } from "@librebots/ui";
+  import { Mascot, type Locale } from "@librebots/ui";
   import type { Paths } from "../../config";
   import type { Status } from "../../lib/roadmap/fields";
   import Bar from "./Bar.svelte";
@@ -7,7 +7,6 @@
     ALL_BOTS,
     BOARD_BOTS,
     openedFirst,
-    plural,
     prepareBoard,
     showBoard,
     tally,
@@ -16,26 +15,28 @@
     type Highlight,
     type ShownGroup,
   } from "./board";
+  import { ROADMAP_COPY } from "./copy";
   import { boardView } from "./view-state.svelte";
 
   interface Props {
     board: BoardGroup[];
     paths: Paths;
+    locale: Locale;
   }
 
-  let { board, paths }: Props = $props();
+  let { board, paths, locale }: Props = $props();
 
-  const SEGMENTS: readonly { status: Status | null; label: string }[] = [
-    { status: null, label: "All" },
-    { status: "done", label: "Done" },
-    { status: "building", label: "Building" },
-    { status: "planned", label: "Planned" },
-  ];
+  const SEGMENTS: readonly (Status | null)[] = [null, "done", "building", "planned"];
 
+  const copy = $derived(ROADMAP_COPY[locale].board);
+  const statuses = $derived(ROADMAP_COPY[locale].statuses);
+  const bots = $derived(BOARD_BOTS[locale]);
+  // The features come from roadmap.yaml, which is written in English only.
+  const featureLang = $derived(locale === "en" ? undefined : "en");
   const prepared = $derived(prepareBoard(board));
-  const shown = $derived(showBoard(prepared, boardView));
+  const shown = $derived(showBoard(prepared, boardView, locale));
   const filtering = $derived(boardView.query.trim() !== "" || boardView.status !== null);
-  const current = $derived(BOARD_BOTS[boardView.bot]);
+  const current = $derived(bots[boardView.bot]);
   const accent = $derived(current?.colour ?? "#a8a59a");
   const counts = $derived(
     tally(
@@ -55,7 +56,7 @@
   }
 
   function colourOf(bot: number) {
-    return BOARD_BOTS[bot]?.colour ?? "#2c2c2a";
+    return bots[bot]?.colour ?? "#2c2c2a";
   }
 </script>
 
@@ -98,29 +99,29 @@
   >
     <span class="flex min-w-0 flex-1 justify-center">
       <span class="overflow-hidden rounded-control bg-ink px-3 py-[3px] text-ellipsis whitespace-nowrap">
-        Roadmap · {current?.name ?? "All bots"}
+        {copy.window(current?.name ?? copy.allBots)}
       </span>
     </span>
   </div>
   <div aria-hidden="true" class="flex h-[5px]">
-    {#each current ? [current] : BOARD_BOTS as bot (bot.slug)}
+    {#each current ? [current] : bots as bot (bot.slug)}
       <span class="flex-1" style:background={bot.colour}></span>
     {/each}
   </div>
 
   <div
     role="group"
-    aria-label="Pick a bot"
+    aria-label={copy.pickBot}
     class="flex flex-wrap gap-1 border-b-2 border-rule bg-shell px-[clamp(10px,1.6vw,16px)] py-2.5 phone:flex-nowrap phone:overflow-x-auto"
   >
-    {#each [ALL_BOTS, ...BOARD_BOTS.keys()] as index (index)}
-      {@const bot = BOARD_BOTS[index]}
+    {#each [ALL_BOTS, ...bots.keys()] as index (index)}
+      {@const bot = bots[index]}
       {@const pressed = boardView.bot === index}
       {@const hits = bot ? (shown.hitsByBot[index] ?? 0) : shown.hitsEverywhere}
       <button
         type="button"
         aria-pressed={pressed}
-        aria-label="{bot?.name ?? 'All bots'}{filtering ? `, ${plural(hits, 'match', 'matches')}` : ''}"
+        aria-label="{bot?.name ?? copy.allBots}{filtering ? `, ${copy.matches(hits)}` : ''}"
         class={[
           "group relative flex w-[78px] cursor-pointer flex-col items-center gap-[3px] rounded-menu px-[2px] pt-2 pb-1.5 font-mono text-[11px] font-semibold phone:w-[68px] phone:flex-none",
           pressed ? "bg-ink text-paper" : "text-ink hover:bg-shell",
@@ -137,7 +138,7 @@
             {@render everyBot(34)}
           {/if}
         </span>
-        <span class="whitespace-nowrap">{bot?.short ?? "All"}</span>
+        <span class="whitespace-nowrap">{bot?.short ?? copy.all}</span>
         {#if filtering}
           <span
             class={[
@@ -159,8 +160,8 @@
       <span aria-hidden="true">/</span>
       <input
         type="search"
-        aria-label="Search every feature"
-        placeholder="Search every feature: captcha, rss, polls…"
+        aria-label={copy.search}
+        placeholder={copy.placeholder}
         value={boardView.query}
         oninput={(event) => boardView.search(event.currentTarget.value)}
         class="min-w-0 flex-1 bg-transparent text-ink outline-offset-4"
@@ -168,10 +169,10 @@
     </label>
     <div
       role="group"
-      aria-label="Status"
+      aria-label={copy.status}
       class="flex flex-[0_1_auto] rounded-menu border-2 border-ink bg-paper p-[3px] text-[12.5px] font-semibold phone:flex-[1_1_100%]"
     >
-      {#each SEGMENTS as { status, label } (label)}
+      {#each SEGMENTS as status (status ?? "all")}
         {@const pressed = boardView.status === status}
         <button
           type="button"
@@ -194,7 +195,7 @@
               ]}
             ></span>
           {/if}
-          {label}
+          {copy.segments[status ?? "all"]}
           <span class="inline-block min-w-[3ch] text-left font-mono text-[11.5px] font-semibold tabular-nums">
             {status ? shown.statusCounts[status] : total(shown.statusCounts)}
           </span>
@@ -217,26 +218,26 @@
           aria-live="polite"
           class="font-display text-[clamp(20px,2vw,28px)] leading-[1.05] font-extrabold tracking-[-.01em] wrap-anywhere"
         >
-          {current?.name ?? "All bots"}
+          {current?.name ?? copy.allBots}
         </h3>
         <p class="mt-1.5 text-[15px] leading-[1.4] text-line">
-          {current?.tagline ?? "Every row on the list, from every bot."}
+          {current?.tagline ?? copy.allTagline}
         </p>
       </div>
     </div>
     <div class="min-w-0">
       <Bar tally={counts} colour={current?.colour ?? "#2c2c2a"} class="h-4" />
       <p class="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-[12.5px] tabular-nums">
-        <span><b>{counts.done}</b> done</span>
-        <span><b>{counts.building}</b> building</span>
-        <span><b>{counts.planned}</b> planned</span>
+        <span><b>{counts.done}</b> {statuses.done}</span>
+        <span><b>{counts.building}</b> {statuses.building}</span>
+        <span><b>{counts.planned}</b> {statuses.planned}</span>
         <span class="flex-1"></span>
         <span class="flex gap-3.5 font-sans text-[13.5px] font-semibold">
           {#if current && current.slug !== "every"}
-            <a class="text-ink underline" href={paths.bots[current.slug]}>{current.short} page</a>
-            <a class="text-ink underline" href={paths.botDocs[current.slug] ?? paths.docs}>Docs</a>
+            <a class="text-ink underline" href={paths.bots[current.slug]}>{copy.botPage(current.short)}</a>
+            <a class="text-ink underline" href={paths.botDocs[current.slug] ?? paths.docs}>{copy.docs}</a>
           {:else}
-            <a class="text-ink underline" href={paths.docs}>Docs</a>
+            <a class="text-ink underline" href={paths.docs}>{copy.docs}</a>
           {/if}
         </span>
       </p>
@@ -271,12 +272,12 @@
             />
           </svg>
           {#if !current}
-            {@const bot = BOARD_BOTS[group.bot]}
+            {@const bot = bots[group.bot]}
             {#if bot}
               <Mascot logo={bot.logo} colour={bot.colour} width={20} class="flex-none" />
             {/if}
           {/if}
-          <b class="min-w-0 flex-1 text-[15.5px]">{group.name}</b>
+          <b lang={featureLang} class="min-w-0 flex-1 text-[15.5px]">{group.name}</b>
           <Bar tally={group.tally} {colour} small class="w-[120px] flex-none phone:hidden" />
           <span class="w-[9ch] flex-none text-right font-mono text-xs text-ash tabular-nums">{group.count}</span>
         </button>
@@ -287,7 +288,7 @@
                 class="grid grid-cols-[12px_minmax(0,1fr)_auto] items-start gap-3 border-t-[1.5px] border-dashed border-dust py-[9px]"
               >
                 {@render swatch(row.status, colour, "mt-1 h-3 w-3")}
-                <div class="min-w-0">
+                <div lang={featureLang} class="min-w-0">
                   <b class="text-[15px] leading-[1.35]">{@render marked(row.name)}</b>
                   <p class="mt-[3px] text-sm leading-[1.45] text-ash">{@render marked(row.description)}</p>
                 </div>
@@ -299,7 +300,7 @@
                   ]}
                   style:background-color={row.status === "done" ? colour : undefined}
                 >
-                  {row.status}
+                  {statuses[row.status]}
                 </span>
               </li>
             {/each}
@@ -319,10 +320,10 @@
             class="cursor-pointer rounded-full border-2 border-ink bg-ink px-3.5 py-1.5 text-paper"
             onclick={() => boardView.pick(ALL_BOTS)}
           >
-            Show it in all bots
+            {copy.showAll}
           </button>
         {/if}
-        <a class="self-center text-ink underline" href="#suggest">Suggest it on Discord</a>
+        <a class="self-center text-ink underline" href="#suggest">{copy.suggest}</a>
       </p>
     </div>
   {/if}

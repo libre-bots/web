@@ -1,0 +1,45 @@
+---
+title: Emojis
+description: Wähle, welche Reaktionen bei LibreStarboard für oder gegen eine Nachricht zählen.
+---
+
+import OptionTable from "../../../../../components/docs/OptionTable.astro";
+import SettingTable from "../../../../../components/docs/SettingTable.astro";
+import { STARBOARD_DOCS } from "../../../../../lib/docs/starboard";
+
+<p class="lead">Die Reaktionen, die für eine Nachricht zählen, und die, die gegen sie zählen.</p>
+
+## So funktioniert es
+
+- **Plus**-Emojis zählen für eine Nachricht, **Minus**-Emojis gegen sie. Ein Board startet mit ⭐ als einzigem Emoji.
+- Standard-Emojis und die eigenen des Servers funktionieren, auch animierte. Einzelne Buchstaben wie 🇦 zählen ebenfalls.
+- Mit dem ersten Plus-Emoji zeigt der Post seine Zahl.
+- Plus braucht mindestens ein Emoji, jedes Emoji kommt nur einmal vor, und das Board nimmt höchstens 10, plus und minus
+  zusammen.
+
+Löscht der Server eines seiner Emojis, zeigt die Seite **Emojis** es mit seiner ID und dem Vermerk „gelöscht“.
+
+## Ändern
+
+Gib die Emojis nacheinander ein. Gibst du nur eine Liste an, bleibt die andere, wie sie ist.
+
+```text title="Discord · Nachrichtenfeld"
+/einstellungen emojis plus: ⭐ 🌟 minus: 👎
+/einstellungen emojis minus: -
+```
+
+<OptionTable docs={STARBOARD_DOCS} command="/einstellungen emojis" />
+
+Ohne Optionen öffnet `/einstellungen emojis` die Seite **Emojis** im Panel. **Emojis ändern** öffnet ein Formular mit
+beiden Listen; lässt du Minus leer, zählt kein Emoji dagegen.
+
+<SettingTable docs={STARBOARD_DOCS} page="emojis" />
+
+## Wenn der Bot ablehnt
+
+| Meldung                         | Was hilft                                               |
+| ------------------------------- | ------------------------------------------------------- |
+| Kein Emoji, das ich zählen kann | Nimm Standard-Emojis oder die eigenen dieses Servers.   |
+| Plus darf nicht leer sein       | Gib bei Plus mindestens ein Emoji an.                   |
+| Emoji doppelt                   | Gib jedes Emoji nur einmal an, bei Plus oder bei Minus. |
+| Zu viele Emojis                 | Das Board nimmt höchstens 10, plus und minus zusammen.  |

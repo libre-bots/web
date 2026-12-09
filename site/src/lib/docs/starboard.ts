@@ -1,12 +1,13 @@
-import { GETTING_STARTED_PAGES, defineBotDocs } from "./bot-docs";
+import type { Locale } from "@librebots/ui/bots";
+import { GETTING_STARTED_PAGES, defineBotDocs, type BotDocs } from "./bot-docs";
 
 const MANAGERS = "Members with Manage Server";
 const ON_OR_OFF = "On or off";
 
-export const STARBOARD_DOCS = defineBotDocs({
+const en = defineBotDocs({
   bot: "starboard",
   pages: {
-    ...GETTING_STARTED_PAGES,
+    ...GETTING_STARTED_PAGES.en,
     overview: { title: "Overview", path: "starboard/" },
     board: { title: "Board and channel", path: "starboard/board/" },
     counting: { title: "Counting", path: "starboard/counting/" },
@@ -292,7 +293,7 @@ export const STARBOARD_DOCS = defineBotDocs({
       page: "edits",
     },
     {
-      name: "Reactions on posts",
+      name: "My reactions on posts",
       command: "/settings behaviour",
       values: "None, Plus, Plus and minus",
       default: "Plus",
@@ -318,3 +319,331 @@ export const STARBOARD_DOCS = defineBotDocs({
     { text: "switch the board off or start over", page: "board", section: "switch-off-or-start-over" },
   ],
 });
+
+type StarboardPage = keyof typeof en.pages;
+
+const MANAGERS_DE = "Mitglieder mit „Server verwalten“";
+const ON_OR_OFF_DE = "An oder aus";
+
+const de: BotDocs<StarboardPage> = {
+  bot: "starboard",
+  pages: {
+    ...GETTING_STARTED_PAGES.de,
+    overview: { title: "Überblick", path: "starboard/" },
+    board: { title: "Board und Kanal", path: "starboard/board/" },
+    counting: { title: "Zählen", path: "starboard/counting/" },
+    emojis: { title: "Emojis", path: "starboard/emojis/" },
+    posts: { title: "Wie Posts aussehen", path: "starboard/posts/" },
+    edits: { title: "Bearbeitungen und Löschungen", path: "starboard/edits-and-deletions/" },
+    language: { title: "Sprache", path: "starboard/language/" },
+    commands: { title: "Befehle", path: "starboard/commands/" },
+    settings: { title: "Einstellungen", path: "starboard/settings/" },
+    troubleshooting: { title: "Fehlerbehebung", path: "starboard/troubleshooting/" },
+  },
+  guides: en.guides,
+  commands: [
+    {
+      name: "/einstellungen übersicht",
+      options: [],
+      does: "Öffnet das Einstellungs-Panel mit dem Überblick über alle Bereiche.",
+      who: MANAGERS_DE,
+      page: "overview",
+    },
+    {
+      name: "/einstellungen board",
+      options: [
+        {
+          name: "kanal",
+          takes: "Ein Text- oder Ankündigungskanal",
+          sets: "Der Kanal, in den Nachrichten mit Sternen kommen.",
+        },
+        { name: "aktiv", takes: "True oder False", sets: "Ob Nachrichten aufs Board kommen." },
+      ],
+      does: "Zeigt oder ändert den Board-Kanal und schaltet das Board an oder aus.",
+      who: MANAGERS_DE,
+      page: "board",
+    },
+    {
+      name: "/einstellungen zählen",
+      options: [
+        { name: "anzahl", takes: "1 bis 1000", sets: "Wie viele Reaktionen eine Nachricht aufs Board bringen." },
+        {
+          name: "entfernen-ab",
+          takes: "0 bis 999, unter `anzahl`",
+          sets: "Bei wie vielen Reaktionen ein Post das Board wieder verlässt.",
+        },
+        { name: "eigene-reaktionen", takes: "True oder False", sets: "Ob die eigenen Reaktionen des Autors zählen." },
+        {
+          name: "bot-nachrichten",
+          takes: "True oder False",
+          sets: "Ob Nachrichten von Bots aufs Board kommen können.",
+        },
+      ],
+      does: "Zeigt oder ändert, wie viele Reaktionen eine Nachricht braucht und welche zählen.",
+      who: MANAGERS_DE,
+      page: "counting",
+    },
+    {
+      name: "/einstellungen emojis",
+      options: [
+        { name: "plus", takes: "Emojis, eins nach dem anderen", sets: "Die Emojis, die für eine Nachricht zählen." },
+        {
+          name: "minus",
+          takes: "Emojis, eins nach dem anderen, oder `-` für keine",
+          sets: "Die Emojis, die gegen eine Nachricht zählen.",
+        },
+      ],
+      does: "Zeigt oder ändert die Emojis, die für oder gegen eine Nachricht zählen.",
+      who: MANAGERS_DE,
+      page: "emojis",
+    },
+    {
+      name: "/einstellungen verhalten",
+      options: [],
+      does: "Öffnet das Einstellungs-Panel bei „Verhalten“: wie Posts ihren Nachrichten folgen und womit der Bot auf sie reagiert.",
+      who: MANAGERS_DE,
+      page: "edits",
+    },
+    {
+      name: "/einstellungen post",
+      options: [],
+      does: "Öffnet das Einstellungs-Panel bei „Post“: wie Posts aussehen.",
+      who: MANAGERS_DE,
+      page: "posts",
+    },
+    {
+      name: "/einstellungen sprache",
+      options: [
+        {
+          name: "sprache",
+          takes: "Eine Sprache, die der Bot beim Tippen vorschlägt",
+          sets: "Die Sprache, in der der Bot auf dem Server schreibt. Fehlt sie, zeigt der Bot die aktuelle.",
+        },
+      ],
+      does: "Zeigt oder ändert die Sprache, in der der Bot auf dem Server schreibt.",
+      who: MANAGERS_DE,
+      page: "language",
+    },
+    {
+      name: "/einstellungen zurücksetzen",
+      options: [],
+      does: "Schaltet das Starboard aus und löscht seine Einstellungen, sobald du zur Bestätigung den Servernamen eingibst.",
+      who: MANAGERS_DE,
+      page: "board",
+    },
+    {
+      name: "/info",
+      options: [],
+      does: "Zeigt die Version des Bots und wer ihn betreibt, mit Links zu Code, Support und Datenschutzerklärung.",
+      who: "Alle",
+      page: "everyBot",
+      section: "info",
+    },
+    {
+      name: "/datenschutz",
+      options: [],
+      does: "Zeigt, exportiert oder löscht, was der Bot über dich speichert. Der Eigentümer des Servers kann auch dessen Daten löschen.",
+      who: "Alle",
+      page: "everyBot",
+      section: "privacy",
+    },
+  ],
+  settings: [
+    {
+      name: "Kanal",
+      command: "/einstellungen board",
+      option: "kanal",
+      values: "Ein Text- oder Ankündigungskanal",
+      default: "Keiner",
+      changes: "Wohin Nachrichten mit Sternen kommen.",
+      page: "board",
+    },
+    {
+      name: "Status",
+      command: "/einstellungen board",
+      option: "aktiv",
+      values: ON_OR_OFF_DE,
+      default: "Aus",
+      changes: "Ob Nachrichten aufs Board kommen. Dafür braucht es zuerst einen Kanal.",
+      page: "board",
+    },
+    {
+      name: "Nötige Reaktionen",
+      command: "/einstellungen zählen",
+      option: "anzahl",
+      values: "1 bis 1000",
+      default: "3",
+      changes: "Wie viele Reaktionen eine Nachricht aufs Board bringen.",
+      page: "counting",
+    },
+    {
+      name: "Post entfernt bei",
+      command: "/einstellungen zählen",
+      option: "entfernen-ab",
+      values: "0 bis 999, unter den nötigen Reaktionen",
+      default: "Eins unter den nötigen Reaktionen",
+      changes: "Bei wie vielen Reaktionen ein Post das Board wieder verlässt.",
+      page: "counting",
+    },
+    {
+      name: "Eigene Reaktionen zählen",
+      command: "/einstellungen zählen",
+      option: "eigene-reaktionen",
+      values: ON_OR_OFF_DE,
+      default: "Aus",
+      changes: "Ob die eigenen Reaktionen des Autors zählen.",
+      page: "counting",
+    },
+    {
+      name: "Bot-Nachrichten zulassen",
+      command: "/einstellungen zählen",
+      option: "bot-nachrichten",
+      values: ON_OR_OFF_DE,
+      default: "An",
+      changes: "Ob Nachrichten von Bots aufs Board kommen können.",
+      page: "counting",
+    },
+    {
+      name: "Plus",
+      command: "/einstellungen emojis",
+      option: "plus",
+      values: "Ein Emoji oder mehr",
+      default: "⭐",
+      changes: "Die Emojis, die für eine Nachricht zählen.",
+      page: "emojis",
+    },
+    {
+      name: "Minus",
+      command: "/einstellungen emojis",
+      option: "minus",
+      values: "Emojis oder keins",
+      default: "Keins",
+      changes: "Die Emojis, die gegen eine Nachricht zählen.",
+      page: "emojis",
+    },
+    {
+      name: "Name des Autors",
+      command: "/einstellungen post",
+      values: "Spitzname, Anzeigename, Benutzername",
+      default: "Anzeigename",
+      changes: "Welchen Namen des Autors der Post zeigt.",
+      page: "posts",
+    },
+    {
+      name: "Autor erwähnen",
+      command: "/einstellungen post",
+      values: ON_OR_OFF_DE,
+      default: "Aus",
+      changes: "Der Post erwähnt den Autor ohne Ping, statt ihn beim Namen zu nennen.",
+      page: "posts",
+    },
+    {
+      name: "Avatar",
+      command: "/einstellungen post",
+      values: ON_OR_OFF_DE,
+      default: "An",
+      changes: "Der Post zeigt den Avatar des Autors neben seinem Namen.",
+      page: "posts",
+    },
+    {
+      name: "Beantwortete Nachricht",
+      command: "/einstellungen post",
+      values: ON_OR_OFF_DE,
+      default: "An",
+      changes: "Der Post einer Antwort zeigt einen Ausschnitt der beantworteten Nachricht.",
+      page: "posts",
+    },
+    {
+      name: "Link zur Nachricht",
+      command: "/einstellungen post",
+      values: "Button, Link, Nachrichtenlink",
+      default: "Nachrichtenlink",
+      changes: "Wie der Post auf die Nachricht verlinkt, die er kopiert.",
+      page: "posts",
+    },
+    {
+      name: "Links als Text",
+      command: "/einstellungen post",
+      values: ON_OR_OFF_DE,
+      default: "Aus",
+      changes: "Der Post lässt Linkvorschauen weg und behält die Links in seinem Text.",
+      page: "posts",
+    },
+    {
+      name: "Textlänge",
+      command: "/einstellungen post",
+      values: "1 bis 4000 Zeichen",
+      default: "1000",
+      changes: "Längerer Text wird nach so vielen Zeichen gekürzt.",
+      page: "posts",
+    },
+    {
+      name: "Bilder",
+      command: "/einstellungen post",
+      values: "0 bis 10",
+      default: "4",
+      changes: "Höchstens so viele Bilder, Videos und Sticker.",
+      page: "posts",
+    },
+    {
+      name: "Embeds",
+      command: "/einstellungen post",
+      values: "0 bis 10",
+      default: "4",
+      changes: "Höchstens so viele Linkvorschauen und Embeds.",
+      page: "posts",
+    },
+    {
+      name: "Bearbeitungen übernehmen",
+      command: "/einstellungen verhalten",
+      values: ON_OR_OFF_DE,
+      default: "An",
+      changes: "Bearbeitet jemand eine Nachricht mit Sternen, passt der Bot ihren Post an.",
+      page: "edits",
+    },
+    {
+      name: "Löschungen übernehmen",
+      command: "/einstellungen verhalten",
+      values: ON_OR_OFF_DE,
+      default: "An",
+      changes: "Löscht jemand eine Nachricht mit Sternen, löscht der Bot auch ihren Post.",
+      page: "edits",
+    },
+    {
+      name: "Wenn ein Post gelöscht wird",
+      command: "/einstellungen verhalten",
+      values: "Nichts, Neu posten, Einfrieren, Papierkorb",
+      default: "Einfrieren",
+      changes: "Was passiert, wenn jemand einen Post auf dem Board von Hand löscht.",
+      page: "edits",
+    },
+    {
+      name: "Meine Reaktionen auf Posts",
+      command: "/einstellungen verhalten",
+      values: "Keine, Plus, Plus und Minus",
+      default: "Plus",
+      changes: "Mit welchen Emojis der Bot auf einen neuen Post reagiert.",
+      page: "edits",
+    },
+    {
+      name: "Serversprache",
+      command: "/einstellungen sprache",
+      option: "sprache",
+      values: "Englisch, Deutsch",
+      default: "Die Sprache des Servers in Discord, sonst Englisch",
+      changes: "Die Sprache von allem, was der Bot für den ganzen Server schreibt, Posts eingeschlossen.",
+      page: "language",
+    },
+  ],
+  wishes: [
+    { text: "den Board-Kanal wählen oder ändern", page: "board" },
+    { text: "ändern, wie viele Reaktionen eine Nachricht aufs Board bringen", page: "counting" },
+    { text: "andere Emojis zählen lassen, auch gegen eine Nachricht", page: "emojis" },
+    { text: "ändern, was Posts zeigen", page: "posts" },
+    { text: "Posts lassen, wie sie waren, wenn jemand die Nachricht bearbeitet", page: "edits" },
+    { text: "das Board ausschalten oder neu anfangen", page: "board", section: "switch-off-or-start-over" },
+  ],
+};
+
+/** LibreStarboard's docs in each locale, with the command names a Discord client in that language shows. */
+export const STARBOARD_DOCS: Record<Locale, BotDocs<StarboardPage>> = { en, de };

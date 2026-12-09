@@ -3,12 +3,12 @@ import { DAY_END, DAY_START, advanceDay, clampDay, clockAt, nextNotice, notifica
 
 describe("the day on a busy server", () => {
   it("is quiet before the first notification", () => {
-    expect(notificationsAt(DAY_START)).toEqual([]);
-    expect(nextNotice(DAY_START)).toBe("next: LibreWelcome at 08:02");
+    expect(notificationsAt(DAY_START, "en")).toEqual([]);
+    expect(nextNotice(DAY_START, "en")).toBe("next: LibreWelcome at 08:02");
   });
 
   it("stacks the latest four notifications, newest first", () => {
-    const stack = notificationsAt(13 * 60 + 30);
+    const stack = notificationsAt(13 * 60 + 30, "en");
 
     expect(stack.map((notification) => notification.clock)).toEqual(["13:05", "11:38", "11:14", "09:30"]);
     expect(stack.map((notification) => notification.bot.slug)).toEqual([
@@ -20,16 +20,21 @@ describe("the day on a busy server", () => {
   });
 
   it("fades the older notifications", () => {
-    expect(notificationsAt(DAY_END).map((notification) => notification.opacity)).toEqual([1, 0.8, 0.55, 0.3]);
+    expect(notificationsAt(DAY_END, "en").map((notification) => notification.opacity)).toEqual([1, 0.8, 0.55, 0.3]);
   });
 
   it("shows a notification from its own minute on", () => {
-    expect(notificationsAt(482)[0]?.clock).toBe("08:02");
-    expect(notificationsAt(481)).toEqual([]);
+    expect(notificationsAt(482, "en")[0]?.clock).toBe("08:02");
+    expect(notificationsAt(481, "en")).toEqual([]);
   });
 
   it("says when the day is over", () => {
-    expect(nextNotice(DAY_END)).toBe("that was the day. Playing on starts it again at 07:00.");
+    expect(nextNotice(DAY_END, "en")).toBe("that was the day. Playing on starts it again at 07:00.");
+  });
+
+  it("says the same in German", () => {
+    expect(nextNotice(DAY_START, "de")).toBe("als Nächstes: LibreWelcome um 08:02");
+    expect(notificationsAt(482, "de")[0]?.text).toMatch(/^ada ist über kais Einladung beigetreten/);
   });
 
   it("plays in steps and wraps around at the end of the day", () => {

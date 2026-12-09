@@ -1,18 +1,23 @@
 ---
+import type { Locale } from "@librebots/ui";
+import { ROADMAP_COPY } from "./copy";
+
 interface Props {
   discord: string;
   github: string;
   docs: string;
+  locale: Locale;
 }
 
-const { discord, github, docs } = Astro.props;
+const { discord, github, docs, locale } = Astro.props;
+const copy = ROADMAP_COPY[locale].suggest;
 const card = "flex items-start gap-[18px] rounded-panel border-2 border-ink bg-[#fffdf6] p-[clamp(18px,2.4vw,26px)]";
 const heading = "font-display text-[clamp(20px,2vw,26px)] leading-[1.1] font-extrabold";
 ---
 
 <section
   id="suggest"
-  aria-label="Suggest a feature and documentation"
+  aria-label={copy.label}
   class="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-[clamp(20px,2.6vw,32px)] pt-[clamp(56px,6vw,88px)] pb-[clamp(64px,7vw,104px)] phone:grid-cols-[minmax(0,1fr)]"
 >
   <div class:list={[card, "shadow-[8px_8px_0_#2c2c2a]"]}>
@@ -25,20 +30,17 @@ const heading = "font-display text-[clamp(20px,2vw,26px)] leading-[1.1] font-ext
       <path d="M13 14h6" stroke="#2c2c2a" stroke-width="2.4" stroke-linecap="round"></path>
     </svg>
     <div class="min-w-0">
-      <h2 class={heading}>Missing something?</h2>
-      <p class="mt-2.5 mb-3.5 text-base leading-normal">
-        Search the board first: it may be planned under a duller name. If not, join the Libre Bots Discord server and
-        post it in #suggestions.
-      </p>
+      <h2 class={heading}>{copy.missing}</h2>
+      <p class="mt-2.5 mb-3.5 text-base leading-normal">{copy.missingText}</p>
       <p class="flex flex-wrap items-center gap-x-[18px] gap-y-2.5 font-semibold">
         <a
           class="inline-block rounded-menu border-2 border-ink bg-community px-4 py-[9px] font-bold text-ink no-underline shadow-[4px_4px_0_#2c2c2a] transition-transform duration-[250ms] ease-[cubic-bezier(.3,1.7,.5,1)] hover:-translate-y-[3px]"
           href={discord}
         >
-          Join the Discord
+          {copy.join}
         </a>
         <a class="text-sm text-ink underline" href={github}>
-          Code instead? GitHub
+          {copy.code}
         </a>
       </p>
     </div>
@@ -50,10 +52,10 @@ const heading = "font-display text-[clamp(20px,2vw,26px)] leading-[1.1] font-ext
       <path d="M13.5 17h6M13.5 20.5h4" stroke="#f1efe8" stroke-width="2.2" stroke-linecap="round"></path>
     </svg>
     <div class="min-w-0">
-      <h2 class={heading}>Docs</h2>
-      <p class="mt-2.5 mb-3.5 text-base leading-normal">How the done parts work: setup, settings, commands.</p>
+      <h2 class={heading}>{copy.docs}</h2>
+      <p class="mt-2.5 mb-3.5 text-base leading-normal">{copy.docsText}</p>
       <a class="font-bold text-ink underline" href={docs}>
-        Open the docs
+        {copy.openDocs}
       </a>
     </div>
   </div>

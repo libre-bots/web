@@ -25,7 +25,7 @@ const view = (change: Partial<View> = {}): View => ({
   ...change,
 });
 
-const botAt = (slug: RoadmapBot) => BOARD_BOTS.findIndex((bot) => bot.slug === slug);
+const botAt = (slug: RoadmapBot) => BOARD_BOTS.en.findIndex((bot) => bot.slug === slug);
 
 const features = (bot: RoadmapBot, group: string, status: Status, count: number): Feature[] =>
   Array.from({ length: count }, (_, i) => ({
@@ -92,7 +92,7 @@ describe("the board data", () => {
   it("counts each bot's features by status", () => {
     const counts = countsByBot(small);
 
-    expect(counts).toHaveLength(BOARD_BOTS.length);
+    expect(counts).toHaveLength(BOARD_BOTS.en.length);
     expect(counts[botAt("starboard")]).toEqual({ done: 1, building: 0, planned: 1 });
     expect(counts[botAt("tickets")]).toEqual({ done: 0, building: 1, planned: 1 });
     expect(counts[botAt("every")]).toEqual({ done: 0, building: 0, planned: 0 });
@@ -102,10 +102,10 @@ describe("the board data", () => {
     const roadmap = parseRoadmap(starting);
     const board = compactBoard(roadmap);
 
-    expect(board.every(([bot]) => BOARD_BOTS[bot] !== undefined)).toBe(true);
+    expect(board.every(([bot]) => BOARD_BOTS.en[bot] !== undefined)).toBe(true);
     expect(board.reduce((sum, [, , rows]) => sum + rows.length, 0)).toBe(roadmap.features.length);
     expect(countsByBot(roadmap).reduce((sum, counts) => sum + total(counts), 0)).toBe(roadmap.features.length);
-    expect(showBoard(prepareBoard(board), view({ bot: ALL_BOTS })).foot).toBe(
+    expect(showBoard(prepareBoard(board), view({ bot: ALL_BOTS }), "en").foot).toBe(
       `${board.length} groups · ${roadmap.features.length} features`,
     );
   });
@@ -113,29 +113,29 @@ describe("the board data", () => {
 
 describe("the board", () => {
   it("opens the first group of the picked bot and pages ten groups at a time", () => {
-    const starboard = showBoard(prepared, view());
+    const starboard = showBoard(prepared, view(), "en");
     expect(starboard.groups.map((group) => group.open)).toEqual([true, ...Array(9).fill(false)]);
     expect(starboard.groups[0]?.rows).toHaveLength(8);
     expect(starboard.more).toBe("Show 3 more groups · 3 left");
     expect(starboard.foot).toBe("13 groups · 20 features");
 
-    const second = showBoard(prepared, view({ more: 1 }));
+    const second = showBoard(prepared, view({ more: 1 }), "en");
     expect(second.groups).toHaveLength(13);
     expect(second.more).toBeNull();
 
-    const tools = showBoard(prepared, view({ bot: botAt("tools") }));
+    const tools = showBoard(prepared, view({ bot: botAt("tools") }), "en");
     expect(tools.groups[0]).toMatchObject({ open: true, bot: botAt("tools") });
-    expect(showBoard(prepared, view({ bot: ALL_BOTS })).foot).toBe("19 groups · 66 features");
+    expect(showBoard(prepared, view({ bot: ALL_BOTS }), "en").foot).toBe("19 groups · 66 features");
   });
 
   it("opens and closes groups as the view says", () => {
-    const shown = showBoard(prepared, view({ open: { 1: true } }));
+    const shown = showBoard(prepared, view({ open: { 1: true } }), "en");
 
     expect(shown.groups.map((group) => group.open).slice(0, 3)).toEqual([false, true, false]);
   });
 
   it("filters by status and counts the matches per bot", () => {
-    const building = showBoard(prepared, view({ bot: ALL_BOTS, status: "building" }));
+    const building = showBoard(prepared, view({ bot: ALL_BOTS, status: "building" }), "en");
 
     expect(building.hits).toBe(3);
     expect(building.hitsByBot[botAt("starboard")]).toBe(3);
@@ -145,7 +145,7 @@ describe("the board", () => {
   });
 
   it("searches names, descriptions and groups across every bot", () => {
-    const captcha = showBoard(prepared, view({ bot: ALL_BOTS, query: "  CAPTCHA " }));
+    const captcha = showBoard(prepared, view({ bot: ALL_BOTS, query: "  CAPTCHA " }), "en");
 
     expect(captcha.hits).toBe(3);
     expect(captcha.hitsByBot[botAt("welcome")]).toBe(3);
@@ -159,11 +159,11 @@ describe("the board", () => {
   });
 
   it("pages forty matching features at a time and skips closed groups", () => {
-    const planned = showBoard(prepared, view({ bot: ALL_BOTS, status: "planned" }));
+    const planned = showBoard(prepared, view({ bot: ALL_BOTS, status: "planned" }), "en");
     expect(planned.groups.flatMap((group) => group.rows)).toHaveLength(40);
     expect(planned.more).toBe("Show 20 more features · 20 left");
 
-    const firstShut = showBoard(prepared, view({ bot: ALL_BOTS, status: "planned", shut: { 0: true } }));
+    const firstShut = showBoard(prepared, view({ bot: ALL_BOTS, status: "planned", shut: { 0: true } }), "en");
     expect(firstShut.groups[0]).toMatchObject({ open: false, rows: [] });
     expect(firstShut.groups.flatMap((group) => group.rows)).toHaveLength(40);
     expect(firstShut.more).toBe("Show 17 more features · 17 left");
@@ -171,7 +171,7 @@ describe("the board", () => {
 
   it("keeps closed groups out of the row limit and the count behind More", () => {
     const shut = Object.fromEntries(["Forms", "Door", "Captcha", "Utilities"].map((name) => [keyOf(name), true]));
-    const shown = showBoard(prepared, view({ bot: ALL_BOTS, status: "planned", shut }));
+    const shown = showBoard(prepared, view({ bot: ALL_BOTS, status: "planned", shut }), "en");
 
     expect(shown.groups.flatMap((group) => group.rows)).toHaveLength(40);
     expect(shown.groups.filter((group) => !group.open).map((group) => group.name)).toEqual([
@@ -182,33 +182,38 @@ describe("the board", () => {
     ]);
     expect(shown.more).toBe("Show 5 more features · 5 left");
 
-    const behindOpen = showBoard(prepared, view({ bot: ALL_BOTS, status: "planned", shut: { [keyOf("Door")]: true } }));
+    const behindOpen = showBoard(
+      prepared,
+      view({ bot: ALL_BOTS, status: "planned", shut: { [keyOf("Door")]: true } }),
+      "en",
+    );
     expect(behindOpen.groups.map((group) => group.name)).not.toContain("Door");
     expect(behindOpen.more).toBe("Show 18 more features · 18 left");
     const next = showBoard(
       prepared,
       view({ bot: ALL_BOTS, status: "planned", shut: { [keyOf("Door")]: true }, more: 1 }),
+      "en",
     );
     expect(next.groups.find((group) => group.name === "Door")).toMatchObject({ open: false, rows: [] });
     expect(next.more).toBeNull();
   });
 
   it("says why nothing matches and whether another bot has it", () => {
-    expect(showBoard(prepared, view({ query: "captcha" })).empty).toEqual({
+    expect(showBoard(prepared, view({ query: "captcha" }), "en").empty).toEqual({
       text: "Not this bot’s job. The badges above show whose it is.",
       elsewhere: true,
     });
-    expect(showBoard(prepared, view({ bot: ALL_BOTS, query: "zzz" })).empty).toEqual({
+    expect(showBoard(prepared, view({ bot: ALL_BOTS, query: "zzz" }), "en").empty).toEqual({
       text: "Nothing on the list matches “zzz”. Not yet, anyway.",
       elsewhere: false,
     });
-    expect(showBoard(prepared, view({ bot: botAt("tickets"), status: "done" })).empty?.text).toBe(
+    expect(showBoard(prepared, view({ bot: botAt("tickets"), status: "done" }), "en").empty?.text).toBe(
       "Not this bot’s job. The badges above show whose it is.",
     );
-    expect(showBoard(prepared, view({ bot: botAt("tickets"), status: "building" })).empty?.text).toBe(
+    expect(showBoard(prepared, view({ bot: botAt("tickets"), status: "building" }), "en").empty?.text).toBe(
       "Not this bot’s job. The badges above show whose it is.",
     );
-    expect(showBoard(prepared, view({ status: "done" })).empty).toBeNull();
+    expect(showBoard(prepared, view({ status: "done" }), "en").empty).toBeNull();
   });
 
   it("marks the first match in a text", () => {
@@ -218,18 +223,35 @@ describe("the board", () => {
   });
 });
 
+describe("the German board", () => {
+  it("counts and pages in German", () => {
+    expect(showBoard(prepared, view(), "de").more).toBe("3 weitere Gruppen zeigen · noch 3");
+    expect(showBoard(prepared, view(), "de").foot).toBe("13 Gruppen · 20 Funktionen");
+    expect(showBoard(prepared, view({ bot: ALL_BOTS, query: "captcha" }), "de").foot).toBe("3 Treffer für „captcha“");
+    expect(showBoard(prepared, view({ query: "captcha" }), "de").empty?.text).toBe(
+      "Nicht die Aufgabe dieses Bots. Die Zahlen oben zeigen, welcher sie übernimmt.",
+    );
+    expect(updateLines(countsByBot(small), "de")[0]).toBe("LibreStarboard: 0 in Arbeit, 1 fertig.");
+  });
+});
+
 describe("the update lines", () => {
   it("names the bots that moved and the rest only while some are all planned", () => {
-    expect(updateLines(countsByBot(small))).toEqual([
+    expect(updateLines(countsByBot(small), "en")).toEqual([
       "LibreStarboard: 0 features building, 1 done.",
       "LibreTickets: 1 feature building, 0 done.",
       "Everything else: planned. Planned is a status, not a mood.",
       "Still no dates. Checking harder will not help.",
     ]);
-    expect(updateLines(countsByBot({ features: [] }))[0]).toBe("Everything: planned. Planned is a status, not a mood.");
+    expect(updateLines(countsByBot({ features: [] }), "en")[0]).toBe(
+      "Everything: planned. Planned is a status, not a mood.",
+    );
 
-    const allMoving = updateLines(BOARD_BOTS.map(() => ({ planned: 0, building: 0, done: 1 })));
-    expect(allMoving).toHaveLength(BOARD_BOTS.filter((bot) => bot.page).length + 1);
+    const allMoving = updateLines(
+      BOARD_BOTS.en.map(() => ({ planned: 0, building: 0, done: 1 })),
+      "en",
+    );
+    expect(allMoving).toHaveLength(BOARD_BOTS.en.filter((bot) => bot.page).length + 1);
     expect(allMoving.at(-2)).toBe("LibreTools: 0 features building, 1 done.");
     expect(allMoving.at(-1)).toBe("Still no dates. Checking harder will not help.");
   });

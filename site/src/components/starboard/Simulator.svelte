@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Mascot, ORG, findBot } from "@librebots/ui";
+  import { Mascot, ORG, findBot, type Locale } from "@librebots/ui";
   import { removalCount, type Emoji } from "../../lib/starboard-counting";
   import {
     AVATARS,
@@ -14,15 +14,18 @@
     toggleEmoji,
     type SimulatorMessage,
   } from "./simulator";
+  import { STARBOARD_COPY } from "./content";
   import { simulator } from "./simulator-state.svelte";
+
+  let { locale }: { locale: Locale } = $props();
 
   const starboard = findBot("starboard");
   const AMBER = starboard.colour;
-  const EMOJI_LABELS: Record<Emoji, string> = {
-    star: "Star counts",
-    gg: "The server's own gg emoji counts",
-    minus: "Minus counts against",
-  };
+  const copy = $derived(STARBOARD_COPY[locale].simulator);
+
+  function nameOf(who: string) {
+    return who === VISITOR ? copy.you : who;
+  }
 
   let root = $state<HTMLElement>();
   const crowding = $derived(simulator.crowdStep !== null);
@@ -89,14 +92,14 @@
     ]}
     style:background={AVATARS[who]}
   >
-    {who.charAt(0).toUpperCase()}
+    {nameOf(who).charAt(0).toUpperCase()}
   </span>
 {/snippet}
 
 {#snippet text(message: SimulatorMessage)}
   {#if message.mention}
     <span class="mr-1 rounded-sm bg-[#85b7eb2e] px-[3px] font-semibold text-[#b9d3f1]">{message.mention}</span>
-  {/if}{message.text}
+  {/if}{copy.messages[message.id]}
 {/snippet}
 
 {#snippet gif(wide: boolean)}
@@ -161,12 +164,12 @@
     class="flex h-[38px] items-center bg-ink px-3 font-mono text-xs font-semibold text-paper"
     style:background-image="repeating-linear-gradient(180deg,#f1efe824 0 2px,transparent 2px 5px)"
   >
-    <span class="flex-1 text-center"><span class="rounded-control bg-ink px-3 py-[3px]">your-server</span></span>
+    <span class="flex-1 text-center"><span class="rounded-control bg-ink px-3 py-[3px]">{copy.server}</span></span>
   </div>
   <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] phone:grid-cols-[minmax(0,1fr)]">
     <div class="min-w-0 border-r-[1.5px] border-line phone:border-r-0 phone:border-b-[1.5px]">
       <div class="border-b-[1.5px] border-line px-3 py-[9px] font-mono text-[12.5px] font-semibold text-paper">
-        # general
+        # {copy.general}
       </div>
       <div class="h-[430px] overflow-y-auto py-1 phone:h-[340px]">
         {#each MESSAGES as message (message.id)}
@@ -174,7 +177,7 @@
           <div class="flex gap-2.5 px-3 py-2">
             {@render avatar(message.who, "small")}
             <div class="min-w-0 flex-1">
-              {#if message.reply}
+              {#if message.replyTo}
                 <div
                   class="mb-[2px] -ml-[2px] flex items-center gap-1.5 overflow-hidden text-[12.5px] whitespace-nowrap text-fog"
                 >
@@ -182,12 +185,12 @@
                     aria-hidden="true"
                     class="mt-1.5 box-content h-[7px] w-4 flex-none rounded-tl-[6px] border-t-2 border-l-2 border-stone"
                   ></span>
-                  <b class="text-sand">{message.reply.who}</b>
-                  <span class="overflow-hidden text-ellipsis">{message.reply.text}</span>
+                  <b class="text-sand">{message.replyTo}</b>
+                  <span class="overflow-hidden text-ellipsis">{copy.replyQuote}</span>
                 </div>
               {/if}
               <div class="flex items-baseline gap-[7px]">
-                <b class="text-sm text-paper">{message.who}</b>
+                <b class="text-sm text-paper">{nameOf(message.who)}</b>
                 <span class="font-mono text-[11px] text-fog">{message.time}</span>
               </div>
               <p class="mt-[2px] text-sm leading-[1.42] text-sand">{@render text(message)}</p>
@@ -199,7 +202,7 @@
                   <button
                     type="button"
                     aria-pressed={mine}
-                    aria-label="{emoji} reaction, {people}"
+                    aria-label={copy.reaction(copy.emojis[emoji], people)}
                     class="flex cursor-pointer items-center gap-[5px] rounded-lg border-[1.5px] px-[9px] py-px font-mono text-xs font-semibold text-paper hover:border-sand!"
                     style:border-style={mine || people ? "solid" : "dashed"}
                     style:border-color={mine ? AMBER : "#5f5e5a"}
@@ -224,14 +227,14 @@
         <span># starboard</span>
         <span class="flex-1"></span>
         <span class="text-[11px] font-normal text-fog">
-          {simulator.posts.length === 1 ? "1 post" : `${simulator.posts.length} posts`}
+          {copy.posts(simulator.posts.length)}
         </span>
       </div>
       <div aria-live="polite" class="flex h-[430px] flex-col-reverse overflow-y-auto phone:h-[340px]">
         <div class="py-1">
           {#if !simulator.posts.length}
             <p class="mx-5 mt-14 text-center font-mono text-[13px] leading-[1.6] text-fog">
-              Nothing here yet. Get a message to {simulator.counting.required}.
+              {copy.empty(simulator.counting.required)}
             </p>
           {/if}
           {#each simulator.posts as message (message.id)}
@@ -253,19 +256,19 @@
                   <span
                     class="rounded-sm bg-[#85b7eb2e] px-1.5 font-sans text-[13px] font-semibold whitespace-nowrap text-[#b9d3f1]"
                   >
-                    # general › message
+                    {copy.jumpLink}
                   </span>
                 </div>
                 <div
                   class="mt-1.5 grid grid-cols-[minmax(0,1fr)_40px] gap-x-3 gap-y-1 rounded-lg border-l-4 border-starboard bg-ink px-3 py-2.5"
                 >
                   <div class="min-w-0">
-                    <b class="text-sm text-paper">{message.who}</b>
-                    {#if message.reply}
+                    <b class="text-sm text-paper">{nameOf(message.who)}</b>
+                    {#if message.replyTo}
                       <div
                         class="mt-[3px] overflow-hidden border-l-[3px] border-stone pl-2 text-xs leading-[1.4] text-ellipsis whitespace-nowrap text-fog"
                       >
-                        Replying to <b class="text-sand">{message.reply.who}</b>: {message.reply.text}
+                        {copy.replyingTo} <b class="text-sand">{message.replyTo}</b>: {copy.replyQuote}
                       </div>
                     {/if}
                     <p class="mt-1 text-sm leading-[1.42] text-sand">{@render text(message)}</p>
@@ -284,31 +287,31 @@
     class="flex flex-wrap items-center gap-x-[22px] gap-y-2.5 border-t-[1.5px] border-line bg-soot px-3.5 py-2.5 font-sans text-[13px] font-semibold text-paper"
   >
     <span class="flex items-center gap-2">
-      On the board at
+      {copy.onBoardAt}
       {@render stepper(
         simulator.counting.required,
-        ["Fewer reactions needed", "More reactions needed"],
+        copy.required,
         () => simulator.change(lowerRequired),
         () => simulator.change(raiseRequired),
       )}
     </span>
     <span class="flex items-center gap-2">
-      off again at
+      {copy.offAt}
       {@render stepper(
         removalCount(simulator.counting),
-        ["Remove posts at a lower count", "Remove posts at a higher count"],
+        copy.removal,
         () => simulator.change(lowerRemoval),
         () => simulator.change(raiseRemoval),
       )}
     </span>
     <span class="flex items-center gap-1.5">
-      counts
+      {copy.counts}
       {#each EMOJIS as emoji (emoji)}
         {@const on = simulator.counting[emoji]}
         <button
           type="button"
           aria-pressed={on}
-          aria-label={EMOJI_LABELS[emoji]}
+          aria-label={copy.toggles[emoji]}
           class="flex cursor-pointer items-center rounded-lg border-[1.5px] px-2 py-[3px]"
           style:border-color={on ? AMBER : "#5f5e5a"}
           style:background={on ? "#4a3a1e" : "#1b1b1a"}
@@ -320,7 +323,7 @@
     </span>
     <span class="flex-1"></span>
     <span class="font-mono text-[11.5px] font-normal text-fog">
-      the board follows on a message's next reaction · bots and your own stars don't count
+      {copy.foot}
     </span>
   </div>
 </div>

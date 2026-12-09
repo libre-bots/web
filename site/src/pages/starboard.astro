@@ -1,32 +1,38 @@
 ---
-import { BOTS, Footer, findBot, inviteUrl } from "@librebots/ui";
+import { BOTS_BY_LOCALE, Footer, findBot, inviteUrl } from "@librebots/ui";
+import { STARBOARD_COPY } from "../components/starboard/content";
 import DetailsSection from "../components/starboard/DetailsSection.astro";
 import DocsSection from "../components/starboard/DocsSection.astro";
 import FeaturesSection from "../components/starboard/FeaturesSection.astro";
 import GetSection from "../components/starboard/GetSection.astro";
 import HeroDesk from "../components/starboard/HeroDesk.svelte";
 import TrySection from "../components/starboard/TrySection.astro";
-import { SERVER_COUNT_PLACEHOLDER, botRepository, footerLinks, sitePaths } from "../config";
+import { SERVER_COUNT_PLACEHOLDER, botRepository, footerLinks, siteLocale, sitePaths } from "../config";
 import Page from "../layouts/Page.astro";
 
-const starboard = findBot("starboard");
-const paths = sitePaths(Astro.currentLocale);
+const locale = siteLocale(Astro.currentLocale);
+const starboard = findBot("starboard", locale);
+const paths = sitePaths(locale);
 const links = {
   addToDiscord: inviteUrl(starboard),
   docs: paths.botDocs.starboard ?? paths.docs,
   github: botRepository(starboard.slug),
 };
-const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug], current: bot.slug === starboard.slug }));
+const footerBots = BOTS_BY_LOCALE[locale].map((bot) => ({
+  bot,
+  href: paths.bots[bot.slug],
+  current: bot.slug === starboard.slug,
+}));
 ---
 
-<Page title={`Libre Bots · ${starboard.name}`} lang="en" description={starboard.tagline}>
-  <HeroDesk client:load {paths} servers={SERVER_COUNT_PLACEHOLDER} {links} />
+<Page title={`Libre Bots · ${starboard.name}`} lang={locale} description={starboard.tagline}>
+  <HeroDesk client:load {paths} servers={SERVER_COUNT_PLACEHOLDER} {links} {locale} />
   <main class="bg-paper bg-[radial-gradient(#dad7cc_1.2px,transparent_1.6px)] bg-size-[22px_22px] px-[clamp(14px,3vw,32px)] text-ink">
-    <TrySection />
-    <FeaturesSection roadmap={paths.roadmap} />
-    <DocsSection docs={links.docs} />
-    <DetailsSection />
-    <GetSection addToDiscord={links.addToDiscord} selfHosting={paths.selfHosting} github={links.github} />
+    <TrySection {locale} />
+    <FeaturesSection roadmap={paths.roadmap} {locale} />
+    <DocsSection docs={links.docs} {locale} />
+    <DetailsSection {locale} />
+    <GetSection addToDiscord={links.addToDiscord} selfHosting={paths.selfHosting} github={links.github} {locale} />
   </main>
-  <Footer headline="Stars are free here. So is everything else." links={footerLinks(paths)} bots={footerBots} />
+  <Footer headline={STARBOARD_COPY[locale].footer} links={footerLinks(paths, locale)} bots={footerBots} {locale} />
 </Page>

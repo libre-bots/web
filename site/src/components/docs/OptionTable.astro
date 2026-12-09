@@ -1,23 +1,30 @@
 ---
+import type { Locale } from "@librebots/ui";
+import { siteLocale } from "../../config";
 import type { BotDocs } from "../../lib/docs/bot-docs";
+import { DOCS_COPY } from "../../lib/docs/copy";
 import DocsText from "./DocsText.astro";
 
 interface Props {
-  docs: BotDocs;
+  docs: Record<Locale, BotDocs>;
+  /** The command as a Discord client in the page's language shows it, such as `/einstellungen board`. */
   command: string;
 }
 
-const { docs, command } = Astro.props;
+const { command } = Astro.props;
+const language = siteLocale(Astro.locals.starlightRoute.locale);
+const docs = Astro.props.docs[language];
+const copy = DOCS_COPY[language].optionTable;
 const found = docs.commands.find(({ name }) => name === command);
-if (found === undefined) throw new Error(`${docs.bot} has no command ${command}`);
+if (found === undefined) throw new Error(`${docs.bot} has no command ${command} in ${language}`);
 ---
 
 <table>
   <thead>
     <tr>
-      <th>Option</th>
-      <th>Takes</th>
-      <th>What it sets</th>
+      <th>{copy.option}</th>
+      <th>{copy.takes}</th>
+      <th>{copy.sets}</th>
     </tr>
   </thead>
   <tbody>

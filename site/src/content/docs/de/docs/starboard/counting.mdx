@@ -1,0 +1,38 @@
+---
+title: Zählen
+description: Wie LibreStarboard Reaktionen zählt und wann eine Nachricht aufs Board kommt oder es wieder verlässt.
+---
+
+import OptionTable from "../../../../../components/docs/OptionTable.astro";
+import SettingTable from "../../../../../components/docs/SettingTable.astro";
+import { STARBOARD_DOCS } from "../../../../../lib/docs/starboard";
+
+<p class="lead">Wie viele Reaktionen eine Nachricht aufs Board bringen und welche zählen.</p>
+
+## So funktioniert es
+
+- Die Zahl ist [Plus-Reaktionen minus Minus-Reaktionen](/de/docs/starboard/emojis/); jede Person zählt einmal pro Emoji.
+- Reaktionen auf den Post zählen mit, als stünden sie unter der Nachricht.
+- Reaktionen von Bots zählen nie. Die eigenen Reaktionen des Autors zählen nur, wenn **Eigene Reaktionen zählen** an
+  ist.
+- Erreicht die Zahl **Nötige Reaktionen**, postet der Bot die Nachricht. Die Zahl im Post folgt den Reaktionen, und der
+  Post verlässt das Board, wenn sie auf **Post entfernt bei** fällt.
+- Ist **Bot-Nachrichten zulassen** aus, kommen Nachrichten von Bots nie aufs Board.
+
+Der Bot zählt etwa eine Sekunde nach der ersten neuen Reaktion. So wird ein Schwall von Reaktionen nur einmal gezählt.
+
+## Ändern
+
+```text title="Discord · Nachrichtenfeld"
+/einstellungen zählen anzahl: 5 entfernen-ab: 2
+```
+
+<OptionTable docs={STARBOARD_DOCS} command="/einstellungen zählen" />
+
+Ohne Optionen öffnet `/einstellungen zählen` die Seite **Zählen** im Panel. **Zahlen ändern** öffnet ein Formular für
+beide Zahlen; lässt du **Post entfernt bei** leer, gilt eins unter den nötigen Reaktionen. Mit den Schaltern stellst du
+eigene Reaktionen und Bot-Nachrichten ein.
+
+**Post entfernt bei** muss unter **Nötige Reaktionen** liegen, sonst lehnt der Bot die Zahlen ab.
+
+<SettingTable docs={STARBOARD_DOCS} page="counting" />

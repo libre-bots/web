@@ -1,0 +1,20 @@
+---
+title: Aktualisieren
+description: Bring den Hub und die Bots auf ein neues Release.
+---
+
+<p class="lead">Bring den Hub und die Bots auf ein neues Release.</p>
+
+Jedes Release erscheint als Image: `ghcr.io/libre-bots/hub` für den Hub, `ghcr.io/libre-bots/starboard` für
+LibreStarboard.
+
+## Vor dem Update
+
+Sichere die Datenbank. Ein neuerer Hub kann das Datenbankschema ändern, und ein älterer Hub startet nicht mit einer
+Datenbank, die eine ihm unbekannte Migration hat. Willst du zur älteren Version zurück, stell die Datenbank so wieder
+her, wie sie vor dem Update war.
+
+## Die Bots
+
+Führ den Setup-Schritt des Bots, `python -m starboard.setup`, bei jedem Update einmal aus, bevor der neue Bot startet.
+Er registriert die Slash-Befehle und lädt die Emojis des Bots hoch; die liest der Bot beim Start.

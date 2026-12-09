@@ -1,5 +1,5 @@
 import { BOTS, type BotSlug } from "@librebots/ui/bots";
-import { BOT_CONTENT, SCENES, TERMINAL, WALLPAPERS, channelBot, type Channel } from "./content";
+import { BOT_CHANNEL, SCENES, TERMINAL, WALLPAPERS, channelBot, type Channel } from "./content";
 import {
   MESSAGES,
   VISITOR,
@@ -84,7 +84,7 @@ export class Desktop {
   /** Starts the clocks of the desktop; returns a function that stops all of them. */
   start(): () => void {
     this.still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (this.still) this.terminalLines = TERMINAL.length;
+    if (this.still) this.terminalLines = TERMINAL.en.length;
     const intervals = [
       setInterval(() => this.#printTerminalLine(), 380),
       setInterval(() => (this.statusTick += 1), 3600),
@@ -114,7 +114,7 @@ export class Desktop {
     this.windows = startingWindows(this.booting);
     this.bootRun += 1;
     this.z = 6;
-    this.terminalLines = this.still ? TERMINAL.length : 0;
+    this.terminalLines = this.still ? TERMINAL.en.length : 0;
     this.menu = null;
     this.board = freshBoard();
     this.ownReactionNote = false;
@@ -141,7 +141,7 @@ export class Desktop {
 
   openTerminal(event?: Event) {
     this.open("term", event);
-    this.terminalLines = this.still ? TERMINAL.length : 0;
+    this.terminalLines = this.still ? TERMINAL.en.length : 0;
   }
 
   openBot(slug: BotSlug, event?: Event) {
@@ -154,7 +154,7 @@ export class Desktop {
     const current = this.windows[slug] ?? closedWindow(slug);
     const chat = this.windows.chat ?? closedWindow("chat");
     this.z += 2;
-    this.pickChannel(BOT_CONTENT[slug].channel);
+    this.pickChannel(BOT_CHANNEL[slug]);
     this.menu = null;
     this.windows.chat = { ...chat, open: true, minimised: false, closing: false, z: this.z - 1, delay: 0 };
     this.windows[slug] = {
@@ -276,14 +276,14 @@ export class Desktop {
   }
 
   #printTerminalLine() {
-    if (this.booting || this.terminalLines >= TERMINAL.length) return;
+    if (this.booting || this.terminalLines >= TERMINAL.en.length) return;
     this.terminalLines += 1;
   }
 
   #playScene() {
     const bot = channelBot(this.channel);
     if (this.booting || this.still || bot === "starboard") return;
-    this.sceneStep = this.sceneStep >= SCENES[bot].length + 3 ? 1 : this.sceneStep + 1;
+    this.sceneStep = this.sceneStep >= SCENES.en[bot].length + 3 ? 1 : this.sceneStep + 1;
   }
 
   #originOf(win: WindowState, event?: Event): string {

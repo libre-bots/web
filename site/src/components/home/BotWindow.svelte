@@ -1,13 +1,16 @@
 <script lang="ts">
-  import { BOTS, Mascot, blinkDelay, findBot, type BotSlug } from "@librebots/ui";
+  import { BOTS, BOT_STATES, Mascot, blinkDelay, findBot, type BotSlug, type Locale } from "@librebots/ui";
   import type { Paths } from "../../config";
-  import { BOT_CONTENT } from "./content";
+  import { BOT_CHANNEL, BOT_CONTENT, CHANNEL_NAMES } from "./content";
+  import { HOME_COPY } from "./copy";
   import { desktop } from "./desktop-state.svelte";
 
-  let { slug, paths }: { slug: BotSlug; paths: Paths } = $props();
+  let { slug, paths, locale }: { slug: BotSlug; paths: Paths; locale: Locale } = $props();
 
-  const bot = $derived(findBot(slug));
-  const content = $derived(BOT_CONTENT[slug]);
+  const bot = $derived(findBot(slug, locale));
+  const content = $derived(BOT_CONTENT[locale][slug]);
+  const channel = $derived(BOT_CHANNEL[slug]);
+  const copy = $derived(HOME_COPY[locale].bot);
 </script>
 
 <div class="flex items-center gap-3.5 px-[18px] pt-4 pb-2.5">
@@ -16,7 +19,7 @@
     colour={bot.colour}
     width={68}
     blink
-    blinkDelay={blinkDelay(BOTS.indexOf(bot))}
+    blinkDelay={blinkDelay(BOTS.findIndex((other) => other.slug === slug))}
     class="flex-none"
   />
   <div class="min-w-0">
@@ -37,7 +40,7 @@
 </ul>
 <div class="px-[18px] pt-3">
   <div class="mb-[5px] flex justify-between font-mono text-[11px] text-stone">
-    <span>state</span><b class="text-ink">{bot.state}</b>
+    <span>{copy.state}</span><b class="text-ink">{BOT_STATES[locale][bot.state]}</b>
   </div>
   <div class="box-content h-2.5 overflow-hidden rounded-full border-2 border-ink">
     {#if bot.state === "in development"}
@@ -53,9 +56,9 @@
   <button
     type="button"
     class="cursor-pointer rounded-full border-2 border-ink bg-ink px-3 py-[5px] text-paper"
-    onclick={() => desktop.showChannel(content.channel)}
+    onclick={() => desktop.showChannel(channel)}
   >
-    Watch it in #{content.channel}
+    {copy.watch(CHANNEL_NAMES[locale][channel])}
   </button>
-  <a class="text-ink underline" href={paths.bots[slug]}>Open page</a>
+  <a class="text-ink underline" href={paths.bots[slug]}>{copy.page}</a>
 </p>

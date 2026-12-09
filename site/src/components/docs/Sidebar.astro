@@ -1,17 +1,21 @@
 ---
 import Default from "@astrojs/starlight/components/Sidebar.astro";
 import { TopicTabs } from "@librebots/ui";
+import { siteLocale } from "../../config";
+import { DOCS_COPY } from "../../lib/docs/copy";
 import { docsTabs } from "../../lib/docs/topics";
 
 const { locale } = Astro.locals.starlightRoute;
+const language = siteLocale(locale);
 ---
 
 <div class="topics">
   <TopicTabs
     client:media="(max-width: 49.99rem)"
-    label="Docs topics"
+    label={DOCS_COPY[language].topics.label}
     place="menu"
     tabs={docsTabs(Astro.url.pathname, locale)}
+    locale={language}
   />
 </div>
 <Default>

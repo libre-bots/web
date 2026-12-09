@@ -1,0 +1,74 @@
+---
+title: Überblick
+description: Was LibreStarboard macht und wie du es in fünf Minuten einrichtest.
+---
+
+import { Aside, TabItem, Tabs } from "@astrojs/starlight/components";
+import WishList from "../../../../../components/docs/WishList.astro";
+import { STARBOARD_DOCS } from "../../../../../lib/docs/starboard";
+
+<p class="lead">
+  LibreStarboard stellt die Nachrichten, die deinen Mitgliedern am besten gefallen, auf ein eigenes Board. Sobald genug
+  Leute mit einem Stern reagieren, postet der Bot die Nachricht in den Board-Kanal und hält ihre Zahl aktuell.
+</p>
+
+## In fünf Minuten eingerichtet {#set-it-up-in-five-minutes}
+
+<Aside title="Noch nicht offen">
+  Das gehostete LibreStarboard ist noch nicht offen. Du kannst es aber [selbst hosten](/de/docs/self-hosting/).
+</Aside>
+
+### Bot hinzufügen {#add-the-bot}
+
+[Lade ihn](/de/docs/getting-started/#add-it) mit diesen Berechtigungen auf deinen Server ein:
+
+| Wo                             | Der Bot braucht                                                                                          |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| Board-Kanal                    | Kanäle ansehen, Nachrichten senden, Nachrichtenverlauf anzeigen, Reaktionen hinzufügen, Dateien anhängen |
+| Kanäle, in denen reagiert wird | Kanäle ansehen, Nachrichtenverlauf anzeigen                                                              |
+
+### Board einrichten
+
+Mitglieder mit **Server verwalten** wählen mit `/einstellungen` den Board-Kanal, das Zählen und die Emojis, per Befehl
+oder im Einstellungs-Panel.
+
+<Tabs>
+<TabItem label="Befehle">
+
+```text title="Discord · Nachrichtenfeld"
+/einstellungen board kanal: #starboard aktiv: True
+/einstellungen zählen anzahl: 3
+/einstellungen emojis plus: ⭐
+```
+
+</TabItem>
+<TabItem label="Einstellungs-Panel">
+
+Führ `/einstellungen übersicht` aus, dann:
+
+1. **Board**: Wähl den Kanal im Menü und schalte das Board an.
+2. **Zählen**: **Zahlen ändern** legt fest, wie viele Reaktionen eine Nachricht braucht.
+3. **Emojis**: **Emojis ändern** legt fest, welche Reaktionen zählen.
+
+</TabItem>
+</Tabs>
+
+Bevor das Board angeht, prüft der Bot seine Berechtigungen im Kanal und nennt alle, die fehlen.
+
+### Ausprobieren
+
+Reagiere mit ⭐ auf eine Nachricht, bis sie die eingestellte Zahl erreicht. Der Bot postet sie aufs Board: eine Zeile mit
+dem Emoji und der Zahl, darunter eine Kopie der Nachricht.
+
+## Das Einstellungs-Panel
+
+`/einstellungen übersicht` öffnet das Einstellungs-Panel: einen Überblick über alle Bereiche und eine Seite pro Bereich
+mit Menüs und Buttons. Nur du siehst es, und Änderungen gelten sofort. `/einstellungen board`, `zählen` und `emojis`
+mit Optionen ändern zuerst diese Werte und öffnen dann das Panel auf ihrer Seite.
+
+## Ich möchte …
+
+<WishList docs={STARBOARD_DOCS} />
+
+Alle Befehle und Einstellungen mit ihren Standardwerten findest du unter [Befehle](/de/docs/starboard/commands/) und
+[Einstellungen](/de/docs/starboard/settings/). Was als Nächstes für den Bot kommt, steht auf der [Roadmap](/de/roadmap).

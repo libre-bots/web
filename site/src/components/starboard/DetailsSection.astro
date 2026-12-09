@@ -1,5 +1,13 @@
 ---
-import { QUESTIONS } from "./content";
+import type { Locale } from "@librebots/ui";
+import { STARBOARD_COPY } from "./content";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = STARBOARD_COPY[locale].details;
 
 const label = "mb-2 font-mono text-xs font-semibold tracking-[.1em] uppercase";
 const code = "font-mono text-sm font-semibold";
@@ -7,27 +15,30 @@ const code = "font-mono text-sm font-semibold";
 
 <section
   id="details"
-  aria-label="Commands, privacy and questions"
+  aria-label={copy.label}
   class="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-[clamp(24px,3vw,48px)] pt-[clamp(64px,7vw,104px)] phone:grid-cols-[minmax(0,1fr)]"
 >
   <div class="grid gap-[22px]">
     <div>
-      <h3 class={label}>Commands</h3>
+      <h3 class={label}>{copy.commands}</h3>
       <p class="text-[15.5px] leading-[1.55]">
-        <code class={code}>/settings</code> opens one panel for the board, counting, emojis, language and reset.{" "}
-        <code class={code}>/info</code> and <code class={code}>/privacy</code> do what they say.
+        <code class={code}>{copy.settings}</code>
+        {copy.settingsText} <code class={code}>{copy.info}</code>
+        {copy.and}
+        <code class={code}>{copy.privacyCommand}</code>
+        {copy.infoText}
       </p>
     </div>
     <div>
-      <h3 class={label}>Privacy</h3>
+      <h3 class={label}>{copy.privacy}</h3>
       <p class="text-[15.5px] leading-[1.55]">
-        Per board entry it keeps the message, channel and author ids and the counts. Never the message text.{" "}
-        <code class={code}>/privacy</code> shows yours and deletes it.
+        {copy.privacyText} <code class={code}>{copy.privacyCommand}</code>
+        {copy.privacyEnd}
       </p>
     </div>
   </div>
   <dl class="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-3">
-    {QUESTIONS.map(({ question, answer }) => (
+    {copy.questions.map(({ question, answer }) => (
       <div class="rounded-window border-2 border-ink bg-paper px-4 py-3.5">
         <dt class="text-[15.5px] font-bold">{question}</dt>
         <dd class="mt-1.5 text-[14.5px] leading-normal text-line">{answer}</dd>

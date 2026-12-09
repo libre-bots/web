@@ -1,15 +1,19 @@
 ---
+import type { Locale } from "@librebots/ui";
 import type { Paths } from "../../config";
 import Board from "./Board.svelte";
 import type { BoardGroup } from "./board";
+import { ROADMAP_COPY } from "./copy";
 
 interface Props {
   board: BoardGroup[];
   total: number;
   paths: Paths;
+  locale: Locale;
 }
 
-const { board, total, paths } = Astro.props;
+const { board, total, paths, locale } = Astro.props;
+const copy = ROADMAP_COPY[locale].section;
 ---
 
 <section id="board" aria-labelledby="board-heading" class="mx-auto max-w-[1240px] pt-[clamp(56px,6vw,88px)]">
@@ -20,12 +24,10 @@ const { board, total, paths } = Astro.props;
         id="board-heading"
         class="mt-2 font-display text-[clamp(32px,4vw,56px)] leading-[.95] font-extrabold tracking-[-.02em]"
       >
-        The whole list.
+        {copy.heading}
       </h2>
     </div>
-    <p class="max-w-[26em] text-[16.5px] leading-normal">
-      Pick a bot and open a group, or search all {total} features at once.
-    </p>
+    <p class="max-w-[26em] text-[16.5px] leading-normal">{copy.text(total)}</p>
   </div>
-  <Board client:visible {board} {paths} />
+  <Board client:visible {board} {paths} {locale} />
 </section>

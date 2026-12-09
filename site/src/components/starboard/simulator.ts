@@ -1,3 +1,4 @@
+import type { Locale } from "@librebots/ui/bots";
 import {
   netCount,
   removalCount,
@@ -6,6 +7,7 @@ import {
   type Emoji,
   type Reactions,
 } from "../../lib/starboard-counting";
+import { STARBOARD_COPY } from "./content";
 
 export type MessageId = "m1" | "m2" | "m3" | "m4";
 export type SimulatorBoard = Board<MessageId>;
@@ -14,10 +16,10 @@ export interface SimulatorMessage {
   id: MessageId;
   who: string;
   time: string;
-  text: string;
   gif?: boolean;
   mention?: string;
-  reply?: { who: string; text: string };
+  /** Who the message answers; the quote comes from the page's copy. */
+  replyTo?: string;
 }
 
 export const VISITOR = "you";
@@ -32,22 +34,10 @@ export const AVATARS: Record<string, string> = {
 };
 
 export const MESSAGES: readonly SimulatorMessage[] = [
-  {
-    id: "m1",
-    who: "mira",
-    time: "10:02",
-    text: "the cat learned to open the fridge. we are no longer in charge of this house",
-  },
-  { id: "m2", who: "zoe", time: "10:05", text: "when the build passes on the first try", gif: true },
-  {
-    id: "m3",
-    who: "kai",
-    time: "10:06",
-    reply: { who: "mira", text: "the cat learned to open the fridge…" },
-    mention: "@mira",
-    text: "hide the cheese. it has a plan now",
-  },
-  { id: "m4", who: VISITOR, time: "10:07", text: "pineapple on pizza is good and I will not be taking questions" },
+  { id: "m1", who: "mira", time: "10:02" },
+  { id: "m2", who: "zoe", time: "10:05", gif: true },
+  { id: "m3", who: "kai", time: "10:06", replyTo: "mira", mention: "@mira" },
+  { id: "m4", who: VISITOR, time: "10:07" },
 ];
 
 const STARTING_REACTIONS: Record<MessageId, Reactions> = {
@@ -112,13 +102,14 @@ export function toggleEmoji(counting: Counting, emoji: Emoji): Counting {
 }
 
 /** The bot's rotating status, which reports what is on the board. */
-export function statusLines(servers: string, posts: number, stars: number): string[] {
+export function statusLines(servers: string, posts: number, stars: number, locale: Locale): string[] {
+  const status = STARBOARD_COPY[locale].status;
   return [
-    `${servers} servers`,
-    "Watching the stars align",
-    posts ? `Watching ${posts} ${posts === 1 ? "starred message" : "starred messages"}` : "",
-    stars ? `Playing with ${stars} stars` : "",
-    "Competing in the hall of fame",
-    "Watching for shooting stars",
+    status.servers(servers),
+    status.align,
+    posts ? status.posts(posts) : "",
+    stars ? status.stars(stars) : "",
+    status.hall,
+    status.shooting,
   ].filter(Boolean);
 }

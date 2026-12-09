@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import type { Logo } from "./bots";
+  import { UI_COPY, type Locale } from "./copy";
 
   interface Props {
     label: string;
@@ -20,6 +21,7 @@
     onclose: (event: MouseEvent) => void;
     onpointerdown?: (event: PointerEvent) => void;
     ongrab?: (event: PointerEvent) => void;
+    locale?: Locale;
     statusEnd?: Snippet;
     children: Snippet;
   }
@@ -42,10 +44,12 @@
     onclose,
     onpointerdown,
     ongrab,
+    locale = "en",
     statusEnd,
     children,
   }: Props = $props();
 
+  const copy = $derived(UI_COPY[locale].window);
   const bar = $derived(active ? (accent ?? "#2c2c2a") : "#e4e1d6");
   const stripe = $derived(
     active
@@ -102,14 +106,19 @@
       <button
         type="button"
         class="group cursor-pointer px-[3px] py-[2px]"
-        aria-label="Minimise {label}"
+        aria-label={copy.minimise(label)}
         onclick={onminimise}
       >
         <span
           class="box-content block h-[19px] w-[9px] rounded-[7px] border-2 border-current transition-transform duration-[120ms] group-hover:scale-y-25"
         ></span>
       </button>
-      <button type="button" class="group cursor-pointer px-[3px] py-[2px]" aria-label="Close {label}" onclick={onclose}>
+      <button
+        type="button"
+        class="group cursor-pointer px-[3px] py-[2px]"
+        aria-label={copy.close(label)}
+        onclick={onclose}
+      >
         <span
           class="box-content block h-[19px] w-[9px] rounded-[7px] border-2 border-current bg-current transition-transform duration-[120ms] group-hover:scale-y-25"
         ></span>

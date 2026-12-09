@@ -1,6 +1,7 @@
 <script lang="ts">
   import {
-    BOTS,
+    BOTS_BY_LOCALE,
+    BOT_STATES,
     Dock,
     DockDivider,
     DockItem,
@@ -10,15 +11,17 @@
     Window,
     blinkDelay,
     findBot,
+    type Locale,
     type Logo,
   } from "@librebots/ui";
   import { untrack } from "svelte";
   import { MediaQuery } from "svelte/reactivity";
-  import type { Paths } from "../../config";
+  import { menuLinks, type Paths } from "../../config";
   import AboutWindow from "./AboutWindow.svelte";
   import AppIcon from "./AppIcon.svelte";
   import BotWindow from "./BotWindow.svelte";
-  import { APP_ICONS, BIN_ICON, LINK_ICONS, ORG_ICON, WALLPAPERS, channelBot } from "./content";
+  import { APP_ICONS, BIN_ICON, CHANNEL_NAMES, LINK_ICONS, ORG_ICON, WALLPAPERS, channelBot } from "./content";
+  import { HOME_COPY } from "./copy";
   import { WINDOW_ORDER, desktop, type WindowId } from "./desktop-state.svelte";
   import FolderWindow from "./FolderWindow.svelte";
   import PrivacyWindow from "./PrivacyWindow.svelte";
@@ -29,9 +32,10 @@
   interface Props {
     paths: Paths;
     servers: string;
+    locale: Locale;
   }
 
-  let { paths, servers }: Props = $props();
+  let { paths, servers, locale }: Props = $props();
 
   interface Chrome {
     label: string;
@@ -44,7 +48,7 @@
   }
 
   const FLAT = "8px 8px 0 #1b1b1a";
-  const RAINBOW = BOTS.map((bot, i) => `${(i + 1) * 5}px ${(i + 1) * 5}px 0 ${bot.colour}`).join(",");
+  const RAINBOW = BOTS_BY_LOCALE.en.map((bot, i) => `${(i + 1) * 5}px ${(i + 1) * 5}px 0 ${bot.colour}`).join(",");
 
   let desk = $state<HTMLElement>();
   let drag: {
@@ -60,10 +64,13 @@
 
   const phone = new MediaQuery("max-width: 760px");
 
-  const channelOwner = $derived(findBot(channelBot(desktop.channel)));
+  const copy = $derived(HOME_COPY[locale].desktop);
+  const bots = $derived(BOTS_BY_LOCALE[locale]);
+  const states = $derived(BOT_STATES[locale]);
+  const channelOwner = $derived(findBot(channelBot(desktop.channel), locale));
   const chatStatus = $derived.by(() => {
-    if (channelOwner.slug !== "starboard") return `${channelOwner.name} · planned`;
-    const lines = statusLines(desktop.board);
+    if (channelOwner.slug !== "starboard") return `${channelOwner.name} · ${states.planned}`;
+    const lines = statusLines(desktop.board, locale);
     return `LibreStarboard · ${lines[desktop.statusTick % lines.length]}`;
   });
   const topWindow = $derived(
@@ -75,26 +82,20 @@
   const minimised = $derived(WINDOW_ORDER.filter((id) => desktop.windows[id]?.open && desktop.windows[id]?.minimised));
   const wallpaper = $derived(WALLPAPERS[desktop.wallpaper] ?? WALLPAPERS[0]);
 
-  const menuBots = $derived(BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] })));
-  const menuLinks = $derived([
-    { label: "Roadmap", href: paths.roadmap },
-    { label: "Docs", href: paths.docs },
-    { label: "Discord", href: paths.discord },
-    { label: "GitHub", href: paths.github },
-  ]);
+  const menuBots = $derived(bots.map((bot) => ({ bot, href: paths.bots[bot.slug] })));
   const deskLinks = $derived([
-    { icon: LINK_ICONS.store, href: "#store" },
-    { icon: LINK_ICONS.roadmap, href: paths.roadmap },
-    { icon: LINK_ICONS.docs, href: paths.docs },
-    { icon: LINK_ICONS.github, href: paths.github },
-  ]);
+    { name: "store", href: "#store" },
+    { name: "roadmap", href: paths.roadmap },
+    { name: "docs", href: paths.docs },
+    { name: "github", href: paths.github },
+  ] as const);
   const deskApps = [
-    { icon: APP_ICONS.folder, open: (event: MouseEvent) => desktop.open("folder", event) },
-    { icon: APP_ICONS.chat, open: () => desktop.showChannel(desktop.channel) },
-    { icon: APP_ICONS.term, open: (event: MouseEvent) => desktop.openTerminal(event) },
-    { icon: APP_ICONS.privacy, open: (event: MouseEvent) => desktop.open("privacy", event) },
-    { icon: APP_ICONS.about, open: (event: MouseEvent) => desktop.open("about", event) },
-  ];
+    { name: "folder", open: (event: MouseEvent) => desktop.open("folder", event) },
+    { name: "chat", open: () => desktop.showChannel(desktop.channel) },
+    { name: "term", open: (event: MouseEvent) => desktop.openTerminal(event) },
+    { name: "privacy", open: (event: MouseEvent) => desktop.open("privacy", event) },
+    { name: "about", open: (event: MouseEvent) => desktop.open("about", event) },
+  ] as const;
 
   $effect(() => {
     desktop.desk = desk;
@@ -106,18 +107,16 @@
     switch (id) {
       case "about":
         return {
-          label: "About Libre Bots",
-          title: "about.libre",
+          ...copy.about,
           icon: ORG_ICON,
           accent: null,
           width: "min(560px,40%)",
           shadow: RAINBOW,
-          status: "MIT · free · no premium tier",
         };
       case "chat":
         return {
-          label: "Live server",
-          title: `your-server · #${desktop.channel}`,
+          label: copy.chat.label,
+          title: `${HOME_COPY[locale].server.name} · #${CHANNEL_NAMES[locale][desktop.channel]}`,
           icon: APP_ICONS.chat.logo,
           accent: channelOwner.colour,
           width: "min(660px,47%)",
@@ -126,18 +125,17 @@
         };
       case "folder":
         return {
-          label: "Bots folder",
+          label: copy.folder.label,
           title: "~/bots",
           icon: APP_ICONS.folder.logo,
           accent: null,
           width: "min(400px,32%)",
           shadow: FLAT,
-          status: "1 in development · the rest planned",
+          status: copy.folder.status,
         };
       case "term":
         return {
-          label: "Terminal",
-          title: "terminal",
+          ...copy.term,
           icon: APP_ICONS.term.logo,
           accent: null,
           width: "min(520px,40%)",
@@ -146,16 +144,14 @@
         };
       case "privacy":
         return {
-          label: "Privacy",
-          title: "privacy",
+          ...copy.privacy,
           icon: APP_ICONS.privacy.logo,
           accent: null,
           width: "min(340px,28%)",
           shadow: FLAT,
-          status: "ids, never message text",
         };
       default: {
-        const bot = findBot(id);
+        const bot = findBot(id, locale);
         return {
           label: bot.name,
           title: `~/bots/${bot.slug}`,
@@ -163,7 +159,7 @@
           accent: bot.colour,
           width: "min(380px,30%)",
           shadow: `10px 10px 0 ${bot.colour}`,
-          status: `${bot.name} · ${bot.state}`,
+          status: `${bot.name} · ${states[bot.state]}`,
         };
       }
     }
@@ -250,8 +246,9 @@
     homeHref={paths.home}
     homeCurrent
     bots={menuBots}
-    links={menuLinks}
+    links={menuLinks(paths, locale)}
     {servers}
+    {locale}
     class="phone:mb-4"
   />
 
@@ -266,27 +263,27 @@
   />
 
   <div class="absolute top-[50px] right-3 z-0 grid grid-cols-[88px] gap-0.5 phone:hidden">
-    {#each deskApps as { icon, open } (icon.label)}
+    {#each deskApps as { name, open } (name)}
       <button
         type="button"
         class="group flex cursor-pointer flex-col items-center gap-[3px] py-[5px] font-mono text-xs text-paper"
         onclick={open}
       >
-        <AppIcon {icon} size={44} />
+        <AppIcon icon={APP_ICONS[name]} size={44} />
         <span
           class="rounded-[5px] px-1.5 py-px group-hover:bg-paper group-hover:text-ink group-focus-visible:bg-paper group-focus-visible:text-ink"
         >
-          {icon.label}
+          {copy.icons[name]}
         </span>
       </button>
     {/each}
-    {#each deskLinks as { icon, href } (icon.label)}
+    {#each deskLinks as { name, href } (name)}
       <a class="group flex flex-col items-center gap-[3px] py-[5px] font-mono text-xs text-paper no-underline" {href}>
-        <AppIcon {icon} size={44} />
+        <AppIcon icon={LINK_ICONS[name]} size={44} />
         <span
           class="rounded-[5px] px-1.5 py-px group-hover:bg-paper group-hover:text-ink group-focus-visible:bg-paper group-focus-visible:text-ink"
         >
-          {icon.label}
+          {copy.icons[name]}
         </span>
       </a>
     {/each}
@@ -307,6 +304,7 @@
           status={chrome.status}
           shadow={chrome.shadow}
           closing={win.closing}
+          {locale}
           class="absolute phone:relative! phone:top-auto! phone:left-auto! phone:mt-0 phone:mr-[22px] phone:mb-7 phone:ml-3 phone:w-auto!"
           style="left:{win.x}%;top:{win.y}px;z-index:{win.z};width:{chrome.width};transform-origin:{win.origin};animation-delay:{win.delay}s"
           onpointerdown={() => desktop.focus(id)}
@@ -315,17 +313,17 @@
           onclose={() => desktop.hide(id, "close")}
         >
           {#if id === "about"}
-            <AboutWindow {paths} />
+            <AboutWindow {paths} {locale} />
           {:else if id === "chat"}
-            <ServerWindow />
+            <ServerWindow {locale} />
           {:else if id === "folder"}
-            <FolderWindow />
+            <FolderWindow {locale} />
           {:else if id === "term"}
-            <TerminalWindow />
+            <TerminalWindow {locale} />
           {:else if id === "privacy"}
-            <PrivacyWindow {paths} />
+            <PrivacyWindow {paths} {locale} />
           {:else}
-            <BotWindow slug={id} {paths} />
+            <BotWindow slug={id} {paths} {locale} />
           {/if}
         </Window>
       {/if}
@@ -333,14 +331,14 @@
   {/key}
 
   <a href="#day" class="absolute right-4 bottom-[22px] z-[1] font-mono text-xs text-sand underline phone:hidden">
-    scroll: a day, the store, hosting
+    {copy.scroll}
   </a>
 
   <Dock>
-    {#each BOTS as bot, i (bot.slug)}
+    {#each bots as bot, i (bot.slug)}
       <DockItem
-        label="Open {bot.name}"
-        tip="{bot.short} · {bot.state}"
+        label={copy.openBot(bot.name)}
+        tip="{bot.short} · {states[bot.state]}"
         running={!!desktop.windows[bot.slug]?.open}
         onclick={(event) => desktop.openBot(bot.slug, event)}
       >
@@ -348,17 +346,17 @@
       </DockItem>
     {/each}
     <DockDivider />
-    <DockItem label="Open the privacy window" tip="/privacy" onclick={(event) => desktop.open("privacy", event)}>
+    <DockItem label={copy.openPrivacy} tip={copy.privacyCommand} onclick={(event) => desktop.open("privacy", event)}>
       <AppIcon icon={BIN_ICON} size={54} eyes="#232321" class="block" />
     </DockItem>
     {#each minimised as id (id)}
-      {@const bot = BOTS.find(({ slug }) => slug === id)}
+      {@const bot = bots.find(({ slug }) => slug === id)}
       {@const title = bot?.short ?? chromeOf(id).title}
       <button
         type="button"
         class="mb-2.5 cursor-pointer self-center rounded-menu border-2 px-2.5 py-1.5 font-mono text-[11px] whitespace-nowrap text-paper"
         style:border-color={bot?.colour ?? "#a8a59a"}
-        aria-label="Restore {title}"
+        aria-label={copy.restore(title)}
         onclick={(event) => desktop.open(id, event)}
       >
         {title}
@@ -377,16 +375,16 @@
       onkeydown={moveMenuFocus}
       {@attach focusFirstItem}
     >
-      {@render item("About Libre Bots", (event) => desktop.open("about", event))}
-      {@render item("Open ~/bots", (event) => desktop.open("folder", event))}
-      {@render item("Open the server", () => desktop.showChannel(desktop.channel))}
+      {@render item(copy.menu.about, (event) => desktop.open("about", event))}
+      {@render item(copy.menu.folder, (event) => desktop.open("folder", event))}
+      {@render item(copy.menu.server, () => desktop.showChannel(desktop.channel))}
       {@render item("docker compose up", (event) => desktop.openTerminal(event))}
       {#if !phone.current}
-        {@render item("Open every bot", () => desktop.openEveryBot())}
+        {@render item(copy.menu.everyBot, () => desktop.openEveryBot())}
       {/if}
       <span aria-hidden="true" class="mx-2 my-1 h-[2px] bg-dust"></span>
-      {@render item(`Wallpaper: ${wallpaper.name}  ›`, cycleWallpaper)}
-      {@render item("Tidy up the desktop", () => desktop.tidy())}
+      {@render item(copy.menu.wallpaper(copy.wallpapers[wallpaper.name]), cycleWallpaper)}
+      {@render item(copy.menu.tidy, () => desktop.tidy())}
     </div>
   {/if}
 
@@ -402,7 +400,7 @@
         <g class="wake"><path d={ORG.logo.eyes} fill="#1b1b1a" /></g>
       </svg>
       <div class="flex w-[224px] gap-[5px]">
-        {#each BOTS as bot, i (bot.slug)}
+        {#each bots as bot, i (bot.slug)}
           <span class="h-1.5 flex-1 overflow-hidden rounded-[3px] bg-line">
             <span
               class="segment block h-full"

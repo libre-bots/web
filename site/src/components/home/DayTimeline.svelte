@@ -1,6 +1,9 @@
 <script lang="ts">
-  import { Mascot } from "@librebots/ui";
+  import { Mascot, type Locale } from "@librebots/ui";
+  import { HOME_COPY } from "./copy";
   import { DAY_END, DAY_START, advanceDay, clampDay, clockAt, nextNotice, notificationsAt } from "./day";
+
+  let { locale }: { locale: Locale } = $props();
 
   const KEY_STEPS: Record<string, number> = {
     ArrowLeft: -10,
@@ -15,7 +18,8 @@
   let playing = $state(false);
 
   const clock = $derived(clockAt(minutes));
-  const notifications = $derived(notificationsAt(minutes));
+  const copy = $derived(HOME_COPY[locale].day);
+  const notifications = $derived(notificationsAt(minutes, locale));
   const progress = $derived((((minutes - DAY_START) / (DAY_END - DAY_START)) * 100).toFixed(2));
 
   $effect(() => {
@@ -79,7 +83,7 @@
     <div
       role="slider"
       tabindex="0"
-      aria-label="Time of day"
+      aria-label={copy.slider}
       aria-valuemin={DAY_START}
       aria-valuemax={DAY_END}
       aria-valuenow={minutes}
@@ -103,13 +107,13 @@
       class="w-[76px] flex-none cursor-pointer rounded-lg border-2 border-paper bg-paper py-[5px] text-center font-sans text-[13px] font-semibold whitespace-nowrap text-ink"
       onclick={togglePlay}
     >
-      {playing ? "Pause" : "Play"}
+      {playing ? copy.pause : copy.play}
     </button>
   </div>
   <ol aria-live="polite" class="flex h-[360px] flex-col gap-2.5 overflow-hidden p-3.5">
     {#if !notifications.length}
       <li class="rounded-xl border-2 border-dashed border-fog p-3.5 font-mono text-[13px] text-stone">
-        Quiet so far. Press play, or drag the time.
+        {copy.quiet}
       </li>
     {/if}
     {#each notifications as notification, i (notification.time)}
@@ -136,5 +140,5 @@
       </li>
     {/each}
   </ol>
-  <div class="border-t-2 border-rule px-3.5 py-1.5 font-mono text-[11.5px] text-ash">{nextNotice(minutes)}</div>
+  <div class="border-t-2 border-rule px-3.5 py-1.5 font-mono text-[11.5px] text-ash">{nextNotice(minutes, locale)}</div>
 </div>
