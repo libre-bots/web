@@ -1,16 +1,28 @@
 ---
 import { Aside } from "@astrojs/starlight/components";
-import { ADD_TO_DISCORD_URL, sitePaths } from "../../config";
+import { BOTS, inviteUrl } from "@librebots/ui";
+import { sitePaths } from "../../config";
 
 const paths = sitePaths(Astro.locals.starlightRoute.locale);
+const invites = BOTS.flatMap((bot) => {
+  const href = inviteUrl(bot);
+  return href === undefined ? [] : [{ name: bot.name, href }];
+});
 ---
 
-{ADD_TO_DISCORD_URL === "#" ? (
+{invites.length === 0 ? (
   <Aside title="Not open yet">
     The hosted bots are not open yet. To run your own, follow the <a href={paths.selfHosting}>self-hosting guide</a>.
   </Aside>
 ) : (
-  <p>
-    <a href={ADD_TO_DISCORD_URL}>Add to Discord</a>, pick your server and keep the permissions Discord shows.
-  </p>
+  <>
+    <p>Each bot has its own invite. Pick your server and keep the permissions Discord shows.</p>
+    <ul>
+      {invites.map((invite) => (
+        <li>
+          <a href={invite.href}>Add {invite.name} to Discord</a>
+        </li>
+      ))}
+    </ul>
+  </>
 )}

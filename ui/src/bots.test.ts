@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BOTS, ORG, findBot } from "./bots";
+import { BOTS, ORG, findBot, inviteUrl } from "./bots";
 
 describe("the bot registry", () => {
   it("lists the seven bots once each, Starboard first", () => {
@@ -38,5 +38,24 @@ describe("the bot registry", () => {
 
   it("finds a bot by its slug", () => {
     expect(findBot("welcome").name).toBe("LibreWelcome");
+  });
+
+  it("has no invite link for a bot without an official application", () => {
+    expect(inviteUrl(findBot("starboard"))).toBeUndefined();
+  });
+
+  it("builds the invite link from the client ID and the permissions", () => {
+    const url = new URL(inviteUrl({ ...findBot("starboard"), clientId: "1234" }) ?? "");
+
+    expect(url.origin + url.pathname).toBe("https://discord.com/oauth2/authorize");
+    expect(url.searchParams.get("client_id")).toBe("1234");
+    expect(url.searchParams.get("scope")).toBe("bot applications.commands");
+    expect(url.searchParams.get("permissions")).toBe("101440");
+  });
+
+  it("asks for no permissions when a bot lists none", () => {
+    const url = new URL(inviteUrl({ ...findBot("tools"), clientId: "1234" }) ?? "");
+
+    expect(url.searchParams.get("permissions")).toBe("0");
   });
 });

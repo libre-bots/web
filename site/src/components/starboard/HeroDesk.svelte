@@ -9,7 +9,7 @@
   interface Props {
     paths: Paths;
     servers: string;
-    links: { addToDiscord: string; docs: string; github: string };
+    links: { addToDiscord: string | undefined; docs: string; github: string };
   }
 
   let { paths, servers, links }: Props = $props();
@@ -120,12 +120,14 @@
             {starboard.tagline}
           </p>
           <div class="mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-2.5 font-semibold">
-            <a
-              class="rounded-menu border-2 border-ink bg-starboard px-[18px] py-2.5 text-ink no-underline shadow-[4px_4px_0_#2c2c2a] transition-transform duration-[250ms] ease-[cubic-bezier(.3,1.7,.5,1)] hover:-translate-y-[3px]"
-              href={links.addToDiscord}
-            >
-              Add to Discord
-            </a>
+            {#if links.addToDiscord}
+              <a
+                class="rounded-menu border-2 border-ink bg-starboard px-[18px] py-2.5 text-ink no-underline shadow-[4px_4px_0_#2c2c2a] transition-transform duration-[250ms] ease-[cubic-bezier(.3,1.7,.5,1)] hover:-translate-y-[3px]"
+                href={links.addToDiscord}
+              >
+                Add to Discord
+              </a>
+            {/if}
             <a class="rounded-menu border-2 border-ink px-4 py-2.5 text-ink no-underline" href={links.docs}>
               Documentation
             </a>
