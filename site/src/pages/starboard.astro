@@ -12,7 +12,7 @@ import Page from "../layouts/Page.astro";
 
 const locale = siteLocale(Astro.currentLocale);
 const starboard = findBot("starboard", locale);
-const paths = sitePaths(locale);
+const paths = sitePaths(locale, Astro.url.pathname);
 const links = {
   addToDiscord: inviteUrl(starboard),
   docs: paths.botDocs.starboard ?? paths.docs,

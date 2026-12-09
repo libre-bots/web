@@ -249,6 +249,7 @@
     links={menuLinks(paths, locale)}
     {servers}
     {locale}
+    languages={paths.languages}
     class="phone:mb-4"
   />
 

@@ -1,5 +1,6 @@
 ---
 import { FONT_FILES } from "@librebots/ui/fonts";
+import { languageLinks } from "../config";
 import "../styles/global.css";
 
 interface Props {
@@ -10,6 +11,7 @@ interface Props {
 
 const { title, lang, description } = Astro.props;
 const untranslated = Astro.currentLocale !== lang;
+const languages = untranslated ? undefined : languageLinks(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -22,6 +24,13 @@ const untranslated = Astro.currentLocale !== lang;
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {description && <meta name="description" content={description} />}
+    {languages && (
+      <>
+        <link rel="alternate" hreflang="en" href={new URL(languages.en, Astro.site)} />
+        <link rel="alternate" hreflang="de" href={new URL(languages.de, Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(languages.en, Astro.site)} />
+      </>
+    )}
     {FONT_FILES.map((href) => (
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
     ))}

@@ -18,7 +18,7 @@
     {copy.family}
     {#each BOTS as bot, i (bot.slug)}<button
         type="button"
-        class="cursor-pointer underline decoration-4 underline-offset-4"
+        class="cursor-pointer underline decoration-4 underline-offset-4 [text-decoration-skip-ink:none]"
         style:text-decoration-color={bot.colour}
         onclick={(event) => desktop.openBot(bot.slug, event)}
       >

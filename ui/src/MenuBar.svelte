@@ -9,7 +9,7 @@
 <script lang="ts">
   import BotMenuItems, { type MenuBot } from "./BotMenuItems.svelte";
   import { ORG } from "./bots";
-  import { UI_COPY, type Locale } from "./copy";
+  import { LANGUAGES, UI_COPY, type Locale } from "./copy";
   import Mascot from "./Mascot.svelte";
 
   interface Props {
@@ -20,6 +20,8 @@
     links: MenuLink[];
     servers?: string;
     locale?: Locale;
+    /** This page in every language; without it the bar shows no language switch. */
+    languages?: Record<Locale, string> | undefined;
     class?: string;
   }
 
@@ -31,6 +33,7 @@
     links,
     servers = "[N]",
     locale = "en",
+    languages,
     class: className,
   }: Props = $props();
 
@@ -131,6 +134,26 @@
     {/each}
   </nav>
   <span class="flex-1"></span>
+  {#if languages}
+    <nav aria-label={copy.language} class="flex flex-none items-center font-semibold phone:hidden">
+      {#each Object.entries(LANGUAGES) as [code, name], i (code)}
+        {#if i > 0}<span aria-hidden="true" class="text-stone">·</span>{/if}
+        <a
+          class={[
+            "rounded-control px-1.5 py-[3px] no-underline",
+            code === locale ? "bg-ink text-paper" : "text-ink hover:bg-sand",
+          ]}
+          href={languages[code as Locale]}
+          hreflang={code}
+          lang={code}
+          aria-label={name}
+          aria-current={code === locale ? "true" : "false"}
+        >
+          {code.toUpperCase()}
+        </a>
+      {/each}
+    </nav>
+  {/if}
   <span
     class="flex items-center gap-[7px] rounded-full border-2 border-ink px-2.5 py-[2px] font-semibold whitespace-nowrap"
   >
@@ -176,6 +199,24 @@
           {label}
         </a>
       {/each}
+      {#if languages}
+        <span aria-hidden="true" class="mx-2 my-1 block h-[2px] bg-dust"></span>
+        <p class="px-2 pt-1.5 pb-1 font-mono text-[11px] font-semibold text-stone">{copy.language}</p>
+        {#each Object.entries(LANGUAGES) as [code, name] (code)}
+          <a
+            class={[
+              "block rounded-control p-2 no-underline hover:aria-[current=false]:bg-sand",
+              code === locale ? "bg-ink text-paper" : "text-ink",
+            ]}
+            href={languages[code as Locale]}
+            hreflang={code}
+            lang={code}
+            aria-current={code === locale ? "true" : "false"}
+          >
+            {name}
+          </a>
+        {/each}
+      {/if}
     </nav>
   {/if}
 </header>

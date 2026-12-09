@@ -10,7 +10,7 @@ import { SERVER_COUNT_PLACEHOLDER, footerLinks, siteLocale, sitePaths } from "..
 import Page from "../layouts/Page.astro";
 
 const locale = siteLocale(Astro.currentLocale);
-const paths = sitePaths(locale);
+const paths = sitePaths(locale, Astro.url.pathname);
 const copy = HOME_COPY[locale].page;
 const footerBots = BOTS_BY_LOCALE[locale].map((bot) => ({ bot, href: paths.bots[bot.slug] }));
 ---

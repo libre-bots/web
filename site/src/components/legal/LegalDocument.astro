@@ -30,7 +30,7 @@ const { title, description, updated } = entry.data;
 const { Content, headings } = await render(entry);
 const sections = headings.filter(({ depth }) => depth === 2);
 const chrome = CHROME[locale];
-const paths = sitePaths(locale);
+const paths = sitePaths(locale, Astro.url.pathname);
 const bots = BOTS_BY_LOCALE[locale].map((bot) => ({ bot, href: paths.bots[bot.slug] }));
 const date = new Intl.DateTimeFormat(labels.date, { dateStyle: "long", timeZone: "UTC" }).format(updated);
 ---
@@ -44,6 +44,7 @@ const date = new Intl.DateTimeFormat(labels.date, { dateStyle: "long", timeZone:
     links={menuLinks(paths, locale)}
     servers={SERVER_COUNT_PLACEHOLDER}
     {locale}
+    languages={paths.languages}
   />
   <main class="bg-paper px-[clamp(10px,3vw,32px)] py-[clamp(20px,4vw,56px)] text-ink">
     <article

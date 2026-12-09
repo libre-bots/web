@@ -1,11 +1,15 @@
 export type Locale = "en" | "de";
 
+/** Every locale, with its name in its own language. */
+export const LANGUAGES: Record<Locale, string> = { en: "English", de: "Deutsch" };
+
 const en = {
   menuBar: {
     home: "Libre Bots home",
     site: "Site",
     bots: "Bots",
     menu: "Menu",
+    language: "Language",
     servers: (count: string) => `${count} servers`,
   },
   window: {
@@ -27,6 +31,7 @@ export const UI_COPY: Record<Locale, typeof en> = {
       site: "Website",
       bots: "Bots",
       menu: "Menü",
+      language: "Sprache",
       servers: (count: string) => `${count} Server`,
     },
     window: {

@@ -3,7 +3,7 @@ export type { MenuBot } from "./BotMenuItems.svelte";
 export { BOTS, BOTS_BY_LOCALE, BOT_STATES, ORG, blinkDelay, findBot, inviteUrl } from "./bots";
 export type { Bot, BotSlug, BotState, Logo } from "./bots";
 export { default as Button } from "./Button.svelte";
-export { UI_COPY } from "./copy";
+export { LANGUAGES, UI_COPY } from "./copy";
 export type { Locale } from "./copy";
 export { default as Dock } from "./Dock.svelte";
 export { default as DockDivider } from "./DockDivider.svelte";

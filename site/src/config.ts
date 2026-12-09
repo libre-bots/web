@@ -27,12 +27,15 @@ export interface Paths {
   github: string;
   bots: Record<BotSlug, string>;
   botDocs: Partial<Record<BotSlug, string>>;
+  /** The current page in every language, when the caller passed its pathname. */
+  languages?: Record<Locale, string>;
 }
 
 /** The links of the site, under `/de/` for German pages. */
-export function sitePaths(locale: string | undefined): Paths {
+export function sitePaths(locale: string | undefined, pathname?: string): Paths {
   const prefix = localePrefix(locale);
   return {
+    ...(pathname === undefined ? {} : { languages: languageLinks(pathname) }),
     home: `${prefix}/`,
     roadmap: `${prefix}/roadmap`,
     docs: `${prefix}/docs/`,
@@ -54,6 +57,12 @@ export function sitePaths(locale: string | undefined): Paths {
     },
     botDocs: { starboard: `${prefix}/docs/starboard/` },
   };
+}
+
+/** The page at `pathname` in every language: English without a prefix, German under `/de/`. */
+export function languageLinks(pathname: string): Record<Locale, string> {
+  const english = pathname.replace(/^\/de(?=\/|$)/, "").replace(/(.)\/$/, "$1") || "/";
+  return { en: english, de: english === "/" ? "/de/" : `/de${english}` };
 }
 
 /** The site's locale for Astro's `currentLocale`: German under `/de/`, English everywhere else. */

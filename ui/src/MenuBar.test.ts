@@ -103,4 +103,17 @@ describe("MenuBar", () => {
     expect(screen.getByRole("link", { name: /LibreTools/ })).toHaveTextContent("geplant");
     expect(screen.getByRole("button", { name: "Menü" })).toBeInTheDocument();
   });
+
+  it("links to the page in the other language and marks the current one", () => {
+    render(MenuBar, { ...props, locale: "de", languages: { en: "/starboard", de: "/de/starboard" } });
+
+    expect(screen.getByRole("link", { name: "English" })).toHaveAttribute("href", "/starboard");
+    expect(screen.getByRole("link", { name: "Deutsch" })).toHaveAttribute("aria-current", "true");
+  });
+
+  it("shows no language switch without the page's languages", () => {
+    render(MenuBar, props);
+
+    expect(screen.queryByRole("link", { name: "Deutsch" })).not.toBeInTheDocument();
+  });
 });

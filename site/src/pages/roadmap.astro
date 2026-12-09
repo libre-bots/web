@@ -13,7 +13,7 @@ export const prerender = false;
 
 const roadmap = await loadRoadmap();
 const locale = siteLocale(Astro.currentLocale);
-const paths = sitePaths(locale);
+const paths = sitePaths(locale, Astro.url.pathname);
 const copy = ROADMAP_COPY[locale].page;
 const footerBots = BOTS_BY_LOCALE[locale].map((bot) => ({ bot, href: paths.bots[bot.slug] }));
 ---

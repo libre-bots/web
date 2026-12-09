@@ -110,6 +110,7 @@
     links={menuLinks(paths, locale, "roadmap")}
     {servers}
     {locale}
+    languages={paths.languages}
   />
 
   {#if hero === "closed"}
