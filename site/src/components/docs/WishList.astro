@@ -1,19 +1,23 @@
 ---
+import type { Locale } from "@librebots/ui";
+import { siteLocale, sitePaths } from "../../config";
 import { botDocsPage, docsHref, type BotDocs } from "../../lib/docs/bot-docs";
-import { sitePaths } from "../../config";
+import { DOCS_COPY } from "../../lib/docs/copy";
 
 interface Props {
-  docs: BotDocs;
+  docs: Record<Locale, BotDocs>;
 }
 
-const { docs } = Astro.props;
-const root = sitePaths(Astro.locals.starlightRoute.locale).docs;
+const locale = siteLocale(Astro.locals.starlightRoute.locale);
+const docs = Astro.props.docs[locale];
+const wish = DOCS_COPY[locale].wish;
+const root = sitePaths(locale).docs;
 ---
 
 <ul>
   {docs.wishes.map(({ text, page, section }) => (
     <li>
-      I want to <a href={docsHref(root, botDocsPage(docs, page), section)}>{text}</a>
+      {wish} <a href={docsHref(root, botDocsPage(docs, page), section)}>{text}</a>
     </li>
   ))}
 </ul>

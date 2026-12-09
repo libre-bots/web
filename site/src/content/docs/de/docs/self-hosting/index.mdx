@@ -1,0 +1,144 @@
+---
+title: Selbst hosten
+description: Betreib den Hub, seine Datenbank und die Bots auf deinem eigenen Rechner.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+
+<p class="lead">Betreib den Hub, seine Datenbank und die Bots auf deinem eigenen Rechner.</p>
+
+Eine Installation von Libre Bots hat drei Teile:
+
+- **Postgres**, die Datenbank. Nur der Hub spricht mit ihr.
+- **Der Hub**, ein gRPC-Dienst, der die Daten der Bots speichert. Hat ein Bot einen Server verlassen, löscht der Hub
+  dessen Daten nach 30 Tagen. Image: `ghcr.io/libre-bots/hub`.
+- **Die Bots**, jeder mit eigener Discord-Anwendung und eigenem Token für den Hub.
+
+Die Schritte unten starten alles mit Docker Compose auf einem Rechner.
+
+<Steps>
+
+1. Leg im Discord-Entwicklerportal die Anwendung des Bots an und heb ihren Token auf. Schalte dort den **Message Content
+   Intent** ein, sonst lehnt Discord die Verbindung des Bots ab.
+
+2. Leg einen Ordner für die Installation an, darin einen Ordner `secrets`:
+
+   ```sh
+   mkdir -p librebots/secrets && cd librebots
+   chmod 700 secrets
+   ```
+
+   Speichere den Discord-Token als `secrets/discord_token`. Lass die Datei selbst lesbar, denn der Bot läuft in seinem
+   Container als eigener Benutzer.
+
+3. Erzeug einen Token, mit dem sich der Bot beim Hub ausweist:
+
+   ```sh
+   docker run --rm ghcr.io/libre-bots/hub:0.4.0 token
+   ```
+
+   Das gibt einen neuen Token und seinen SHA-256-Hash aus. Speichere den Token als `secrets/hub_token`; der Hash kommt
+   in die `compose.yaml`. Der Hub speichert nur den Hash.
+
+4. Speichere das hier als `compose.yaml` und ersetze jeden Wert in spitzen Klammern:
+
+   - `<database-password>`, zweimal: ein neues Passwort aus Buchstaben und Ziffern, denn es steht in einer URL.
+   - `<hub-token-hash>`: der Hash aus Schritt 3.
+   - `<operator-name>`, `<operator-contact>`: wer den Bot betreibt, zu sehen in `/info` und `/datenschutz`.
+   - `<privacy-policy-url>`: deine Datenschutzerklärung, eine `https`-URL.
+
+   ```yaml title="compose.yaml"
+   services:
+     postgres:
+       image: postgres:19-alpine
+       environment:
+         POSTGRES_USER: hub
+         POSTGRES_PASSWORD: <database-password>
+         POSTGRES_DB: hub
+       volumes:
+         - postgres-data:/var/lib/postgresql
+       healthcheck:
+         test: ["CMD-SHELL", "pg_isready -U hub -d hub"]
+         interval: 2s
+         timeout: 3s
+         retries: 30
+       restart: unless-stopped
+
+     hub:
+       image: ghcr.io/libre-bots/hub:0.4.0
+       environment:
+         DATABASE_URL: postgres://hub:<database-password>@postgres:5432/hub?sslmode=disable
+         HUB_BOT_TOKENS: starboard=<hub-token-hash>
+       stop_grace_period: 15s
+       depends_on:
+         postgres:
+           condition: service_healthy
+       restart: unless-stopped
+
+     starboard-setup:
+       build: https://github.com/libre-bots/starboard.git#main
+       entrypoint: ["python", "-m", "starboard.setup"]
+       environment: &starboard-environment
+         DISCORD_TOKEN_FILE: /run/secrets/discord_token
+         HUB_ADDRESS: hub:50051
+         HUB_TOKEN_FILE: /run/secrets/hub_token
+         HUB_TLS: "false"
+         OPERATOR_NAME: <operator-name>
+         OPERATOR_CONTACT: <operator-contact>
+         PRIVACY_POLICY_URL: <privacy-policy-url>
+       secrets:
+         - discord_token
+         - hub_token
+
+     starboard:
+       build: https://github.com/libre-bots/starboard.git#main
+       environment: *starboard-environment
+       secrets:
+         - discord_token
+         - hub_token
+       depends_on:
+         hub:
+           condition: service_healthy
+         starboard-setup:
+           condition: service_completed_successfully
+       restart: unless-stopped
+
+   secrets:
+     discord_token:
+       file: ./secrets/discord_token
+     hub_token:
+       file: ./secrets/hub_token
+
+   volumes:
+     postgres-data:
+   ```
+
+   LibreStarboard hat noch kein Release, deshalb baut Compose es aus seinem Repository. Ab dem ersten Release ersetzt
+   das veröffentlichte Image `ghcr.io/libre-bots/starboard` beide `build`-Zeilen. Alle anderen Variablen stehen unter
+   [Konfiguration](/de/docs/self-hosting/configuration/).
+
+5. Starte alles:
+
+   ```sh
+   docker compose up -d
+   docker compose logs starboard-setup starboard
+   ```
+
+   Compose startet Postgres und den Hub, führt `starboard-setup` aus und startet den Bot, sobald das fertig ist. Der
+   Setup-Schritt registriert die Slash-Befehle, lädt die Emojis des Bots hoch und setzt Avatar und Banner. Er läuft vor
+   dem Bot, weil der Bot seine Emojis beim Start liest.
+
+6. Lade den Bot mit den Berechtigungen aus dem [Überblick von LibreStarboard](/de/docs/starboard/#add-the-bot) auf
+   deinen Server ein und richte ihn dort ein.
+
+</Steps>
+
+## Sicher betreiben
+
+- Leg das Postgres-Volume auf verschlüsselten Speicher. Die Datenbank enthält Server-IDs, deren Einstellungen, die
+  Nutzer-IDs offener Löschanfragen und bei LibreStarboard die Nachrichten-, Kanal- und Autor-IDs von Nachrichten mit
+  Sternen.
+- Erzeug Tokens mit `hub token`. Der Token `dev-token` aus dem Entwicklungs-Setup des Hubs ist öffentlich.
+- Lass `HUB_REFLECTION` aus.
+- Laufen Hub und Bots auf einem Rechner, sprechen sie über das private Container-Netzwerk miteinander. Für mehrere
+  Rechner siehe [Mehrere Rechner](/de/docs/self-hosting/several-machines/).

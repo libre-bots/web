@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BOTS, ORG, findBot, inviteUrl } from "./bots";
+import { BOTS, BOT_TEXT, ORG, findBot, inviteUrl } from "./bots";
 
 describe("the bot registry", () => {
   it("lists the seven bots once each, Starboard first", () => {
@@ -38,6 +38,13 @@ describe("the bot registry", () => {
 
   it("finds a bot by its slug", () => {
     expect(findBot("welcome").name).toBe("LibreWelcome");
+  });
+
+  it("gives the German bots their own job and tagline", () => {
+    for (const { slug } of BOTS) {
+      expect(BOT_TEXT.de[slug].job).not.toBe(BOT_TEXT.en[slug].job);
+      expect(BOT_TEXT.de[slug].tagline).not.toBe(BOT_TEXT.en[slug].tagline);
+    }
   });
 
   it("has no invite link for a bot without an official application", () => {

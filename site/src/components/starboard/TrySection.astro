@@ -1,21 +1,28 @@
 ---
+import type { Locale } from "@librebots/ui";
+import { STARBOARD_COPY } from "./copy";
 import Simulator from "./Simulator.svelte";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = STARBOARD_COPY[locale].try;
 ---
 
 <section id="try" aria-labelledby="try-heading" class="mx-auto max-w-[1240px] pt-[clamp(56px,6vw,88px)]">
   <div class="mb-[clamp(20px,2.4vw,30px)] flex flex-wrap items-end justify-between gap-x-12 gap-y-3">
     <div>
-      <p class="font-mono text-[13px] text-stone">Simulator · your-server</p>
+      <p class="font-mono text-[13px] text-stone">{copy.kicker}</p>
       <h2
         id="try-heading"
         class="mt-2 font-display text-[clamp(32px,4vw,56px)] leading-[.95] font-extrabold tracking-[-.02em]"
       >
-        Star something.
+        {copy.heading}
       </h2>
     </div>
-    <p class="max-w-[28em] text-[16.5px] leading-normal">
-      The regulars react on their own. Join in, or change the numbers below, and watch what reaches #starboard.
-    </p>
+    <p class="max-w-[28em] text-[16.5px] leading-normal">{copy.text}</p>
   </div>
-  <Simulator client:visible />
+  <Simulator client:visible {locale} />
 </section>

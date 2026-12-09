@@ -1,6 +1,7 @@
-import { BOTS, ORG, type Logo } from "@librebots/ui/bots";
+import { BOTS, BOT_STATES, BOT_TEXT, ORG, type Locale, type Logo } from "@librebots/ui/bots";
 import { ROADMAP_BOTS, STATUSES, type RoadmapBot, type Status } from "../../lib/roadmap/fields";
 import type { Roadmap } from "../../lib/roadmap/schema";
+import { ROADMAP_COPY } from "./copy";
 
 export interface BoardBot {
   slug: RoadmapBot;
@@ -13,28 +14,22 @@ export interface BoardBot {
   page: boolean;
 }
 
-export const BOARD_BOTS: readonly BoardBot[] = [
-  ...BOTS.map(({ slug, name, short, colour, state, tagline, logo }) => ({
+const boardBots = (locale: Locale): BoardBot[] => [
+  ...BOTS.map(({ slug, name, short, colour, state, logo }) => ({
     slug,
     name,
     short,
     colour,
-    state,
-    tagline,
+    state: BOT_STATES[locale][state],
+    tagline: BOT_TEXT[locale][slug].tagline,
     logo,
     page: true,
   })),
-  {
-    slug: "every",
-    name: "Every bot",
-    short: "Every bot",
-    colour: "#b4b2a9",
-    state: "shared",
-    tagline: "What every one of them does, whichever you add.",
-    logo: ORG.logo,
-    page: false,
-  },
+  { slug: "every", ...ROADMAP_COPY[locale].every, colour: "#b4b2a9", logo: ORG.logo, page: false },
 ];
+
+/** The board's bots in each locale, in the order of `ROADMAP_BOTS`. */
+export const BOARD_BOTS: Record<Locale, readonly BoardBot[]> = { en: boardBots("en"), de: boardBots("de") };
 
 export const ALL_BOTS = -1;
 export const GROUPS_PER_PAGE = 10;
@@ -135,10 +130,6 @@ export function total({ planned, building, done }: Tally): number {
   return planned + building + done;
 }
 
-export function plural(count: number, one: string, many: string): string {
-  return `${count} ${count === 1 ? one : many}`;
-}
-
 export function prepareBoard(board: BoardGroup[]): Prepared {
   const groups = board.map(([bot, name, rows], key) => {
     const prepared = rows.map(([feature, description, status]) => ({
@@ -151,7 +142,7 @@ export function prepareBoard(board: BoardGroup[]): Prepared {
   });
   return {
     groups,
-    firstGroup: BOARD_BOTS.map((_, bot) => groups.findIndex((group) => group.bot === bot)),
+    firstGroup: ROADMAP_BOTS.map((_, bot) => groups.findIndex((group) => group.bot === bot)),
   };
 }
 
@@ -167,15 +158,16 @@ export function highlight(text: string, query: string): Highlight {
 }
 
 /** What the board shows for a view: the groups of this page, their rows and the counts around them. */
-export function showBoard(prepared: Prepared, view: View): Shown {
+export function showBoard(prepared: Prepared, view: View, locale: Locale): Shown {
+  const copy = ROADMAP_COPY[locale].board;
   const query = view.query.trim().toLowerCase();
   const filtering = query !== "" || view.status !== null;
-  const bot = BOARD_BOTS[view.bot];
+  const bot = BOARD_BOTS[locale][view.bot];
   const inScope = (group: Group) => view.bot === ALL_BOTS || group.bot === view.bot;
   const matchesQuery = (row: Row) => !query || row.haystack.includes(query);
   const matches = (row: Row) => (view.status === null || row.status === view.status) && matchesQuery(row);
 
-  const hitsByBot = BOARD_BOTS.map((_, index) =>
+  const hitsByBot = BOARD_BOTS[locale].map((_, index) =>
     prepared.groups
       .filter((group) => group.bot === index)
       .reduce((sum, group) => sum + group.rows.filter(matches).length, 0),
@@ -196,7 +188,7 @@ export function showBoard(prepared: Prepared, view: View): Shown {
     name: group.name,
     open,
     tally: group.tally,
-    count: filtering ? `${matched} of ${group.rows.length}` : String(group.rows.length),
+    count: filtering ? copy.of(matched, group.rows.length) : String(group.rows.length),
     rows: rows.map((row) => ({
       name: highlight(row.name, query),
       description: highlight(row.description, query),
@@ -214,8 +206,7 @@ export function showBoard(prepared: Prepared, view: View): Shown {
       groups.push(show(group, rows.length, open, open ? rows : []));
     }
     left = visible.length - limit;
-    more =
-      left > 0 ? `Show ${plural(Math.min(GROUPS_PER_PAGE, left), "more group", "more groups")} · ${left} left` : null;
+    more = left > 0 ? copy.moreGroups(Math.min(GROUPS_PER_PAGE, left), left) : null;
   } else {
     const limit = ROWS_PER_PAGE * (view.more + 1);
     let taken = 0;
@@ -231,8 +222,7 @@ export function showBoard(prepared: Prepared, view: View): Shown {
       // Past an open group the limit hid, later groups wait for "More" to keep the order.
       if (!cut) groups.push(show(group, rows.length, open, take));
     }
-    more =
-      left > 0 ? `Show ${plural(Math.min(ROWS_PER_PAGE, left), "more feature", "more features")} · ${left} left` : null;
+    more = left > 0 ? copy.moreFeatures(Math.min(ROWS_PER_PAGE, left), left) : null;
   }
 
   const shownQuery = view.query.trim();
@@ -248,35 +238,28 @@ export function showBoard(prepared: Prepared, view: View): Shown {
         ? {
             text:
               query && !hitsEverywhere
-                ? `Nothing on the list matches “${shownQuery}”. Not yet, anyway.`
+                ? copy.nothing(shownQuery)
                 : hitsEverywhere
-                  ? "Not this bot’s job. The badges above show whose it is."
-                  : "Nothing in this state yet.",
+                  ? copy.notThisBot
+                  : copy.nothingInState,
             elsewhere: !!bot && hitsEverywhere > 0,
           }
         : null,
     foot: filtering
-      ? `${plural(hits, "match", "matches")}${bot ? ` in ${bot.name}` : ""}${query ? ` for “${shownQuery}”` : ""}`
-      : `${plural(scope.length, "group", "groups")} · ${plural(scopeRows.length, "feature", "features")}`,
+      ? copy.found(hits, bot?.name, query ? shownQuery : "")
+      : copy.listed(scope.length, scopeRows.length),
   };
 }
 
 /** The lines "Check for updates" cycles through, true for whatever the data says. */
-export function updateLines(counts: readonly Tally[]): string[] {
-  const bots = BOARD_BOTS.map((bot, index) => ({ bot, tally: counts[index] ?? tally([]) })).filter(
-    ({ bot }) => bot.page,
-  );
+export function updateLines(counts: readonly Tally[], locale: Locale): string[] {
+  const copy = ROADMAP_COPY[locale].updates;
+  const bots = BOARD_BOTS[locale]
+    .map((bot, index) => ({ bot, tally: counts[index] ?? tally([]) }))
+    .filter(({ bot }) => bot.page);
   const moving = bots.filter(({ tally }) => tally.done + tally.building > 0);
-  const lines = moving.map(
-    ({ bot, tally }) => `${bot.name}: ${plural(tally.building, "feature", "features")} building, ${tally.done} done.`,
-  );
-  if (moving.length < bots.length) {
-    lines.push(
-      moving.length
-        ? "Everything else: planned. Planned is a status, not a mood."
-        : "Everything: planned. Planned is a status, not a mood.",
-    );
-  }
-  lines.push("Still no dates. Checking harder will not help.");
+  const lines = moving.map(({ bot, tally }) => copy.moved(bot.name, tally.building, tally.done));
+  if (moving.length < bots.length) lines.push(moving.length ? copy.rest : copy.everything);
+  lines.push(copy.noDates);
   return lines;
 }

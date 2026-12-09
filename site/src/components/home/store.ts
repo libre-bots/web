@@ -1,20 +1,21 @@
-import { BOTS, findBot, type Bot, type BotSlug } from "@librebots/ui/bots";
+import { BOTS, BOT_STATES, BOT_TEXT, findBot, type Bot, type BotSlug, type Locale } from "@librebots/ui/bots";
 import { BOT_CONTENT } from "./content";
+import { HOME_COPY } from "./copy";
 
 export type StoreTab = "all" | "dev" | "plan";
 
-export const STORE_TABS: readonly { tab: StoreTab; label: string }[] = [
-  { tab: "all", label: "All" },
-  { tab: "dev", label: "In development" },
-  { tab: "plan", label: "Planned" },
-];
+export const STORE_TABS: readonly StoreTab[] = ["all", "dev", "plan"];
 
-const HAYSTACKS = new Map(
-  BOTS.map((bot) => {
-    const { para, keys, six, features } = BOT_CONTENT[bot.slug];
-    return [bot.slug, [bot.name, bot.tagline, para, ...keys, ...six, ...features].join("\n").toLowerCase()];
-  }),
-);
+const haystacks = (locale: Locale) =>
+  new Map(
+    BOTS.map((bot) => {
+      const { para, keys, six, features } = BOT_CONTENT[locale][bot.slug];
+      const { tagline } = BOT_TEXT[locale][bot.slug];
+      return [bot.slug, [bot.name, tagline, para, ...keys, ...six, ...features].join("\n").toLowerCase()];
+    }),
+  );
+
+const HAYSTACKS: Record<Locale, Map<BotSlug, string>> = { en: haystacks("en"), de: haystacks("de") };
 
 export function normalise(query: string): string {
   return query.trim().toLowerCase();
@@ -25,11 +26,11 @@ export function matches(text: string, query: string): boolean {
 }
 
 /** The bots the sidebar lists for a tab and a normalised search query. */
-export function storeBots(tab: StoreTab, query: string): Bot[] {
+export function storeBots(tab: StoreTab, query: string, locale: Locale): Bot[] {
   return BOTS.filter(
     (bot) =>
       (tab === "all" || (tab === "dev") === (bot.state === "in development")) &&
-      (!query || (HAYSTACKS.get(bot.slug) ?? "").includes(query)),
+      (!query || (HAYSTACKS[locale].get(bot.slug) ?? "").includes(query)),
   );
 }
 
@@ -38,17 +39,18 @@ export function pickedBot(listed: Bot[], picked: BotSlug): Bot {
 }
 
 /** The line under a bot's name in the sidebar: its state, or how a search found it. */
-export function sidebarNote(bot: Bot, query: string): string {
-  if (!query) return bot.state;
-  const { six, features } = BOT_CONTENT[bot.slug];
+export function sidebarNote(bot: Bot, query: string, locale: Locale): string {
+  if (!query) return BOT_STATES[locale][bot.state];
+  const copy = HOME_COPY[locale].store;
+  const { six, features } = BOT_CONTENT[locale][bot.slug];
   const found = [...six, ...features].filter((feature) => matches(feature, query)).length;
-  if (found) return found === 1 ? "1 feature matches" : `${found} features match`;
-  return matches(bot.name, query) ? "matches the name" : "matches the description";
+  if (found) return copy.matches(found);
+  return matches(bot.name, query) ? copy.matchesName : copy.matchesDescription;
 }
 
-export function alsoDoes(bot: Bot, query: string): string {
+export function alsoDoes(bot: Bot, query: string, locale: Locale): string {
   return query
-    ? BOT_CONTENT[bot.slug].features
+    ? BOT_CONTENT[locale][bot.slug].features
         .filter((feature) => matches(feature, query))
         .slice(0, 3)
         .join(" · ")

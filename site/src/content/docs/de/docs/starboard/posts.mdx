@@ -1,0 +1,39 @@
+---
+title: Wie Posts aussehen
+description: Was ein Post von LibreStarboard zeigt und wie du das änderst.
+---
+
+import SettingTable from "../../../../../components/docs/SettingTable.astro";
+import { STARBOARD_DOCS } from "../../../../../lib/docs/starboard";
+
+<p class="lead">Was ein Post auf dem Board zeigt und wie viel er von der Nachricht kopiert.</p>
+
+## Was ein Post zeigt
+
+Ein Post beginnt mit einer Zeile aus dem ersten Plus-Emoji und der Zahl, dazu ein Link zur Nachricht, sofern der Link
+kein Button ist. Darunter kommt eine Kopie der Nachricht:
+
+- Name und Avatar des Autors
+- die Nachricht, auf die sie antwortet, als Ausschnitt
+- der Text, gekürzt nach **Textlänge**
+- Linkvorschauen in Kurzform, außer **Links als Text** ist an
+- Bilder, GIFs, Videos und Sticker bis zu **Bilder** Stück, und die Bilder von bis zu **Embeds** Embeds
+- die Namen anderer Dateien und wann die Nachricht gesendet wurde
+
+Erwähnungen in der Kopie pingen niemanden. Eine weitergeleitete Nachricht ist als weitergeleitet markiert.
+
+## Ändern
+
+`/einstellungen post` öffnet die Seite **Post** im Panel. Der Befehl hat keine Optionen: In den Menüs wählst du den
+Namen des Autors und den Link, mit den Schaltern den Rest, und **Grenzen ändern** öffnet ein Formular für die drei
+Zahlen.
+
+<SettingTable docs={STARBOARD_DOCS} page="posts" />
+
+**Link zur Nachricht** gibt es in drei Arten:
+
+| Auswahl         | Was der Post zeigt                                                                 |
+| --------------- | ---------------------------------------------------------------------------------- |
+| Button          | Einen Button „Zur Nachricht springen“ unten im Post.                               |
+| Link            | Einen Link „Zur Nachricht springen“ neben der Zahl.                                |
+| Nachrichtenlink | Den Link der Nachricht neben der Zahl, den Discord mit dem Namen des Kanals zeigt. |

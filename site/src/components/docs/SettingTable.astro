@@ -1,55 +1,61 @@
 ---
+import type { Locale } from "@librebots/ui";
+import { siteLocale, sitePaths } from "../../config";
 import { botDocsPage, docsHref, type BotDocs } from "../../lib/docs/bot-docs";
-import { sitePaths } from "../../config";
+import { DOCS_COPY } from "../../lib/docs/copy";
 import DocsText from "./DocsText.astro";
 
 interface Props {
-  docs: BotDocs;
+  docs: Record<Locale, BotDocs>;
   page: string;
   /** Leads the table with the command that changes these settings and the page that explains them. */
   intro?: boolean;
 }
 
-const { docs, page, intro = false } = Astro.props;
+const { page, intro = false } = Astro.props;
+const locale = siteLocale(Astro.locals.starlightRoute.locale);
+const docs = Astro.props.docs[locale];
+const copy = DOCS_COPY[locale].settingTable;
 const settings = docs.settings.filter((setting) => setting.page === page);
 const command = settings[0]?.command;
 if (command === undefined) throw new Error(`${docs.bot} has no settings on ${page}`);
 const guide = botDocsPage(docs, page);
-const root = sitePaths(Astro.locals.starlightRoute.locale).docs;
+const root = sitePaths(locale).docs;
 ---
 
 {intro && (
   <p>
-    Changed with <DocsText text={`\`${command}\``} /> or in the settings panel. Explained in{" "}
-    <a href={docsHref(root, guide)}>{guide.title}</a>.
+    <DocsText text={copy.changedWith(command)} /> {copy.explainedIn} <a href={docsHref(root, guide)}>{guide.title}</a>.
   </p>
 )}
-<table>
-  <thead>
-    <tr>
-      <th>Setting</th>
-      <th>Values</th>
-      <th>Default</th>
-      <th>What it changes</th>
-    </tr>
-  </thead>
-  <tbody>
-    {settings.map((setting) => (
+<div class="overflow-x-auto">
+  <table>
+    <thead>
       <tr>
-        <td>
-          <b>{setting.name}</b>
-          {setting.option && (
-            <span class="lb-options">
-              <code>{setting.option}</code>
-            </span>
-          )}
-        </td>
-        <td>{setting.values}</td>
-        <td>{setting.default ?? "–"}</td>
-        <td>
-          <DocsText text={setting.changes} />
-        </td>
+        <th>{copy.setting}</th>
+        <th>{copy.values}</th>
+        <th>{copy.default}</th>
+        <th>{copy.changes}</th>
       </tr>
-    ))}
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      {settings.map((setting) => (
+        <tr>
+          <td>
+            <b>{setting.name}</b>
+            {setting.option && (
+              <span class="lb-options">
+                <code>{setting.option}</code>
+              </span>
+            )}
+          </td>
+          <td>{setting.values}</td>
+          <td>{setting.default ?? "–"}</td>
+          <td>
+            <DocsText text={setting.changes} />
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

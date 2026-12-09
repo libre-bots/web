@@ -1,8 +1,9 @@
 ---
-import { BOTS, Mascot } from "@librebots/ui";
-import { sitePaths } from "../../config";
+import { BOTS, BOT_STATES, BOT_TEXT, Mascot } from "@librebots/ui";
+import { siteLocale, sitePaths } from "../../config";
 
-const paths = sitePaths(Astro.locals.starlightRoute.locale);
+const locale = siteLocale(Astro.locals.starlightRoute.locale);
+const paths = sitePaths(locale);
 ---
 
 <ul class="not-content grid list-none grid-cols-[repeat(auto-fill,minmax(min(200px,100%),1fr))] gap-2.5 p-0">
@@ -15,8 +16,8 @@ const paths = sitePaths(Astro.locals.starlightRoute.locale);
         <Mascot logo={bot.logo} colour={bot.colour} width={36} class="flex-none" />
         <span class="flex min-w-0 flex-col gap-0.5">
           <b class="text-[15px] leading-tight">{bot.name}</b>
-          <span class="text-[13.5px] leading-[1.35] text-ash">{bot.job}</span>
-          <span class="font-mono text-[11px] font-semibold text-stone">{bot.state}</span>
+          <span class="text-[13.5px] leading-[1.35] text-ash">{BOT_TEXT[locale][bot.slug].job}</span>
+          <span class="font-mono text-[11px] font-semibold text-stone">{BOT_STATES[locale][bot.state]}</span>
         </span>
       </a>
     </li>

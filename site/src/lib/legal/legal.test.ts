@@ -25,6 +25,18 @@ describe("the legal texts", () => {
     expect(LEGAL_DOCUMENTS).toContain(/\/(\w+)\.md$/.exec(path)?.[1]);
   });
 
+  it.each(Object.entries(files).filter(([path]) => path.includes("/de/")))(
+    "%s is not older than the English text and has its sections",
+    (path, german) => {
+      const english = files[path.replace("/de/", "/en/")] ?? "";
+      const updated = (text: string) => legalSchema.parse(frontmatter(text)).updated.getTime();
+      const sections = (text: string) => text.match(/^## /gm)?.length;
+
+      expect(updated(german)).toBeGreaterThanOrEqual(updated(english));
+      expect(sections(german)).toBe(sections(english));
+    },
+  );
+
   it.each([
     null,
     0,

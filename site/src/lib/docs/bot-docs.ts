@@ -1,4 +1,4 @@
-import type { BotSlug } from "@librebots/ui/bots";
+import type { BotSlug, Locale } from "@librebots/ui/bots";
 
 /** A docs page, by its path below `/docs/`, such as `starboard/counting/`. */
 export interface DocsPage {
@@ -48,10 +48,35 @@ export interface BotDocs<Page extends string = string> {
   wishes: readonly BotWish<NoInfer<Page>>[];
 }
 
-export const GETTING_STARTED_PAGES = {
-  quickstart: { title: "Quickstart", path: "getting-started/" },
-  everyBot: { title: "Every bot", path: "getting-started/every-bot/" },
-} as const satisfies Record<string, DocsPage>;
+type GettingStartedPage = "quickstart" | "everyBot";
+
+export const GETTING_STARTED_PAGES: Record<Locale, Record<GettingStartedPage, DocsPage>> = {
+  en: {
+    quickstart: { title: "Quickstart", path: "getting-started/" },
+    everyBot: { title: "Every bot", path: "getting-started/every-bot/" },
+  },
+  de: {
+    quickstart: { title: "Schnellstart", path: "getting-started/" },
+    everyBot: { title: "Jeder Bot", path: "getting-started/every-bot/" },
+  },
+};
+
+type SelfHostingPage = "guide" | "configuration" | "updating" | "severalMachines";
+
+export const SELF_HOSTING_PAGES: Record<Locale, Record<SelfHostingPage, DocsPage>> = {
+  en: {
+    guide: { title: "Guide", path: "self-hosting/" },
+    configuration: { title: "Configuration", path: "self-hosting/configuration/" },
+    updating: { title: "Updating", path: "self-hosting/updating/" },
+    severalMachines: { title: "Several machines", path: "self-hosting/several-machines/" },
+  },
+  de: {
+    guide: { title: "Anleitung", path: "self-hosting/" },
+    configuration: { title: "Konfiguration", path: "self-hosting/configuration/" },
+    updating: { title: "Aktualisieren", path: "self-hosting/updating/" },
+    severalMachines: { title: "Mehrere Rechner", path: "self-hosting/several-machines/" },
+  },
+};
 
 export function defineBotDocs<const Page extends string>(docs: BotDocs<Page>): BotDocs<Page> {
   return docs;

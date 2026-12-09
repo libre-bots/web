@@ -3,27 +3,37 @@ import LanguageSelect from "@astrojs/starlight/components/LanguageSelect.astro";
 import Search from "@astrojs/starlight/components/Search.astro";
 import { BOTS, MenuBar, TopicTabs } from "@librebots/ui";
 import "@librebots/ui/fonts";
-import { SERVER_COUNT_PLACEHOLDER, sitePaths } from "../../config";
+import { LINK_LABELS, SERVER_COUNT_PLACEHOLDER, menuLinks, siteLocale, sitePaths } from "../../config";
+import { DOCS_COPY } from "../../lib/docs/copy";
 import { docsTabs } from "../../lib/docs/topics";
 
-const { locale } = Astro.locals.starlightRoute;
+const locale = siteLocale(Astro.locals.starlightRoute.locale);
 const { pathname } = Astro.url;
 const paths = sitePaths(locale);
 const bots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
-const links = [
-  { label: "Roadmap", href: paths.roadmap },
-  { label: "Docs", href: paths.docs, current: true },
-  { label: "Discord", href: paths.discord },
-  { label: "GitHub", href: paths.github },
-];
 ---
 
-<MenuBar client:load app="Docs" homeHref={paths.home} {bots} {links} servers={SERVER_COUNT_PLACEHOLDER} />
+<MenuBar
+  client:load
+  app={LINK_LABELS[locale].docs}
+  homeHref={paths.home}
+  {bots}
+  links={menuLinks(paths, locale, "docs")}
+  servers={SERVER_COUNT_PLACEHOLDER}
+  {locale}
+/>
 <div class="bar">
   <a class="home" href={paths.docs} aria-current={pathname === paths.docs ? "page" : undefined}>
     ~/docs
   </a>
-  <TopicTabs client:load label="Docs topics" place="bar" tabs={docsTabs(pathname, locale)} class="tabs" />
+  <TopicTabs
+    client:load
+    label={DOCS_COPY[locale].topics.label}
+    place="bar"
+    tabs={docsTabs(pathname, locale)}
+    {locale}
+    class="tabs"
+  />
   <Search />
   <div class="language">
     <LanguageSelect />

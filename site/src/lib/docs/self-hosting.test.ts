@@ -2,26 +2,42 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
-const page = readFileSync(new URL("../../content/docs/docs/self-hosting/index.mdx", import.meta.url), "utf8");
+const CODE_BLOCK = /^( *)```(\S+)([^\n]*)\n(.*?)^\1```$/gms;
 
-const blocks = [...page.matchAll(/^( *)```(\S+)([^\n]*)\n(.*?)^\1```$/gms)].map(
-  ([raw, indent = "", lang = "", meta = "", body = ""]) => ({
+function readDocsPage(path: string): string {
+  return readFileSync(new URL(`../../content/docs/${path}`, import.meta.url), "utf8");
+}
+
+const PAGES = {
+  en: readDocsPage("docs/self-hosting/index.mdx"),
+  de: readDocsPage("de/docs/self-hosting/index.mdx"),
+};
+
+describe("the self-hosting guide", () => {
+  it.each(["index.mdx", "several-machines.mdx"])("%s has the same code blocks in both languages", (file) => {
+    const blocks = (page: string) => [...page.matchAll(CODE_BLOCK)].map(([raw]) => raw);
+    expect(blocks(readDocsPage(`de/docs/self-hosting/${file}`))).toEqual(
+      blocks(readDocsPage(`docs/self-hosting/${file}`)),
+    );
+  });
+});
+
+describe.each(Object.entries(PAGES))("the self-hosting compose file (%s)", (_, page) => {
+  const blocks = [...page.matchAll(CODE_BLOCK)].map(([raw, indent = "", lang = "", meta = "", body = ""]) => ({
     raw,
     lang,
     meta,
     body: body.replace(new RegExp(`^${indent}`, "gm"), ""),
-  }),
-);
+  }));
 
-const composeBlock = blocks.find(({ lang, meta }) => lang === "yaml" && meta.includes('title="compose.yaml"'));
-const composeText = composeBlock?.body ?? "";
-const compose = parse(composeText) as {
-  services: Record<string, { environment?: unknown; depends_on?: Record<string, { condition: string }> }>;
-  secrets: Record<string, { file: string }>;
-};
-const prose = page.replace(composeBlock?.raw ?? "", "");
+  const composeBlock = blocks.find(({ lang, meta }) => lang === "yaml" && meta.includes('title="compose.yaml"'));
+  const composeText = composeBlock?.body ?? "";
+  const compose = parse(composeText) as {
+    services: Record<string, { environment?: unknown; depends_on?: Record<string, { condition: string }> }>;
+    secrets: Record<string, { file: string }>;
+  };
+  const prose = page.replace(composeBlock?.raw ?? "", "");
 
-describe("the self-hosting compose file", () => {
   it("is on the page", () => {
     expect(composeBlock).toBeDefined();
   });

@@ -9,6 +9,7 @@
 <script lang="ts">
   import BotMenuItems, { type MenuBot } from "./BotMenuItems.svelte";
   import { ORG } from "./bots";
+  import { LANGUAGE_NAMES, UI_COPY, type Locale } from "./copy";
   import Mascot from "./Mascot.svelte";
 
   interface Props {
@@ -18,10 +19,25 @@
     bots: MenuBot[];
     links: MenuLink[];
     servers?: string;
+    locale: Locale;
+    /** This page in every language; without it the bar shows no language switch. */
+    languages?: Record<Locale, string> | undefined;
     class?: string;
   }
 
-  let { app, homeHref, homeCurrent = false, bots, links, servers = "[N]", class: className }: Props = $props();
+  let {
+    app,
+    homeHref,
+    homeCurrent = false,
+    bots,
+    links,
+    servers = "[N]",
+    locale,
+    languages,
+    class: className,
+  }: Props = $props();
+
+  const copy = $derived(UI_COPY[locale].menuBar);
 
   let open = $state<"bots" | "all" | null>(null);
   let clock = $state("");
@@ -62,14 +78,14 @@
 >
   <a
     href={homeHref}
-    aria-label="Libre Bots home"
+    aria-label={copy.home}
     aria-current={homeCurrent ? "page" : "false"}
     class="flex flex-none items-center rounded-control p-1"
   >
     <Mascot logo={ORG.logo} colour="#2c2c2a" eyes="#f1efe8" width={20} height={25} blink antenna />
   </a>
   <b class="min-w-0 overflow-hidden font-bold text-ellipsis whitespace-nowrap">{app}</b>
-  <nav aria-label="Site" class="flex items-center gap-1 phone:hidden">
+  <nav aria-label={copy.site} class="flex items-center gap-1 phone:hidden">
     <div class="relative">
       <button
         bind:this={botsButton}
@@ -83,7 +99,7 @@
         ]}
         onclick={() => toggle("bots")}
       >
-        Bots
+        {copy.bots}
         <svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true">
           <path
             d="M1.5 3.5L5 7L8.5 3.5"
@@ -100,7 +116,7 @@
           data-nav="bots"
           class="absolute top-8 left-0 box-content w-[270px] rounded-menu border-2 border-night bg-paper p-[5px] text-ink shadow-menu"
         >
-          <BotMenuItems {bots} />
+          <BotMenuItems {bots} {locale} />
         </ul>
       {/if}
     </div>
@@ -118,13 +134,33 @@
     {/each}
   </nav>
   <span class="flex-1"></span>
+  {#if languages}
+    <nav aria-label={copy.language} class="flex flex-none items-center font-semibold phone:hidden">
+      {#each Object.entries(LANGUAGE_NAMES) as [code, name], i (code)}
+        {#if i > 0}<span aria-hidden="true" class="text-stone">·</span>{/if}
+        <a
+          class={[
+            "rounded-control px-1.5 py-[3px] no-underline",
+            code === locale ? "bg-ink text-paper" : "text-ink hover:bg-sand",
+          ]}
+          href={languages[code as Locale]}
+          hreflang={code}
+          lang={code}
+          aria-label={name}
+          aria-current={code === locale ? "true" : "false"}
+        >
+          {code.toUpperCase()}
+        </a>
+      {/each}
+    </nav>
+  {/if}
   <span
     class="flex items-center gap-[7px] rounded-full border-2 border-ink px-2.5 py-[2px] font-semibold whitespace-nowrap"
   >
     <svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true">
       <circle class="animate-antenna" cx="5" cy="5" r="5" fill="#5dcaa5" />
     </svg>
-    {servers} servers
+    {copy.servers(servers)}
   </span>
   <span class="inline-block min-w-[5ch] tabular-nums phone:hidden">{clock}</span>
   <button
@@ -138,17 +174,17 @@
     ]}
     onclick={() => toggle("all")}
   >
-    Menu
+    {copy.menu}
   </button>
   {#if open === "all"}
     <nav
-      aria-label="Site"
+      aria-label={copy.site}
       data-nav="all"
       class="absolute top-10 right-2 hidden w-[min(290px,calc(100%-16px))] rounded-menu border-2 border-night bg-paper p-[5px] text-ink shadow-menu phone:block"
     >
-      <p class="px-2 pt-1.5 pb-1 font-mono text-[11px] font-semibold text-stone">Bots</p>
+      <p class="px-2 pt-1.5 pb-1 font-mono text-[11px] font-semibold text-stone">{copy.bots}</p>
       <ul>
-        <BotMenuItems {bots} />
+        <BotMenuItems {bots} {locale} />
       </ul>
       <span aria-hidden="true" class="mx-2 my-1 block h-[2px] bg-dust"></span>
       {#each links as { label, href, current } (label)}
@@ -163,6 +199,24 @@
           {label}
         </a>
       {/each}
+      {#if languages}
+        <span aria-hidden="true" class="mx-2 my-1 block h-[2px] bg-dust"></span>
+        <p class="px-2 pt-1.5 pb-1 font-mono text-[11px] font-semibold text-stone">{copy.language}</p>
+        {#each Object.entries(LANGUAGE_NAMES) as [code, name] (code)}
+          <a
+            class={[
+              "block rounded-control p-2 no-underline hover:aria-[current=false]:bg-sand",
+              code === locale ? "bg-ink text-paper" : "text-ink",
+            ]}
+            href={languages[code as Locale]}
+            hreflang={code}
+            lang={code}
+            aria-current={code === locale ? "true" : "false"}
+          >
+            {name}
+          </a>
+        {/each}
+      {/if}
     </nav>
   {/if}
 </header>

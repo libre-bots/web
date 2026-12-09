@@ -1,9 +1,12 @@
 ---
 import { Aside } from "@astrojs/starlight/components";
 import { BOTS, inviteUrl } from "@librebots/ui";
-import { sitePaths } from "../../config";
+import { siteLocale, sitePaths } from "../../config";
+import { DOCS_COPY } from "../../lib/docs/copy";
 
-const paths = sitePaths(Astro.locals.starlightRoute.locale);
+const locale = siteLocale(Astro.locals.starlightRoute.locale);
+const paths = sitePaths(locale);
+const copy = DOCS_COPY[locale];
 const invites = BOTS.flatMap((bot) => {
   const href = inviteUrl(bot);
   return href === undefined ? [] : [{ name: bot.name, href }];
@@ -11,16 +14,19 @@ const invites = BOTS.flatMap((bot) => {
 ---
 
 {invites.length === 0 ? (
-  <Aside title="Not open yet">
-    The hosted bots are not open yet. To run your own, follow the <a href={paths.selfHosting}>self-hosting guide</a>.
+  <Aside title={copy.notOpen.title}>
+    <p>
+      {copy.notOpen.before} <a href={paths.selfHosting}>{copy.notOpen.link}</a>
+      {copy.notOpen.after}
+    </p>
   </Aside>
 ) : (
   <>
-    <p>Each bot has its own invite. Pick your server and keep the permissions Discord shows.</p>
+    <p>{copy.invites}</p>
     <ul>
       {invites.map((invite) => (
         <li>
-          <a href={invite.href}>Add {invite.name} to Discord</a>
+          <a href={invite.href}>{copy.addToDiscord(invite.name)}</a>
         </li>
       ))}
     </ul>

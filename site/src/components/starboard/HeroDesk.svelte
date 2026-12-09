@@ -1,20 +1,36 @@
 <script lang="ts">
-  import { BOTS, Dock, DockDivider, DockItem, Mascot, MenuBar, ORG, Window, blinkDelay, findBot } from "@librebots/ui";
+  import {
+    BOTS,
+    BOT_STATES,
+    BOT_TEXT,
+    Dock,
+    DockDivider,
+    DockItem,
+    Mascot,
+    MenuBar,
+    ORG,
+    Window,
+    blinkDelay,
+    findBot,
+    type Locale,
+  } from "@librebots/ui";
   import { tick } from "svelte";
-  import type { Paths } from "../../config";
-  import { nextQuip, quip } from "./content";
-  import { statusLines } from "./simulator";
+  import { menuLinks, type Paths } from "../../config";
+  import { STARBOARD_COPY } from "./copy";
+  import { nextQuip, quip, statusLines } from "./simulator";
   import { simulator } from "./simulator-state.svelte";
 
   interface Props {
     paths: Paths;
     servers: string;
     links: { addToDiscord: string | undefined; docs: string; github: string };
+    locale: Locale;
   }
 
-  let { paths, servers, links }: Props = $props();
+  let { paths, servers, links, locale }: Props = $props();
 
   const starboard = findBot("starboard");
+  const copy = $derived(STARBOARD_COPY[locale].hero);
 
   let hero = $state<"open" | "closing" | "closed" | "reopened">("open");
   let quipIndex = $state(0);
@@ -26,14 +42,8 @@
   const menuBots = $derived(
     BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug], current: bot.slug === "starboard" })),
   );
-  const menuLinks = $derived([
-    { label: "Roadmap", href: paths.roadmap },
-    { label: "Docs", href: paths.docs },
-    { label: "Discord", href: paths.discord },
-    { label: "GitHub", href: paths.github },
-  ]);
   const status = $derived.by(() => {
-    const lines = statusLines(servers, simulator.posts.length, simulator.stars);
+    const lines = statusLines(servers, simulator.posts.length, simulator.stars, locale);
     return lines[statusTick % lines.length];
   });
 
@@ -71,7 +81,15 @@
 <div
   class="relative flex flex-col min-h-[clamp(620px,84vh,740px)] overflow-hidden bg-ink bg-[radial-gradient(#4a4a45_1.2px,transparent_1.6px)] bg-size-[22px_22px] text-paper phone:pb-6"
 >
-  <MenuBar app={starboard.name} homeHref={paths.home} bots={menuBots} links={menuLinks} {servers} />
+  <MenuBar
+    app={starboard.name}
+    homeHref={paths.home}
+    bots={menuBots}
+    links={menuLinks(paths, locale)}
+    {servers}
+    {locale}
+    languages={paths.languages}
+  />
 
   {#if hero === "closed"}
     <div
@@ -87,12 +105,10 @@
         <span
           class="rounded-[5px] px-2 py-[2px] group-hover:bg-paper group-hover:text-ink group-focus-visible:bg-paper group-focus-visible:text-ink"
         >
-          Open {starboard.name}
+          {copy.open(starboard.name)}
         </span>
       </button>
-      <p class="max-w-[22em] font-mono text-[12.5px] leading-[1.6] text-fog">
-        Closed. The bot doesn't mind: it counts on Discord, not in your browser.
-      </p>
+      <p class="max-w-[22em] font-mono text-[12.5px] leading-[1.6] text-fog">{copy.closed}</p>
     </div>
   {:else}
     <Window
@@ -105,6 +121,7 @@
       shadow="10px 10px 0 {starboard.colour}"
       closing={hero === "closing"}
       pop={hero === "reopened"}
+      {locale}
       class="relative z-[5] mt-4 mr-[clamp(22px,2.8vw,40px)] mb-[116px] ml-[clamp(12px,2.2vw,32px)] flex flex-1 origin-bottom flex-col phone:mt-4 phone:mr-3.5 phone:mb-[26px] phone:ml-3"
       onminimise={hide}
       onclose={hide}
@@ -117,7 +134,7 @@
             Libre<br />Starboard
           </h1>
           <p class="mt-[18px] max-w-[26em] text-[clamp(18px,1.5vw,21px)] leading-[1.4] font-semibold">
-            {starboard.tagline}
+            {BOT_TEXT[locale].starboard.tagline}
           </p>
           <div class="mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-2.5 font-semibold">
             {#if links.addToDiscord}
@@ -125,14 +142,14 @@
                 class="rounded-menu border-2 border-ink bg-starboard px-[18px] py-2.5 text-ink no-underline shadow-[4px_4px_0_#2c2c2a] transition-transform duration-[250ms] ease-[cubic-bezier(.3,1.7,.5,1)] hover:-translate-y-[3px]"
                 href={links.addToDiscord}
               >
-                Add to Discord
+                {copy.addToDiscord}
               </a>
             {/if}
             <a class="rounded-menu border-2 border-ink px-4 py-2.5 text-ink no-underline" href={links.docs}>
-              Documentation
+              {copy.docs}
             </a>
-            <a class="text-ink underline" href="#try">Try it here</a>
-            <a class="text-ink underline" href={paths.selfHosting}>Run it yourself</a>
+            <a class="text-ink underline" href="#try">{copy.tryIt}</a>
+            <a class="text-ink underline" href={paths.selfHosting}>{copy.runIt}</a>
             <a class="text-ink underline" href={links.github}>GitHub</a>
           </div>
         </div>
@@ -141,13 +158,13 @@
             aria-live="polite"
             class="relative min-h-[4.4em] self-stretch rounded-[14px] border-2 border-ink bg-[#fffdf6] px-3.5 py-2.5 text-[15px] leading-[1.4]"
           >
-            {quip(quipIndex, simulator.counting)}
+            {quip(quipIndex, simulator.counting, locale)}
             <span
               aria-hidden="true"
               class="absolute -bottom-[9px] left-1/2 -ml-[7px] h-3.5 w-3.5 rotate-45 border-r-2 border-b-2 border-ink bg-[#fffdf6]"
             ></span>
           </p>
-          <button type="button" aria-label="Poke the star" class="w-[min(220px,70%)] cursor-pointer" onclick={poke}>
+          <button type="button" aria-label={copy.poke} class="w-[min(220px,70%)] cursor-pointer" onclick={poke}>
             <span class={["block origin-bottom", hops && (hops % 2 ? "hop-a" : "hop-b")]}>
               <Mascot
                 logo={starboard.logo}
@@ -168,17 +185,21 @@
   <Dock>
     {#each BOTS as bot, i (bot.slug)}
       {#if bot.slug === starboard.slug}
-        <DockItem label="{bot.name}, this page" tip="{bot.short} · you are here" current running onclick={reopen}>
+        <DockItem label={copy.here(bot.name)} tip={copy.hereTip(bot.short)} current running onclick={reopen}>
           <Mascot logo={bot.logo} colour={bot.colour} width={54} blink blinkDelay={blinkDelay(i)} track class="block" />
         </DockItem>
       {:else}
-        <DockItem label="{bot.name} page" tip="{bot.short} · {bot.state}" href={paths.bots[bot.slug]}>
+        <DockItem
+          label={copy.botPage(bot.name)}
+          tip="{bot.short} · {BOT_STATES[locale][bot.state]}"
+          href={paths.bots[bot.slug]}
+        >
           <Mascot logo={bot.logo} colour={bot.colour} width={54} blink blinkDelay={blinkDelay(i)} track class="block" />
         </DockItem>
       {/if}
     {/each}
     <DockDivider />
-    <DockItem label="{ORG.name} home" tip="{ORG.name} · home" href={paths.home}>
+    <DockItem label={copy.home(ORG.name)} tip={copy.homeTip(ORG.name)} href={paths.home}>
       <Mascot
         logo={ORG.logo}
         colour={ORG.colour}

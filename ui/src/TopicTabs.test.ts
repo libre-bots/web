@@ -16,6 +16,7 @@ const props = {
     },
     { label: "Reference", href: "/docs/reference/kit/" },
   ],
+  locale: "en" as const,
 };
 
 describe("TopicTabs", () => {

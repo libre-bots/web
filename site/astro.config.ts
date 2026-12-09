@@ -26,21 +26,21 @@ const movedPages = {
 export default defineConfig({
   site: "https://librebots.org",
   adapter: node({ mode: "standalone" }),
-  i18n: {
-    defaultLocale: "en",
-    locales: ["en", "de"],
-    routing: { prefixDefaultLocale: false },
-  },
   redirects: Object.fromEntries(
     Object.entries(movedPages).flatMap(([from, to]) => [
       [from, to],
       [`/de${from}`, `/de${to}`],
     ]),
   ),
-  markdown: { processor: satteri({ hastPlugins: [slashCommands] }) },
+  markdown: {
+    // `## Überschrift {#english-id}` keeps anchors that other pages link to the same in every language.
+    processor: satteri({ features: { attributes: true }, hastPlugins: [slashCommands] }),
+  },
   integrations: [
     svelte({ compilerOptions: { runes: true } }),
     starlight({
+      // Starlight builds Astro's `i18n` from these; with Astro's own, German Markdown gets English anchor labels.
+      locales: { root: { label: "English", lang: "en" }, de: { label: "Deutsch", lang: "de" } },
       favicon: "/favicon.svg",
       head: [
         { tag: "link", attrs: { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" } },

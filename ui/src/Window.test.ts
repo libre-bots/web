@@ -8,7 +8,7 @@ import Window from "./Window.svelte";
 const body = createRawSnippet(() => ({ render: () => "<p>Inside</p>" }));
 const starboard = findBot("starboard");
 
-function renderWindow(extra: { pop?: boolean; statusEnd?: typeof body } = {}) {
+function renderWindow(extra: { pop?: boolean; statusEnd?: typeof body; locale?: "en" | "de" } = {}) {
   const onminimise = vi.fn();
   const onclose = vi.fn();
   render(Window, {
@@ -21,6 +21,7 @@ function renderWindow(extra: { pop?: boolean; statusEnd?: typeof body } = {}) {
     onminimise,
     onclose,
     children: body,
+    locale: "en",
     ...extra,
   });
   return { onminimise, onclose };
@@ -44,6 +45,13 @@ describe("Window", () => {
 
     expect(onminimise).toHaveBeenCalledOnce();
     expect(onclose).toHaveBeenCalledOnce();
+  });
+
+  it("names its controls in German when asked to", () => {
+    renderWindow({ locale: "de" });
+
+    expect(screen.getByRole("button", { name: "LibreStarboard minimieren" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "LibreStarboard schließen" })).toBeInTheDocument();
   });
 
   it("pops in unless it is already in place", () => {

@@ -1,16 +1,18 @@
 ---
 import Default from "@astrojs/starlight/components/Footer.astro";
-import { sitePaths } from "../../config";
+import { LINK_LABELS, siteLocale, sitePaths } from "../../config";
+import { DOCS_COPY } from "../../lib/docs/copy";
 
-const paths = sitePaths(Astro.locals.starlightRoute.locale);
+const locale = siteLocale(Astro.locals.starlightRoute.locale);
+const paths = sitePaths(locale);
 ---
 
 <Default>
   <slot />
 </Default>
-<nav class="legal" aria-label="Legal">
-  <a href={paths.privacy}>Privacy</a>
-  <a href={paths.terms}>Terms</a>
+<nav class="legal" aria-label={DOCS_COPY[locale].legal}>
+  <a href={paths.privacy}>{LINK_LABELS[locale].privacy}</a>
+  <a href={paths.terms}>{LINK_LABELS[locale].terms}</a>
 </nav>
 
 <style>

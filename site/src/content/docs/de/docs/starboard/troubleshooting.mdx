@@ -1,0 +1,44 @@
+---
+title: Fehlerbehebung
+description: Was du prüfen kannst, wenn LibreStarboard nicht tut, was du erwartest.
+---
+
+<p class="lead">Was du prüfen kannst, wenn das Starboard nicht tut, was du erwartest.</p>
+
+## Nichts kommt aufs Board
+
+- `/einstellungen board` zeigt, ob das Board an ist, und nennt die Berechtigungen, die dem Bot im Board-Kanal fehlen.
+- In den Kanälen, in denen reagiert wird, braucht der Bot „Kanäle ansehen“ und „Nachrichtenverlauf anzeigen“; siehe
+  [die Berechtigungen](/de/docs/starboard/#add-the-bot).
+- Nur Reaktionen mit einem Plus-Emoji zählen. Bots zählen nie, und die eigenen Reaktionen des Autors nur, wenn
+  **Eigene Reaktionen zählen** an ist.
+- Nachrichten von Bots kommen nur aufs Board, wenn **Bot-Nachrichten zulassen** an ist.
+- Nachrichten aus altersbeschränkten Kanälen kommen nur auf ein altersbeschränktes Board.
+
+## Eine Einstellung wird abgelehnt
+
+| Meldung                         | Was hilft                                                                    |
+| ------------------------------- | ---------------------------------------------------------------------------- |
+| Kein Board-Kanal                | Wähl einen Kanal, bevor du das Board anschaltest.                            |
+| Fehlende Rechte                 | Gib dem Bot die Berechtigungen, die er nennt, oder wähl einen anderen Kanal. |
+| Zahlen passen nicht zusammen    | „Post entfernt bei“ muss unter den nötigen Reaktionen liegen.                |
+| Kein Emoji, das ich zählen kann | Nimm Standard-Emojis oder die eigenen dieses Servers.                        |
+| Plus darf nicht leer sein       | Gib bei Plus mindestens ein Emoji an.                                        |
+| Emoji doppelt                   | Gib jedes Emoji nur einmal an, bei Plus oder bei Minus.                      |
+| Zu viele Emojis                 | Das Board nimmt höchstens 10, plus und minus zusammen.                       |
+
+## Ein Post ist zurückgekommen oder bleibt weg
+
+Was passiert, wenn jemand einen Post von Hand löscht, hängt von **Wenn ein Post gelöscht wird** in
+`/einstellungen verhalten` ab: Nichts, Neu posten, Einfrieren oder Papierkorb. Siehe
+[Bearbeitungen und Löschungen](/de/docs/starboard/edits-and-deletions/).
+
+## Das Zurücksetzen wurde nicht bestätigt
+
+Der Bot konnte seine Daten nicht erreichen und weiß deshalb nicht, ob das Starboard zurückgesetzt wurde.
+Prüf es in einer Minute noch einmal mit `/einstellungen zurücksetzen`.
+
+## Dein eigener Bot verbindet sich nicht
+
+Schalte im Discord-Entwicklerportal den **Message Content Intent** für den Bot ein. Ohne ihn lehnt Discord die
+Verbindung des Bots ab.

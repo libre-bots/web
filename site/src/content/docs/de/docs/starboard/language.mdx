@@ -1,0 +1,26 @@
+---
+title: Sprache
+description: Wähl, in welcher Sprache LibreStarboard auf deinem Server schreibt.
+---
+
+import OptionTable from "../../../../../components/docs/OptionTable.astro";
+import SettingTable from "../../../../../components/docs/SettingTable.astro";
+import { STARBOARD_DOCS } from "../../../../../lib/docs/starboard";
+
+<p class="lead">Die Sprache von allem, was der Bot für den ganzen Server schreibt, Posts eingeschlossen.</p>
+
+Der Bot startet mit der Sprache, die der Server in Discord hat, oder mit Englisch, wenn er die nicht spricht. Das
+Einstellungs-Panel und andere Antworten, die nur du siehst, bleiben in deiner eigenen Discord-Sprache. Mehr dazu unter
+[Sprache](/de/docs/getting-started/every-bot/#language).
+
+## Ändern
+
+```text title="Discord · Nachrichtenfeld"
+/einstellungen sprache sprache: Deutsch
+```
+
+<OptionTable docs={STARBOARD_DOCS} command="/einstellungen sprache" />
+
+Ohne die Option zeigt `/einstellungen sprache` die aktuelle Sprache. Die Seite **Sprache** im Panel hat ein Menü dafür.
+
+<SettingTable docs={STARBOARD_DOCS} page="language" />

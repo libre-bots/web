@@ -1,0 +1,33 @@
+---
+title: Befehle
+description: Alle Befehle von LibreStarboard, ihre Optionen und wer sie nutzen darf.
+---
+
+import CommandTable from "../../../../../components/docs/CommandTable.astro";
+import OptionTable from "../../../../../components/docs/OptionTable.astro";
+import { STARBOARD_DOCS } from "../../../../../lib/docs/starboard";
+
+<p class="lead">Alle Befehle, was sie tun und wer sie nutzen darf.</p>
+
+Die Befehle unter `/einstellungen` funktionieren nur auf Servern. Jede Antwort sieht nur das Mitglied, das den Befehl
+genutzt hat.
+
+<CommandTable docs={STARBOARD_DOCS} />
+
+## Optionen
+
+### `/einstellungen board`
+
+<OptionTable docs={STARBOARD_DOCS} command="/einstellungen board" />
+
+### `/einstellungen zählen`
+
+<OptionTable docs={STARBOARD_DOCS} command="/einstellungen zählen" />
+
+### `/einstellungen emojis`
+
+<OptionTable docs={STARBOARD_DOCS} command="/einstellungen emojis" />
+
+### `/einstellungen sprache`
+
+<OptionTable docs={STARBOARD_DOCS} command="/einstellungen sprache" />

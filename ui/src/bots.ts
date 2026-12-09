@@ -1,3 +1,7 @@
+import type { Locale } from "./copy";
+
+export type { Locale } from "./copy";
+
 export type BotSlug = "starboard" | "tickets" | "moderation" | "welcome" | "giveaways" | "community" | "tools";
 export type BotState = "in development" | "planned";
 
@@ -24,9 +28,6 @@ export interface Bot {
   short: string;
   colour: string;
   state: BotState;
-  /** What the bot does, in a few words. */
-  job: string;
-  tagline: string;
   logo: Logo;
   /** The ID of the official application; without one the bot can't be added yet. */
   clientId?: string;
@@ -51,8 +52,6 @@ export const BOTS: readonly Bot[] = [
     short: "Starboard",
     colour: "#ef9f27",
     state: "in development",
-    job: "Best messages on a board",
-    tagline: "Your server's best messages, kept where they can't scroll away.",
     permissions: ["viewChannel", "sendMessages", "readMessageHistory", "addReactions", "attachFiles"],
     logo: {
       viewBox: "0 0 1024 1024",
@@ -66,8 +65,6 @@ export const BOTS: readonly Bot[] = [
     short: "Tickets",
     colour: "#5dcaa5",
     state: "planned",
-    job: "Support tickets and modmail",
-    tagline: "Members ask, staff answer, and nothing gets lost in #general.",
     logo: {
       viewBox: "0 0 1024 1024",
       body: "M191.5 436.89 L191.5 354.5 C191.5 329.647 211.647 309.5 236.5 309.5 L787.5 309.5 C812.353 309.5 832.5 329.647 832.5 354.5 L832.5 436.89 C832.5 442.496 827.819 447.211 821.71 447.759 C807.182 449.06 793.012 455.271 781.892 466.392 C756.703 491.58 756.703 532.42 781.892 557.608 C793.012 568.729 807.182 574.94 821.71 576.241 C827.819 576.789 832.5 581.504 832.5 587.11 L832.5 669.5 C832.5 694.353 812.353 714.5 787.5 714.5 L236.5 714.5 C211.647 714.5 191.5 694.353 191.5 669.5 L191.5 587.11 C191.5 581.504 196.181 576.789 202.29 576.241 C216.818 574.94 230.988 568.729 242.108 557.608 C267.297 532.42 267.297 491.58 242.108 466.392 C230.988 455.271 216.818 449.06 202.29 447.759 C196.181 447.211 191.5 442.496 191.5 436.89 Z",
@@ -80,8 +77,6 @@ export const BOTS: readonly Bot[] = [
     short: "Moderation",
     colour: "#f0997b",
     state: "planned",
-    job: "Cases, automod, anti-raid, logs",
-    tagline: "Protects the server by hand and on its own, and writes down what it did.",
     logo: {
       viewBox: "0 0 1024 1024",
       body: "M518.88 171.385 L796.38 267.604 C804.832 270.535 810.5 278.499 810.5 287.445 L810.5 491 C810.5 685.263 654.077 806.367 519.728 861.869 C514.779 863.914 509.221 863.914 504.272 861.869 C369.923 806.367 213.5 685.263 213.5 491 L213.5 287.445 C213.5 278.499 219.168 270.535 227.62 267.604 L505.12 171.385 C509.577 169.84 514.423 169.84 518.88 171.385 Z",
@@ -94,8 +89,6 @@ export const BOTS: readonly Bot[] = [
     short: "Welcome",
     colour: "#85b7eb",
     state: "planned",
-    job: "Greetings, join roles, verification",
-    tagline: "Says hello, checks they're human, hands out roles and knows who sent them.",
     logo: {
       viewBox: "0 0 1024 1024",
       body: "M230.947 469.053 L299.515 400.485 C307.074 392.926 320 398.28 320 408.971 L320 523.706 C320 533.316 309.269 539.027 301.298 533.66 L232.73 487.492 C226.468 483.275 225.609 474.391 230.947 469.053 Z M704 523.706 L704 408.971 C704 398.28 716.926 392.926 724.485 400.485 L793.053 469.053 C798.391 474.391 797.532 483.275 791.27 487.492 L722.702 533.66 C714.731 539.027 704 533.316 704 523.706 Z M344 236 C344 216.118 360.118 200 380 200 L644 200 C663.882 200 680 216.118 680 236 L680 556.026 C680 560.019 678.014 563.75 674.702 565.98 L518.702 671.02 C514.651 673.748 509.349 673.748 505.298 671.02 L349.298 565.98 C345.986 563.75 344 560.019 344 556.026 Z M212 784 L212 525.013 C212 515.404 222.731 509.692 230.702 515.059 L491.893 690.928 C504.048 699.113 519.952 699.113 532.107 690.928 L793.298 515.059 C801.269 509.692 812 515.404 812 525.013 L812 784 C812 803.882 795.882 820 776 820 L248 820 C228.118 820 212 803.882 212 784 Z",
@@ -108,8 +101,6 @@ export const BOTS: readonly Bot[] = [
     short: "Giveaways",
     colour: "#ed93b1",
     state: "planned",
-    job: "Fair giveaways",
-    tagline: "Fair draws, real requirements, and a reroll when the winner ghosts.",
     logo: {
       viewBox: "0 0 1024 1024",
       body: "M302 490 L722 490 C728.627 490 734 495.373 734 502 L734 798 C734 804.627 728.627 810 722 810 L302 810 C295.373 810 290 804.627 290 798 L290 502 C290 495.373 295.373 490 302 490 Z M361 270 C361 230.788 392.788 199 432 199 C462.268 199 488.112 217.94 498.327 244.614 L512 277.981 L525.673 244.614 C535.888 217.94 561.732 199 592 199 C631.212 199 663 230.788 663 270 C663 300.268 644.06 326.112 617.386 336.327 L603.542 342 L748 342 C771.196 342 790 360.804 790 384 L790 426 C790 449.196 771.196 468 748 468 L276 468 C252.804 468 234 449.196 234 426 L234 384 C234 360.804 252.804 342 276 342 L420.458 342 L406.614 336.327 C379.94 326.112 361 300.268 361 270 Z M432 241 C415.984 241 403 253.984 403 270 C403 282.37 410.745 292.931 421.651 297.099 L476.575 319.555 C477.18 316.207 478.248 313.021 479.711 310.063 L459.099 259.651 C454.931 248.745 444.37 241 432 241 Z M592 241 C579.63 241 569.069 248.745 564.901 259.651 L544.289 310.063 C545.752 313.021 546.82 316.207 547.425 319.555 L602.349 297.099 C613.255 292.931 621 282.37 621 270 C621 253.984 608.016 241 592 241 Z",
@@ -122,8 +113,6 @@ export const BOTS: readonly Bot[] = [
     short: "Community",
     colour: "#afa9ec",
     state: "planned",
-    job: "Levels, events, polls, birthdays",
-    tagline: "Levels, events, polls and suggestions: the stuff members show up for.",
     logo: {
       viewBox: "0 0 1024 1024",
       body: "M278.369 790.056 L337.746 643.093 C340.935 635.198 351.234 632.534 359.368 637.499 C374.862 646.957 393.744 650.087 411.934 645.581 C422.351 662.86 439.54 674.368 458.686 677.856 C468.456 679.635 474.508 688.998 471.192 697.204 L411.883 843.999 C408.143 853.258 395.39 854.163 390.378 845.526 L356.913 787.854 L292.778 806.093 C283.173 808.825 274.628 799.314 278.369 790.056 Z M745.631 790.056 L686.254 643.093 C683.065 635.198 672.766 632.534 664.632 637.499 C649.138 646.957 630.256 650.087 612.066 645.581 C601.649 662.86 584.46 674.368 565.314 677.856 C555.544 679.635 549.492 688.998 552.808 697.204 L612.117 843.999 C615.857 853.258 628.61 854.163 633.622 845.526 L667.087 787.854 L731.222 806.093 C740.827 808.825 749.372 799.314 745.631 790.056 Z M462.252 153.9 C483.155 149.742 503.555 160.791 512 179.395 C520.445 160.791 540.845 149.742 561.748 153.9 C582.651 158.058 597.27 176.072 597.953 196.492 C612.875 182.536 635.95 180.135 653.67 191.975 C671.391 203.816 678.003 226.053 670.82 245.18 C689.947 237.997 712.184 244.609 724.025 262.33 C735.865 280.05 733.464 303.125 719.508 318.047 C739.928 318.73 757.942 333.349 762.1 354.252 C766.258 375.155 755.209 395.555 736.605 404 C755.209 412.445 766.258 432.845 762.1 453.748 C757.942 474.651 739.928 489.27 719.508 489.953 C733.464 504.875 735.865 527.95 724.025 545.67 C712.184 563.391 689.947 570.003 670.82 562.82 C678.003 581.947 671.391 604.184 653.67 616.025 C635.95 627.865 612.875 625.464 597.953 611.508 C597.27 631.928 582.651 649.942 561.748 654.1 C540.845 658.258 520.445 647.209 512 628.605 C503.555 647.209 483.155 658.258 462.252 654.1 C441.349 649.942 426.73 631.928 426.047 611.508 C411.125 625.464 388.05 627.865 370.33 616.025 C352.609 604.184 345.997 581.947 353.18 562.82 C334.053 570.003 311.816 563.391 299.975 545.67 C288.135 527.95 290.536 504.875 304.492 489.953 C284.072 489.27 266.058 474.651 261.9 453.748 C257.742 432.845 268.791 412.445 287.395 404 C268.791 395.555 257.742 375.155 261.9 354.252 C266.058 333.349 284.072 318.73 304.492 318.047 C290.536 303.125 288.135 280.05 299.975 262.33 C311.816 244.609 334.053 237.997 353.18 245.18 C345.997 226.053 352.609 203.816 370.33 191.975 C388.05 180.135 411.125 182.536 426.047 196.492 C426.73 176.072 441.349 158.058 462.252 153.9 Z",
@@ -136,8 +125,6 @@ export const BOTS: readonly Bot[] = [
     short: "Tools",
     colour: "#ceda84",
     state: "planned",
-    job: "Role menus, feeds, utilities",
-    tagline: "Role menus, feeds, a message builder, voice rooms and every small job in between.",
     logo: {
       viewBox: "0 0 1024 1024",
       body: "M363.852 222.67 L412.169 202.656 C421.781 198.675 432.867 201.971 438.743 210.556 L469.287 255.183 C473.903 261.927 482.032 265.644 490.565 264.913 C504.815 263.692 519.185 263.692 533.435 264.913 C541.968 265.644 550.097 261.927 554.713 255.183 L585.257 210.556 C591.133 201.971 602.219 198.675 611.831 202.656 L660.148 222.67 C669.76 226.651 675.269 236.821 673.353 247.047 L663.392 300.212 C661.887 308.248 665.01 316.628 671.566 322.144 C682.511 331.352 692.648 341.489 701.856 352.434 C707.372 358.99 715.752 362.113 723.788 360.608 L776.953 350.647 C787.179 348.731 797.349 354.24 801.33 363.852 L821.344 412.169 C825.325 421.781 822.029 432.867 813.444 438.743 L768.817 469.287 C762.073 473.903 758.356 482.032 759.087 490.565 C760.308 504.815 760.308 519.185 759.087 533.435 C758.356 541.968 762.073 550.097 768.817 554.713 L813.444 585.257 C822.029 591.133 825.325 602.219 821.344 611.831 L801.33 660.148 C797.349 669.76 787.179 675.269 776.953 673.353 L723.788 663.392 C715.752 661.887 707.372 665.01 701.856 671.566 C692.648 682.511 682.511 692.648 671.566 701.856 C665.01 707.372 661.887 715.752 663.392 723.788 L673.353 776.953 C675.269 787.179 669.76 797.349 660.148 801.33 L611.831 821.344 C602.219 825.325 591.133 822.029 585.257 813.444 L554.713 768.817 C550.097 762.073 541.968 758.356 533.435 759.087 C519.185 760.308 504.815 760.308 490.565 759.087 C482.032 758.356 473.903 762.073 469.287 768.817 L438.743 813.444 C432.867 822.029 421.781 825.325 412.169 821.344 L363.852 801.33 C354.24 797.349 348.731 787.179 350.647 776.953 L360.608 723.788 C362.113 715.752 358.99 707.372 352.434 701.856 C341.489 692.648 331.352 682.511 322.144 671.566 C316.628 665.01 308.248 661.887 300.212 663.392 L247.047 673.353 C236.821 675.269 226.651 669.76 222.67 660.148 L202.656 611.831 C198.675 602.219 201.971 591.133 210.556 585.257 L255.183 554.713 C261.927 550.097 265.644 541.968 264.913 533.435 C263.692 519.185 263.692 504.815 264.913 490.565 C265.644 482.032 261.927 473.903 255.183 469.287 L210.556 438.743 C201.971 432.867 198.675 421.781 202.656 412.169 L222.67 363.852 C226.651 354.24 236.821 348.731 247.047 350.647 L300.212 360.608 C308.248 362.113 316.628 358.99 322.144 352.434 C331.352 341.489 341.489 331.352 352.434 322.144 C358.99 316.628 362.113 308.248 360.608 300.212 L350.647 247.047 C348.731 236.821 354.24 226.651 363.852 222.67 Z",
@@ -145,6 +132,82 @@ export const BOTS: readonly Bot[] = [
     },
   },
 ];
+
+interface BotText {
+  /** What the bot does, in a few words. */
+  job: string;
+  tagline: string;
+}
+
+/** Each bot's job and tagline, by locale. */
+export const BOT_TEXT: Record<Locale, Record<BotSlug, BotText>> = {
+  en: {
+    starboard: {
+      job: "Best messages on a board",
+      tagline: "Your server's best messages, kept where they can't scroll away.",
+    },
+    tickets: {
+      job: "Support tickets and modmail",
+      tagline: "Members ask, staff answer, and nothing gets lost in #general.",
+    },
+    moderation: {
+      job: "Cases, automod, anti-raid, logs",
+      tagline: "Protects the server by hand and on its own, and writes down what it did.",
+    },
+    welcome: {
+      job: "Greetings, join roles, verification",
+      tagline: "Says hello, checks they're human, hands out roles and knows who sent them.",
+    },
+    giveaways: {
+      job: "Fair giveaways",
+      tagline: "Fair draws, real requirements, and a reroll when the winner ghosts.",
+    },
+    community: {
+      job: "Levels, events, polls, birthdays",
+      tagline: "Levels, events, polls and suggestions: the stuff members show up for.",
+    },
+    tools: {
+      job: "Role menus, feeds, utilities",
+      tagline: "Role menus, feeds, a message builder, voice rooms and every small job in between.",
+    },
+  },
+  de: {
+    starboard: {
+      job: "Die besten Nachrichten auf einem Board",
+      tagline: "Die besten Nachrichten deines Servers, festgehalten, bevor sie wegscrollen.",
+    },
+    tickets: {
+      job: "Support-Tickets und Modmail",
+      tagline: "Mitglieder fragen, das Team antwortet, und nichts geht in #allgemein unter.",
+    },
+    moderation: {
+      job: "Fälle, AutoMod, Anti-Raid, Logs",
+      tagline: "Schützt den Server, von Hand und automatisch, und schreibt auf, was er getan hat.",
+    },
+    welcome: {
+      job: "Begrüßung, Beitrittsrollen, Verifizierung",
+      tagline: "Sagt Hallo, prüft, ob es Menschen sind, verteilt Rollen und weiß, wer wen eingeladen hat.",
+    },
+    giveaways: {
+      job: "Faire Gewinnspiele",
+      tagline: "Faire Ziehungen, echte Bedingungen und eine Neuauslosung, wenn der Gewinner abtaucht.",
+    },
+    community: {
+      job: "Level, Events, Umfragen, Geburtstage",
+      tagline: "Level, Events, Umfragen und Vorschläge: das, wofür Mitglieder vorbeikommen.",
+    },
+    tools: {
+      job: "Rollenmenüs, Feeds, Werkzeuge",
+      tagline: "Rollenmenüs, Feeds, ein Nachrichten-Baukasten, Sprachkanäle und was sonst noch anfällt.",
+    },
+  },
+};
+
+/** A bot's state as the pages write it. */
+export const BOT_STATES: Record<Locale, Record<BotState, string>> = {
+  en: { "in development": "in development", planned: "planned" },
+  de: { "in development": "in Entwicklung", planned: "geplant" },
+};
 
 export function findBot(slug: BotSlug): Bot {
   const bot = BOTS.find((candidate) => candidate.slug === slug);

@@ -1,8 +1,16 @@
 import type { TopicTab } from "@librebots/ui";
-import { BOTS, findBot, type BotSlug } from "@librebots/ui/bots";
-import { sitePaths } from "../../config";
+import { BOTS, findBot, type BotSlug, type Locale } from "@librebots/ui/bots";
+import { siteLocale, sitePaths } from "../../config";
 import { referenceSidebar } from "../reference/pages";
-import { GETTING_STARTED_PAGES, botDocsPage, docsSlug, type BotDocs, type DocsPage } from "./bot-docs";
+import {
+  GETTING_STARTED_PAGES,
+  SELF_HOSTING_PAGES,
+  botDocsPage,
+  docsSlug,
+  type BotDocs,
+  type DocsPage,
+} from "./bot-docs";
+import { DOCS_COPY } from "./copy";
 import { STARBOARD_DOCS } from "./starboard";
 
 export type DocsTab = "getting-started" | "bots" | "self-hosting" | "reference";
@@ -13,27 +21,29 @@ export interface DocsTopic {
   bot?: BotSlug;
 }
 
-const BOT_DOCS: readonly BotDocs[] = [STARBOARD_DOCS];
+const BOT_DOCS: readonly Record<Locale, BotDocs>[] = [STARBOARD_DOCS];
 const FOLDER_TABS = ["getting-started", "self-hosting", "reference"] as const satisfies readonly DocsTab[];
 
 /** The topic of the page at `pathname`, from its folder below `/docs/` or `/de/docs/`. */
 export function docsTopic(pathname: string): DocsTopic | undefined {
   const folder = /^(?:\/de)?\/docs\/([^/]+)/.exec(pathname)?.[1];
   if (folder === undefined) return undefined;
-  const docs = BOT_DOCS.find(({ bot }) => bot === folder);
-  if (docs) return { tab: "bots", bot: docs.bot };
+  const docs = BOT_DOCS.find(({ en }) => en.bot === folder);
+  if (docs) return { tab: "bots", bot: docs.en.bot };
   const tab = FOLDER_TABS.find((candidate) => candidate === folder);
   return tab && { tab };
 }
 
-/** The docs bar's tabs for the page at `pathname`, with links in the page's locale. */
+/** The docs bar's tabs for the page at `pathname`, with labels and links in the page's locale. */
 export function docsTabs(pathname: string, locale: string | undefined): TopicTab[] {
+  const language = siteLocale(locale);
+  const labels = DOCS_COPY[language].topics;
   const paths = sitePaths(locale);
   const topic = docsTopic(pathname);
   return [
-    { label: "Getting started", href: paths.gettingStarted, current: topic?.tab === "getting-started" },
+    { label: labels.gettingStarted, href: paths.gettingStarted, current: topic?.tab === "getting-started" },
     {
-      label: topic?.bot ? findBot(topic.bot).name : "Bots",
+      label: topic?.bot ? findBot(topic.bot).name : labels.bots,
       current: topic?.tab === "bots",
       bots: BOTS.map((bot) => ({
         bot,
@@ -41,22 +51,32 @@ export function docsTabs(pathname: string, locale: string | undefined): TopicTab
         current: bot.slug === topic?.bot,
       })),
     },
-    { label: "Self-hosting", href: paths.selfHosting, current: topic?.tab === "self-hosting" },
-    { label: "Reference", href: paths.kit, current: topic?.tab === "reference" },
+    { label: labels.selfHosting, href: paths.selfHosting, current: topic?.tab === "self-hosting" },
+    { label: labels.reference, href: paths.kit, current: topic?.tab === "reference" },
   ];
 }
 
-const item = (page: DocsPage) => ({ label: page.title, slug: docsSlug(page) });
+const en = DOCS_COPY.en.topics;
+const de = DOCS_COPY.de.topics;
 
-function botTopicItems(docs: BotDocs) {
-  const page = (name: string) => botDocsPage(docs, name);
+const item = (pages: Record<Locale, DocsPage>) => ({
+  label: pages.en.title,
+  translations: { de: pages.de.title },
+  slug: docsSlug(pages.en),
+});
+
+function botTopicItems(docs: Record<Locale, BotDocs>) {
+  const page = (name: string) => item({ en: botDocsPage(docs.en, name), de: botDocsPage(docs.de, name) });
   return [
-    item(page("overview")),
-    { label: "Guides", items: docs.guides.map((guide) => item(page(guide))) },
-    { label: "Reference", items: [item(page("commands")), item(page("settings"))] },
-    item(page("troubleshooting")),
+    page("overview"),
+    { label: en.guides, translations: { de: de.guides }, items: docs.en.guides.map(page) },
+    { label: en.reference, translations: { de: de.reference }, items: [page("commands"), page("settings")] },
+    page("troubleshooting"),
   ];
 }
+
+const pageItems = <Name extends string>(pages: Record<Locale, Record<Name, DocsPage>>) =>
+  (Object.keys(pages.en) as Name[]).map((name) => item({ en: pages.en[name], de: pages.de[name] }));
 
 const defaultPaths = sitePaths(undefined);
 
@@ -64,30 +84,25 @@ const defaultPaths = sitePaths(undefined);
 export const SIDEBAR_TOPICS = [
   {
     topic: { tab: "getting-started" } satisfies DocsTopic,
-    label: "Getting started",
+    label: { en: en.gettingStarted, de: de.gettingStarted },
     link: defaultPaths.gettingStarted,
-    items: Object.values(GETTING_STARTED_PAGES).map((page) => item(page)),
+    items: pageItems(GETTING_STARTED_PAGES),
   },
   ...BOT_DOCS.map((docs) => ({
-    topic: { tab: "bots", bot: docs.bot } satisfies DocsTopic,
-    label: findBot(docs.bot).name,
-    link: `${defaultPaths.docs}${botDocsPage(docs, "overview").path}`,
+    topic: { tab: "bots", bot: docs.en.bot } satisfies DocsTopic,
+    label: findBot(docs.en.bot).name,
+    link: `${defaultPaths.docs}${botDocsPage(docs.en, "overview").path}`,
     items: botTopicItems(docs),
   })),
   {
     topic: { tab: "self-hosting" } satisfies DocsTopic,
-    label: "Self-hosting",
+    label: { en: en.selfHosting, de: de.selfHosting },
     link: defaultPaths.selfHosting,
-    items: [
-      { label: "Guide", slug: "docs/self-hosting" },
-      { label: "Configuration", slug: "docs/self-hosting/configuration" },
-      { label: "Updating", slug: "docs/self-hosting/updating" },
-      { label: "Several machines", slug: "docs/self-hosting/several-machines" },
-    ],
+    items: pageItems(SELF_HOSTING_PAGES),
   },
   {
     topic: { tab: "reference" } satisfies DocsTopic,
-    label: "Reference",
+    label: { en: en.reference, de: de.reference },
     link: defaultPaths.kit,
     items: referenceSidebar(),
   },

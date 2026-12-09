@@ -1,6 +1,8 @@
 <script lang="ts">
-  import { BOTS, Mascot, blinkDelay } from "@librebots/ui";
+  import { BOTS, BOT_STATES, Mascot, blinkDelay, type Locale } from "@librebots/ui";
   import { desktop } from "./desktop-state.svelte";
+
+  let { locale }: { locale: Locale } = $props();
 </script>
 
 <div class="grid grid-cols-4 gap-0.5 p-2.5">
@@ -19,7 +21,7 @@
         class="transition-transform duration-[250ms] ease-[cubic-bezier(.3,1.7,.5,1)] group-hover:-translate-y-1 group-hover:-rotate-5"
       />
       <span class="text-sm font-bold">{bot.short}</span>
-      <span class="font-mono text-[11px] text-stone">{bot.state}</span>
+      <span class="font-mono text-[11px] text-stone">{BOT_STATES[locale][bot.state]}</span>
     </button>
   {/each}
 </div>

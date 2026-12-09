@@ -13,6 +13,7 @@ const props = {
     { label: "Roadmap", href: "/roadmap" },
     { label: "GitHub", href: "https://github.com/libre-bots" },
   ],
+  locale: "en" as const,
 };
 
 describe("MenuBar", () => {
@@ -92,5 +93,28 @@ describe("MenuBar", () => {
     render(MenuBar, { ...props, servers: "1,204" });
 
     expect(screen.getByText("1,204 servers")).toBeInTheDocument();
+  });
+
+  it("speaks German when asked to", async () => {
+    render(MenuBar, { ...props, servers: "1.204", locale: "de" });
+
+    expect(screen.getByText("1.204 Server")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Startseite von Libre Bots" })).toHaveAttribute("href", "/");
+    await userEvent.click(screen.getByRole("button", { name: /Bots/ }));
+    expect(screen.getByRole("link", { name: /LibreTools/ })).toHaveTextContent("geplant");
+    expect(screen.getByRole("button", { name: "Menü" })).toBeInTheDocument();
+  });
+
+  it("links to the page in the other language and marks the current one", () => {
+    render(MenuBar, { ...props, locale: "de", languages: { en: "/starboard", de: "/de/starboard" } });
+
+    expect(screen.getByRole("link", { name: "English" })).toHaveAttribute("href", "/starboard");
+    expect(screen.getByRole("link", { name: "Deutsch" })).toHaveAttribute("aria-current", "true");
+  });
+
+  it("shows no language switch without the page's languages", () => {
+    render(MenuBar, props);
+
+    expect(screen.queryByRole("link", { name: "Deutsch" })).not.toBeInTheDocument();
   });
 });

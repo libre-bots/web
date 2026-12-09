@@ -1,30 +1,29 @@
 ---
 import { BOTS, Footer } from "@librebots/ui";
+import { HOME_COPY } from "../components/home/copy";
 import DaySection from "../components/home/DaySection.astro";
 import Desktop from "../components/home/Desktop.svelte";
 import InstallSection from "../components/home/InstallSection.astro";
 import RestartButton from "../components/home/RestartButton.svelte";
 import StoreSection from "../components/home/StoreSection.astro";
-import { SERVER_COUNT_PLACEHOLDER, footerLinks, sitePaths } from "../config";
+import { SERVER_COUNT_PLACEHOLDER, footerLinks, siteLocale, sitePaths } from "../config";
 import Page from "../layouts/Page.astro";
 
-const paths = sitePaths(Astro.currentLocale);
+const locale = siteLocale(Astro.currentLocale);
+const paths = sitePaths(locale, Astro.url.pathname);
+const copy = HOME_COPY[locale].page;
 const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
 ---
 
-<Page
-  title="Libre Bots"
-  lang="en"
-  description="A family of free, open-source Discord bots, one job each. Every feature is free, because there is no premium tier to sell you."
->
-  <Desktop client:load {paths} servers={SERVER_COUNT_PLACEHOLDER} />
+<Page title="Libre Bots" lang={locale} description={copy.description}>
+  <Desktop client:load {paths} servers={SERVER_COUNT_PLACEHOLDER} {locale} />
   <main class="bg-paper bg-[radial-gradient(#dad7cc_1.2px,transparent_1.6px)] bg-size-[22px_22px] px-[clamp(14px,3vw,32px)] text-ink">
-    <DaySection />
-    <StoreSection {paths} />
-    <InstallSection {paths} />
+    <DaySection {locale} />
+    <StoreSection {paths} {locale} />
+    <InstallSection {paths} {locale} />
     <div class="h-[clamp(80px,10vw,150px)]"></div>
   </main>
-  <Footer headline="No premium tier. No catch in the settings." links={footerLinks(paths)} bots={footerBots}>
-    <RestartButton slot="actions" client:visible />
+  <Footer headline={copy.footer} links={footerLinks(paths, locale)} bots={footerBots} {locale}>
+    <RestartButton slot="actions" client:visible {locale} />
   </Footer>
 </Page>

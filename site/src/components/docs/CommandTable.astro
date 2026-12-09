@@ -1,46 +1,52 @@
 ---
+import type { Locale } from "@librebots/ui";
+import { siteLocale, sitePaths } from "../../config";
 import { botDocsPage, docsHref, type BotDocs } from "../../lib/docs/bot-docs";
-import { sitePaths } from "../../config";
+import { DOCS_COPY } from "../../lib/docs/copy";
 import DocsText from "./DocsText.astro";
 
 interface Props {
-  docs: BotDocs;
+  docs: Record<Locale, BotDocs>;
 }
 
-const { docs } = Astro.props;
-const root = sitePaths(Astro.locals.starlightRoute.locale).docs;
+const locale = siteLocale(Astro.locals.starlightRoute.locale);
+const docs = Astro.props.docs[locale];
+const copy = DOCS_COPY[locale].commandTable;
+const root = sitePaths(locale).docs;
 ---
 
-<table>
-  <thead>
-    <tr>
-      <th>Command</th>
-      <th>What it does</th>
-      <th>Who may use it</th>
-      <th>Explained in</th>
-    </tr>
-  </thead>
-  <tbody>
-    {docs.commands.map((command) => (
+<div class="overflow-x-auto">
+  <table>
+    <thead>
       <tr>
-        <td>
-          <DocsText text={`\`${command.name}\``} />
-          {command.options.length > 0 && (
-            <span class="lb-options">
-              {command.options.map((option) => (
-                <code>{option.name}</code>
-              ))}
-            </span>
-          )}
-        </td>
-        <td>{command.does}</td>
-        <td>{command.who}</td>
-        <td>
-          <a href={docsHref(root, botDocsPage(docs, command.page), command.section)}>
-            {botDocsPage(docs, command.page).title}
-          </a>
-        </td>
+        <th>{copy.command}</th>
+        <th>{copy.does}</th>
+        <th>{copy.who}</th>
+        <th>{copy.page}</th>
       </tr>
-    ))}
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      {docs.commands.map((command) => (
+        <tr>
+          <td>
+            <DocsText text={`\`${command.name}\``} />
+            {command.options.length > 0 && (
+              <span class="lb-options">
+                {command.options.map((option) => (
+                  <code>{option.name}</code>
+                ))}
+              </span>
+            )}
+          </td>
+          <td>{command.does}</td>
+          <td>{command.who}</td>
+          <td>
+            <a href={docsHref(root, botDocsPage(docs, command.page), command.section)}>
+              {botDocsPage(docs, command.page).title}
+            </a>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
