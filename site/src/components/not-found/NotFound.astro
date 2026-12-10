@@ -1,0 +1,41 @@
+---
+import { BOTS, Footer, MenuBar, type Locale } from "@librebots/ui";
+import { SERVER_COUNT_PLACEHOLDER, footerLinks, menuLinks, sitePaths } from "../../config";
+import Page from "../../layouts/Page.astro";
+import { HOME_COPY } from "../home/copy";
+
+interface Props {
+  locale: Locale;
+}
+
+const COPY: Record<Locale, { text: string; home: string }> = {
+  en: { text: "Page not found. Check the address or start on the home page.", home: "Home page" },
+  de: { text: "Seite nicht gefunden. Prüf die Adresse oder fang auf der Startseite an.", home: "Zur Startseite" },
+};
+
+const { locale } = Astro.props;
+const paths = sitePaths(locale);
+const bots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
+---
+
+<Page title="Libre Bots · 404" lang={locale}>
+  <MenuBar
+    client:load
+    app="404"
+    homeHref={paths.home}
+    {bots}
+    links={menuLinks(paths, locale)}
+    servers={SERVER_COUNT_PLACEHOLDER}
+    {locale}
+  />
+  <main class="bg-paper px-[clamp(20px,5vw,64px)] py-[clamp(48px,10vw,120px)] text-center text-ink">
+    <h1 class="font-display text-[clamp(3rem,8vw,5rem)] leading-none font-extrabold tracking-[-0.025em]">404</h1>
+    <p class="mt-4 text-lg">{COPY[locale].text}</p>
+    <p class="mt-6 font-semibold">
+      <a href={paths.home} class="rounded-full bg-ink px-4 py-[7px] text-paper no-underline">
+        {COPY[locale].home}
+      </a>
+    </p>
+  </main>
+  <Footer headline={HOME_COPY[locale].page.footer} links={footerLinks(paths, locale)} {bots} {locale} />
+</Page>
