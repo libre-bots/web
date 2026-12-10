@@ -57,6 +57,16 @@ reads them with Griffe and `protoc` and writes `site/src/lib/reference/kit.json`
 the site's build only reads them. To move to a new release, change the version in `reference/versions.toml`, run
 `make reference` and commit both. CI runs `make reference` and fails when the committed files differ.
 
+## Releases
+
+Every pull request except Renovate's and the release pull requests adds a changelog fragment to `changes/`, as the
+[contributing guide](https://github.com/libre-bots/.github/blob/main/CONTRIBUTING.md#changelog-fragments) describes;
+CI fails without one. A maintainer runs `release` in the Actions tab on `main` and chooses `patch`, `minor` or
+`major`, optionally as a release candidate. The run opens a release pull request that turns the fragments into a
+section of `CHANGELOG.md`. Merging it publishes the images `ghcr.io/libre-bots/website` and
+`ghcr.io/libre-bots/dashboard` and the GitHub release, and announces the release on Discord unless it is a release
+candidate. Both images print their version with `docker run <image> version`.
+
 ## Development
 
 You need [mise](https://mise.jdx.dev) and Docker.

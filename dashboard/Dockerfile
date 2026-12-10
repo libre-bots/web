@@ -16,7 +16,10 @@ WORKDIR /app
 COPY --from=build /deploy/package.json ./
 COPY --from=build /deploy/node_modules ./node_modules
 COPY --from=build /app/dashboard/build ./build
-ENV NODE_ENV=production PORT=3000
+ARG VERSION=0.0.0
+ENV NODE_ENV=production PORT=3000 APP_VERSION=$VERSION
+COPY --chmod=755 entrypoint.sh /usr/local/bin/entrypoint.sh
 USER node
 EXPOSE 3000
+ENTRYPOINT ["entrypoint.sh"]
 CMD ["node", "build"]

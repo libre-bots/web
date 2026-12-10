@@ -76,6 +76,14 @@ reviews:
         actions/checkout sets persist-credentials: false unless a later step pushes. The CI workflow ends with a
         job named "CI Done" that needs every other job and passes toJSON(needs) to the shared ci-done action; flag a
         job missing from its needs. Pull request runs may cancel each other, runs on main must not.
+    - path: "changes/**"
+      instructions: >-
+        Changelog fragments, written as the section "Changelog fragments" of CONTRIBUTING.md in libre-bots/.github
+        describes. Flag a type that does not fit the change; a fragment longer than one short line, unless it is a
+        short head line ending in a colon followed by a "- " list; a line that is neither imperative nor says what
+        something "is now"; a full stop at the end; a reason that is obvious or longer than a short clause;
+        identifiers, commands, settings, environment variables or workflow inputs without backticks; and any link,
+        "this PR" or emoji.
     - path: "**/*.{md,mdx}"
       instructions: >-
         Documentation is short and plain, for someone who runs or uses the project. Flag statements that no longer
