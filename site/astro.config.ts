@@ -50,6 +50,7 @@ export default defineConfig({
       title: "Libre Bots",
       editLink: { baseUrl: "https://github.com/libre-bots/web/edit/main/site/" },
       customCss: ["./src/styles/docs.css"],
+      routeMiddleware: "./src/lib/docs/route-data.ts",
       components: {
         Footer: "./src/components/docs/Footer.astro",
         Header: "./src/components/docs/Header.astro",

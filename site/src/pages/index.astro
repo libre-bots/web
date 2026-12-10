@@ -15,7 +15,7 @@ const copy = HOME_COPY[locale].page;
 const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
 ---
 
-<Page title="Libre Bots" lang={locale} description={copy.description}>
+<Page title="Libre Bots" lang={locale} description={copy.description} preview={{ kind: "home" }}>
   <Desktop client:load {paths} servers={SERVER_COUNT_PLACEHOLDER} {locale} />
   <main class="bg-paper bg-[radial-gradient(#dad7cc_1.2px,transparent_1.6px)] bg-size-[22px_22px] px-[clamp(14px,3vw,32px)] text-ink">
     <DaySection {locale} />

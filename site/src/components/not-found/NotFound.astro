@@ -18,7 +18,7 @@ const paths = sitePaths(locale);
 const bots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
 ---
 
-<Page title="Libre Bots · 404" lang={locale}>
+<Page title="Libre Bots · 404" lang={locale} preview={{ kind: "not-found" }}>
   <MenuBar
     client:load
     app="404"

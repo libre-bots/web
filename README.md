@@ -57,6 +57,14 @@ reads them with Griffe and `protoc` and writes `site/src/lib/reference/kit.json`
 the site's build only reads them. To move to a new release, change the version in `reference/versions.toml`, run
 `make reference` and commit both. CI runs `make reference` and fails when the committed files differ.
 
+## Link previews
+
+Every page has Open Graph tags and, for Discord, a component embed in its own language; both come from
+`site/src/lib/previews/`. Their images are committed PNGs in `site/public/og/`: a 1200×630 card for the home page, the
+roadmap, the docs and each bot, and square icons of the robot and each mascot for Discord's thumbnail. `make og` draws
+them from `ui/src/bots.ts`; run it and commit the images after adding a bot or changing a bot's name, colour or mascot.
+`make test` fails while an image is missing.
+
 ## Releases
 
 Every pull request except Renovate's and the release pull requests adds a changelog fragment to `changes/`, as the
@@ -84,6 +92,7 @@ pnpm install
 - `make links`: builds, serves the built site and fails on any internal link that does not resolve, apart from
   the pages not built yet that `site/scripts/check-links.ts` names
 - `make reference`: regenerates the API reference data from the pinned versions (needs `uv`, which mise installs)
+- `make og`: redraws the link preview images in `site/public/og/`
 
 Each app has an image, built from the repository root:
 
