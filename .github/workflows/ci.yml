@@ -79,15 +79,22 @@ jobs:
           persist-credentials: false
       - name: Build the image
         run: docker build --file "$APP/Dockerfile" --tag "$APP" .
+      - name: Check that the image reports its version
+        run: test "$(docker run --rm "$APP" version)" = 0.0.0
+
+  changelog:
+    permissions:
+      contents: read
+    uses: libre-bots/.github/.github/workflows/changelog-check.yml@7364c1217eac39ec662b07c9ba9329275b641c55 # v0.4.0
 
   ci-done:
     name: CI Done
     if: ${{ always() }}
-    needs: [lint, test, build, reference, image]
+    needs: [lint, test, build, reference, image, changelog]
     runs-on: ubuntu-latest
     permissions: {}
     steps:
       - name: Check the results
-        uses: libre-bots/.github/actions/ci-done@4ceec5ca66f3e4ad2b85a03f24d14b281bbede0e # v0.1.0
+        uses: libre-bots/.github/actions/ci-done@7364c1217eac39ec662b07c9ba9329275b641c55 # v0.4.0
         with:
           needs: ${{ toJSON(needs) }}
