@@ -16,10 +16,11 @@ const locale = siteLocale(Astro.currentLocale);
 const paths = sitePaths(locale, Astro.url.pathname);
 const copy = ROADMAP_COPY[locale].page;
 const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
+const counts = countsByBot(roadmap);
 ---
 
-<Page title="Libre Bots · Roadmap" lang={locale} description={copy.description}>
-  <RoadmapHero client:load {paths} servers={SERVER_COUNT_PLACEHOLDER} counts={countsByBot(roadmap)} {locale} />
+<Page title="Libre Bots · Roadmap" lang={locale} description={copy.description} preview={{ kind: "roadmap", counts }}>
+  <RoadmapHero client:load {paths} servers={SERVER_COUNT_PLACEHOLDER} {counts} {locale} />
   <main class="bg-paper bg-[radial-gradient(#dad7cc_1.2px,transparent_1.6px)] bg-size-[22px_22px] px-[clamp(14px,3vw,32px)] text-ink">
     <BoardSection board={compactBoard(roadmap)} total={roadmap.features.length} {paths} {locale} />
     <SuggestSection discord={paths.discord} github={paths.github} docs={paths.docs} {locale} />

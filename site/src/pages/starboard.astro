@@ -21,7 +21,12 @@ const links = {
 const footerBots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug], current: bot.slug === starboard.slug }));
 ---
 
-<Page title={`Libre Bots · ${starboard.name}`} lang={locale} description={BOT_TEXT[locale].starboard.tagline}>
+<Page
+  title={`Libre Bots · ${starboard.name}`}
+  lang={locale}
+  description={BOT_TEXT[locale].starboard.tagline}
+  preview={{ kind: "bot", bot: starboard.slug }}
+>
   <HeroDesk client:load {paths} servers={SERVER_COUNT_PLACEHOLDER} {links} {locale} />
   <main class="bg-paper bg-[radial-gradient(#dad7cc_1.2px,transparent_1.6px)] bg-size-[22px_22px] px-[clamp(14px,3vw,32px)] text-ink">
     <TrySection {locale} />

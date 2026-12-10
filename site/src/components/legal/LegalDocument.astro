@@ -34,9 +34,15 @@ const sections = headings.filter(({ depth }) => depth === 2);
 const paths = sitePaths(locale, Astro.url.pathname);
 const bots = BOTS.map((bot) => ({ bot, href: paths.bots[bot.slug] }));
 const date = new Intl.DateTimeFormat(labels.date, { dateStyle: "long", timeZone: "UTC" }).format(updated);
+const name = title.replaceAll("\u00AD", "");
 ---
 
-<Page title={`Libre Bots · ${title.replaceAll("\u00AD", "")}`} {lang} {description}>
+<Page
+  title={`Libre Bots · ${name}`}
+  {lang}
+  {description}
+  preview={{ kind: "legal", document, title: name, description, updated: `${labels.updated} ${date}` }}
+>
   <MenuBar
     client:load
     app={APPS[locale][document]}

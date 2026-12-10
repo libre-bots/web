@@ -1,17 +1,20 @@
 ---
 import { FONT_FILES } from "@librebots/ui/fonts";
-import { languageLinks } from "../config";
+import { languageLinks, siteLocale } from "../config";
+import { previewHead, type Preview } from "../lib/previews/previews";
 import "../styles/global.css";
 
 interface Props {
   title: string;
   lang: "en" | "de";
   description?: string;
+  preview: Preview;
 }
 
-const { title, lang, description } = Astro.props;
+const { title, lang, description, preview } = Astro.props;
 const untranslated = Astro.currentLocale !== lang;
 const languages = untranslated ? undefined : languageLinks(Astro.url.pathname);
+const url = new URL(languageLinks(Astro.url.pathname)[siteLocale(Astro.currentLocale)], Astro.site);
 ---
 
 <!doctype html>
@@ -31,6 +34,9 @@ const languages = untranslated ? undefined : languageLinks(Astro.url.pathname);
         <link rel="alternate" hreflang="x-default" href={new URL(languages.en, Astro.site)} />
       </>
     )}
+    {previewHead(preview, lang, url, description).map(({ tag: Tag, attrs, content }) => (
+      <Tag {...attrs} set:html={content} />
+    ))}
     {FONT_FILES.map((href) => (
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
     ))}

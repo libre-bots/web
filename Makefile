@@ -1,4 +1,4 @@
-.PHONY: lint test build links reference
+.PHONY: lint test build links og reference
 
 lint:
 	pnpm exec prettier --check .
@@ -16,6 +16,9 @@ build:
 
 links: build
 	pnpm --filter @librebots/site run links
+
+og:
+	pnpm --filter @librebots/site run og
 
 reference:
 	uv run --locked --project reference python reference/kit.py
