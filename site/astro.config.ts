@@ -41,6 +41,7 @@ export default defineConfig({
     starlight({
       // Starlight builds Astro's `i18n` from these; with Astro's own, German Markdown gets English anchor labels.
       locales: { root: { label: "English", lang: "en" }, de: { label: "Deutsch", lang: "de" } },
+      disable404Route: true,
       favicon: "/favicon.svg",
       head: [
         { tag: "link", attrs: { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" } },

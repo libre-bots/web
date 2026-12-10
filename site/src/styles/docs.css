@@ -322,6 +322,25 @@ h1#_top {
   hyphens: auto;
 }
 
+.sl-markdown-content .lb-commands td:first-child:lang(de) {
+  hyphens: manual;
+}
+
+.sl-markdown-content .lb-commands td:first-child:lang(de) code.lb-command {
+  white-space: normal;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.sl-markdown-content .lb-commands .lb-options code {
+  white-space: nowrap;
+}
+
+.sl-markdown-content .lb-commands td:nth-child(3):lang(de) {
+  min-width: 9.5rem;
+  hyphens: manual;
+}
+
 .sl-markdown-content tr:last-child > td:not(:where(.not-content *)) {
   border-bottom: 0;
 }
